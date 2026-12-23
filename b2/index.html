@@ -252,7 +252,7 @@ html.xmas header,html.xmas #tabs{background:linear-gradient(90deg,#1b2470,#4a1f5
 html.xmas .hero{background:radial-gradient(circle at 88% 8%,rgba(255,215,120,.5),transparent 36%),radial-gradient(circle at 5% 95%,rgba(31,174,102,.45),transparent 42%),linear-gradient(170deg,#24339a,#3a2a8f 50%,#7a1f4a)}
 html.xmas .brand b::before{content:"";position:absolute;left:-7px;top:-11px;width:24px;height:15px;background:linear-gradient(#e63946,#b71c2c);clip-path:polygon(0 100%,100% 100%,22% 0);transform:rotate(-18deg);border-radius:2px}
 html.xmas .brand b::after{content:"";position:absolute;left:-9px;top:-13px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:9px 13px 0 -1px #fff,15px 12px 0 -1px #fff}
-.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.snow{position:absolute;inset:0;overflow:hidden;contain:paint;pointer-events:none;z-index:0}html.xmas header{overflow-x:clip}
 .snow i{position:absolute;top:-12%;color:#fff;font-style:normal;opacity:.75;animation:fall linear infinite;text-shadow:0 0 6px rgba(255,255,255,.6)}
 @keyframes fall{from{top:-12%;transform:translateX(0) rotate(0)}to{top:105%;transform:translateX(18px) rotate(200deg)}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}}
