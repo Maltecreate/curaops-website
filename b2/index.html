@@ -169,7 +169,10 @@ a.card:hover{transform:translateY(-3px)}
 .modpage .timer{color:var(--c)}
 .modpage textarea:focus{border-color:var(--c)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.welcome{min-height:calc(100vh - 60px)}.welcome .wrap>svg{max-width:220px;display:block;margin:0 auto 8px}.wlgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;max-width:520px}
+.welcome{min-height:calc(100vh - 60px)}
+body:has(.welcome) #tabs{display:none!important}
+.modges{margin:-4px 0 10px}.tcard input{margin-top:8px;min-height:44px;border-radius:10px;border:1px solid light-dark(#d5d9e6,#323a6e);padding:6px 10px;width:100%;font:inherit;background:light-dark(#fff,#1b2147);color:inherit}
+.sodet summary{cursor:pointer;font-size:1.1em;list-style-position:inside}.sodet[open] summary{margin-bottom:8px}.sodet summary::after{content:' ▾';opacity:.6}.sodet[open] summary::after{content:' ▴'}.welcome .wrap>svg{max-width:220px;display:block;margin:0 auto 8px}.wlgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;max-width:520px}
 .wl{min-height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:1.1rem;font-weight:600;cursor:pointer}
 .wl:hover,.wl:focus-visible{background:rgba(255,255,255,.25)}#wskip{font-size:1rem;padding:0 18px}
 .anm ol,.fsp{padding-left:22px;line-height:1.6}.anm h4{margin:14px 0 6px}.extlink{font-weight:700;color:var(--c,#ff7a3d)}
@@ -3833,24 +3836,22 @@ function start(){
    </div>
    ${HEROART}
   </div>
-  <div class="wrap">${gameHTML()}${planHTML()}${instHTML()}</div>
-  <div class="wrap" style="margin-top:14px"><div class="grid">
-    <div class="stat"><b>${t('heute',Math.min(S.days[heute()]||0,ZIEL),ZIEL)}</b><div class="small" style="color:inherit;opacity:.8">${t('serie',serie())}</div><div class="bar"><i style="width:${Math.min(100,(S.days[heute()]||0)/ZIEL*100)}%"></i></div></div>
-    <div class="stat"><b>${t('gesamt',gesamt)}</b><div class="small" style="color:inherit;opacity:.8">${t('allemod')}</div><div class="bar"><i style="width:${gesamt}%"></i></div></div>
-    <div class="stat"><label for="pdate"><b>${t('termin')}</b></label><div class="small" style="color:inherit;opacity:.8">${tage||t('termin_leer')} · <a href="#probe-anm" style="color:inherit">${t('a_wo')}</a></div><input type="date" id="pdate" value="${esc(S.pruefung)}" style="margin-top:6px;min-height:44px;border-radius:10px;border:0;padding:6px 10px;width:100%"></div>
-  </div></div></section>
+  <div class="wrap">${planHTML()}${gameHTML()}</div></section>
   <div class="wrap">
     <h2>${t('deinemod')}</h2>
+    <p class="small modges">${t('gesamt',gesamt)} · ${t('allemod')}</p>
     <div class="grid">${mods.map(m=>modCard(m[0],m[1],m[2],m[3])).join('')}</div>
     <a class="card fhlink" href="#wege" style="margin-top:12px"><h3>🧭 ${t('wg_h')}</h3><div>${t('wg_start')}</div></a>
     <a class="card fhlink" href="#kurs" style="margin-top:12px"><h3>🎓 ${t('k_h')}</h3><div>${t('k_t')}</div></a>
     <a class="card probe" href="#probe" style="margin-top:12px"><h3>${t('probe_start')}</h3><div>${t('probe_desc')} ${S.probe.length?t('letztes',S.probe[S.probe.length-1].p):''}</div></a>
+    <div class="card tcard" style="margin-top:12px"><label for="pdate"><b>📅 ${t('termin')}</b></label><div class="small">${tage||t('termin_leer')} · <a href="#probe-anm">${t('a_wo')}</a></div><input type="date" id="pdate" value="${esc(S.pruefung)}"></div>
+    ${instHTML()}
     <h2 style="margin-top:28px">${t('b_h')}</h2>
     <div class="starsum"><span class="big">★ ${sternSumme()}</span><div><b>${t('st_n',sternSumme())}</b><div class="small">${t('st_t')}</div></div></div>
     <a class="card bstrip" href="#profil">${BADGES.map(b=>`<span class="bico${S.badges[b[0]]?'':' no'}" title="${esc(BLANG(b)[0])}">${b[1]}</span>`).join('')}<span class="small">${t('b_n',BADGES.filter(b=>S.badges[b[0]]).length,BADGES.length)} ›</span></a>
-    <h2 style="margin-top:28px">${t('solaeuft')}</h2>
+    <details class="card sodet" style="margin-top:28px"><summary><b>${t('solaeuft')}</b></summary>
     <p class="small">${t('solaeuft_t')}</p>
-    <div class="list">${[[t('m_lesen'),65],[t('m_hoeren'),40],[t('m_schreiben'),75],[t('m_sprechen'),15]].map(([n,m])=>`<div><b>${n}</b> <span class="small">${t('min',m)}</span><div class="bar"><i style="width:${m/75*100}%"></i></div></div>`).join('')}</div>
+    <div class="list">${[[t('m_lesen'),65],[t('m_hoeren'),40],[t('m_schreiben'),75],[t('m_sprechen'),15]].map(([n,m])=>`<div><b>${n}</b> <span class="small">${t('min',m)}</span><div class="bar"><i style="width:${m/75*100}%"></i></div></div>`).join('')}</div></details>
   </div>`;
   $('#pdate').addEventListener('change',e=>{S.pruefung=e.target.value;save();start()});instWire();
 }
