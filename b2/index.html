@@ -2944,7 +2944,10 @@ const QZST=()=>{if(!S.qz||typeof S.qz!=='object'||Array.isArray(S.qz)) S.qz={bes
 const qPick=(rnd,a)=>a[Math.floor(rnd()*a.length)];
 const qMisch=(rnd,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function qFrage(rnd,pool){const ART=/^(der|die|das) ([A-ZÄÖÜ][^ ,/()]*)$/,typ=rnd();
- if(typeof QUIZ!=='undefined'&&Array.isArray(QUIZ)&&QUIZ.length&&typ<.25){const q=qPick(rnd,QUIZ);if(q&&q.f&&Array.isArray(q.o)&&q.o.length>=2){const ix=qMisch(rnd,q.o.map((_,k)=>k));return {k:esc(q.k||'Quiz'),f:esc(q.f),de:q.f,o:ix.map(k=>esc(q.o[k])),r:ix.indexOf(+q.r||0),lde:1}}}
+ if(typeof QUIZ!=='undefined'&&Array.isArray(QUIZ)&&QUIZ.length&&typ<.3){const q=qPick(rnd,QUIZ),u=q&&q.ue&&(q.ue[S.lang]||q.ue.en),k=esc(u||tx('qa_h'));
+  if(q&&q.frage&&Array.isArray(q.opts)&&q.opts.length>=2){const ix=qMisch(rnd,q.opts.map((_,j)=>j));return {k,f:esc(q.frage),de:q.typ==='luecke'?q.frage.replace('___',q.opts[0]):q.frage,o:ix.map(j=>esc(q.opts[j])),r:ix.indexOf(0),lde:1,ode:1}}
+  if(q&&q.frage&&typeof q.richtig==='boolean'){const o=['✅ richtig','❌ falsch'];return {k,f:esc(q.frage),de:q.frage,o,r:q.richtig?0:1,lde:1,ode:1}}
+  if(q&&Array.isArray(q.paare)&&q.paare.length>=2){const pi=Math.floor(rnd()*q.paare.length),ix=qMisch(rnd,q.paare.map((_,j)=>j));return {k:k+(q.frage?' · '+esc(q.frage):''),f:esc(q.paare[pi][0]),de:q.paare[pi][0],o:ix.map(j=>esc(q.paare[j][1])),r:ix.indexOf(pi),lde:1,ode:1}}}
  const i=qPick(rnd,pool),v=VOKABELN[i],gleich=pool.filter(k=>k!==i&&VOKABELN[k][0]===v[0]),andere=gleich.length>=3?gleich:pool.filter(k=>k!==i);
  const m=ART.exec(v[1]);
  if(m&&typ>.72){const o=['der','die','das'];return {k:tx('q_art'),f:esc(m[2]),de:v[1],o,r:o.indexOf(m[1]),lde:1,art:1}}
