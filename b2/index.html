@@ -250,10 +250,12 @@ main p,main h1,main h2,main h3,main li,main b,main span,main label{overflow-wrap
 .flash{touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:transform .25s,box-shadow .25s}
 .flash.drag{transition:none}
 .flash.go-r{box-shadow:0 0 0 4px var(--ok),var(--shadow)}.flash.go-l{box-shadow:0 0 0 4px var(--bad),var(--shadow)}
-.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}.fbtns button{min-height:56px;font-size:17px}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}.fbtns button{min-height:56px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 .bstrip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;text-decoration:none;margin-top:10px;padding:12px 16px}
 .bstrip .bico{font-size:26px}.bstrip .bico.no{filter:grayscale(1);opacity:.35}.bstrip .small{margin-inline-start:auto}
 @media(max-width:700px){body.tippen #tabs{display:none}body.tippen{padding-bottom:0}}
+.starsum .big{flex:none}.starsum .small{color:#6b5a3a}
+.row:has(>[data-k]){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -16px;padding:2px 16px}.row:has(>[data-k])::-webkit-scrollbar{display:none}.row:has(>[data-k]) button{flex:none;min-height:40px;padding:6px 14px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .plan{background:#161b44;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.35)}:root:not([data-theme=light]) .plan .small{color:var(--mute)}:root:not([data-theme=light]) .plan a{color:var(--mute)}}
 :root[data-theme=dark] .plan{background:#161b44;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.35)}:root[data-theme=dark] .plan .small{color:var(--mute)}:root[data-theme=dark] .plan a{color:var(--mute)}
 </style>
@@ -2265,7 +2267,7 @@ function wortschatzKarten(tabs,wire){
      <p class="small">${t('karten_runde',q.length)}</p>
      <div class="flash" id="card" role="button" tabindex="0" aria-label="${t('kartenu')}">${esc(auf?hinten:vorne)}<small>${auf?esc(vorne):esc(t('k_'+v[0]))+' · '+t('stufe')+' '+box+'/4'}</small></div>
      <div class="fbtns"><button id="no">✗ ${t('nochmal')}</button><button class="p" id="yes">✓ ${t('gewusst')}</button></div>
-     <div class="row" style="margin-top:4px"><button id="say">🔊 ${t('aussprache')}</button><span class="small" id="sayst"></span></div>
+     <div class="row" style="margin-top:4px"><button id="say">${t('aussprache')}</button><span class="small" id="sayst"></span></div>
      ${auf?'':`<p class="small">${t('erstum')}</p>`}${foot}</div>`;
     const flip=()=>{auf=!auf;draw()};
     const cd=$('#card');let x0=null,dx=0,zog=false;
