@@ -2656,7 +2656,7 @@ function einstellungen(){
   app.innerHTML=`<div class="wrap"><h2>⚙︎ ${t('set_h')}</h2>
    ${instHTML()}<div class="card"><h3>${t('sprache')}</h3><div class="wlgrid set">${LANGS.map(([k,n])=>`<button class="opt${S.lang===k?' sel':''}" data-sl="${k}" lang="${k}">${n}</button>`).join('')}</div></div>
    <div class="card" style="margin-top:12px"><h3>${t('o_zeit_q')}</h3><div class="opts">${[30,60,120,240].map(m=>`<button class="opt${S.minuten===m?' sel':''}" data-m="${m}">${ZEITTXT(m)}</button>`).join('')}</div><p class="small">${t('o_proTag',ZEITTXT(S.minuten||60),ZIEL)}</p></div>
-   ${erinHTML()}${xmasSetHTML()}
+   ${erinHTML()}${stimHTML()}${xmasSetHTML()}
    <div class="card" style="margin-top:12px"><h3>${t('b_dein')}</h3><div class="opts">${['pflege','arzt','ing','it','handwerk','gastro','buero','andere'].map(b=>`<button class="opt${S.bereich===b?' sel':''}" data-ber="${b}">${t('b_'+b)}</button>`).join('')}</div></div>
    <div class="card" style="margin-top:12px"><h3>${t('k_dein')}</h3><div class="opts">${NIV.map(n=>`<button class="opt${S.niveau===n?' sel':''}" data-n="${n}">${n}</button>`).join('')}</div><p><a href="#setup">${t('o_anpassen')}</a></p></div>
    <div class="card" style="margin-top:12px"><h3>${t('termin')}</h3><input type="date" id="sdate" value="${esc(S.pruefung)}" style="min-height:48px;border-radius:12px;border:1px solid #cfd5ea;padding:8px 12px;font:inherit"> <a href="#probe-anm">${t('a_wo')}</a></div>
@@ -2664,7 +2664,7 @@ function einstellungen(){
    ${fbHTML()}
    <div class="card" style="margin-top:12px"><h3>${t('set_reset')}</h3><p class="small">${t('set_reset_t')}</p><button class="mini" id="reset" style="color:#c62828;border-color:#f1b5b5">${t('set_reset')}</button></div>
   </div>`;
-  app.querySelectorAll('[data-sl]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.sl)));instWire();fbWire();erinWire();
+  app.querySelectorAll('[data-sl]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.sl)));instWire();fbWire();erinWire();stimWire();
   app.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{S.minuten=+b.dataset.m;ZIEL=S.ziel=KMIN[S.minuten];save();einstellungen()}));
   app.querySelectorAll('[data-ber]').forEach(b=>b.addEventListener('click',()=>{S.bereich=b.dataset.ber;save();einstellungen()}));
   app.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{S.niveau=b.dataset.n;save();einstellungen()}));
@@ -2968,6 +2968,10 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+v_h:{de:"Stimme",en:"Voice",hi:"आवाज़",ml:"ശബ്ദം",ta:"குரல்",te:"స్వరం",kn:"ಧ್ವನಿ",ur:"آواز"},
+v_auto:{de:"Automatisch (beste)",en:"Automatic (best)",hi:"स्वचालित (सबसे अच्छी)",ml:"സ്വയമേവ (മികച്ചത്)",ta:"தானியங்கி (சிறந்தது)",te:"ఆటోమేటిక్ (ఉత్తమమైనది)",kn:"ಸ್ವಯಂಚಾಲಿತ (ಅತ್ಯುತ್ತಮ)",ur:"خودکار (بہترین)"},
+v_test:{de:"Probe hören",en:"Listen to a sample",hi:"नमूना सुनें",ml:"സാമ്പിൾ കേൾക്കുക",ta:"மாதிரி கேளுங்கள்",te:"నమూనా వినండి",kn:"ಮಾದರಿ ಕೇಳಿ",ur:"نمونہ سنیں"},
+v_tipp:{de:"Schönere Stimmen: Handy-Einstellungen → Sprachausgabe → Google-Sprachausgabe → Deutsch in hoher Qualität herunterladen.",en:"Nicer voices: phone settings → Text-to-speech → Google TTS → download German in high quality.",hi:"बेहतर आवाज़ें: फ़ोन सेटिंग्स → टेक्स्ट-टू-स्पीच → Google TTS → जर्मन (उच्च गुणवत्ता) डाउनलोड करें।",ml:"മികച്ച ശബ്ദങ്ങൾ: ഫോൺ സെറ്റിംഗ്സ് → ടെക്സ്റ്റ്-ടു-സ്പീച്ച് → Google TTS → ജർമ്മൻ (ഉയർന്ന നിലവാരം) ഡൗൺലോഡ് ചെയ്യുക.",ta:"சிறந்த குரல்கள்: ஃபோன் அமைப்புகள் → உரையிலிருந்து பேச்சு → Google TTS → ஜெர்மன் (உயர் தரம்) பதிவிறக்கவும்.",te:"మంచి స్వరాలు: ఫోన్ సెట్టింగ్‌లు → టెక్స్ట్-టు-స్పీచ్ → Google TTS → జర్మన్ (అధిక నాణ్యత) డౌన్‌లోడ్ చేయండి.",kn:"ಉತ್ತಮ ಧ್ವನಿಗಳು: ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಪಠ್ಯದಿಂದ ಮಾತು → Google TTS → ಜರ್ಮನ್ (ಉನ್ನತ ಗುಣಮಟ್ಟ) ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",ur:"بہتر آوازیں: فون کی سیٹنگز ← ٹیکسٹ ٹو اسپیچ ← Google TTS ← جرمن (اعلیٰ معیار) ڈاؤن لوڈ کریں۔"},
 x_h:{de:"Weihnachtsdesign",en:"Christmas design",hi:"क्रिसमस डिज़ाइन",ml:"ക്രിസ്മസ് ഡിസൈൻ",ta:"கிறிஸ்துமஸ் வடிவமைப்பு",te:"క్రిస్మస్ డిజైన్",kn:"ಕ್ರಿಸ್ಮಸ್ ವಿನ್ಯಾಸ",ur:"کرسمس ڈیزائن"},
 x_an:{de:"An (bis Neujahr)",en:"On (until New Year)",hi:"चालू (नए साल तक)",ml:"ഓൺ (പുതുവർഷം വരെ)",ta:"இயக்கு (புத்தாண்டு வரை)",te:"ఆన్ (కొత్త సంవత్సరం వరకు)",kn:"ಆನ್ (ಹೊಸ ವರ್ಷದವರೆಗೆ)",ur:"آن (نئے سال تک)"},
 x_aus:{de:"Aus",en:"Off",hi:"बंद",ml:"ഓഫ്",ta:"அணை",te:"ఆఫ్",kn:"ಆಫ್",ur:"بند"},
@@ -2993,15 +2997,28 @@ document.addEventListener('click',e=>{
   const tb=e.target.closest('[data-tempo]');if(tb){try{localStorage.setItem('b2.tempo',tb.dataset.tempo)}catch(_){}document.querySelectorAll('[data-tempo]').forEach(b=>b.classList.toggle('on',b.dataset.tempo===tb.dataset.tempo));return}
   const z=e.target.closest('[data-zeile]');if(z&&DLG[+z.dataset.zeile]){document.querySelectorAll('.zeile.spielt').forEach(x=>x.classList.remove('spielt'));z.classList.add('spielt');setTimeout(()=>z.classList.remove('spielt'),2500);speak([DLG[+z.dataset.zeile]])}
 });
+/* ---------- Stimmen: natürlichste deutsche Stimme wählen ---------- */
+const STIMMEN=()=>{let v=[];try{v=speechSynthesis.getVoices().filter(x=>/^de([-_]|$)/i.test(x.lang))}catch(e){}
+  const sc=x=>{const n=x.name.toLowerCase();return (/natural|neural|premium|enhanced|wavenet|online|hohe|high/.test(n)?6:0)+(/google/.test(n)?3:0)+(/anna|petra|helena|katja|conrad|markus|yannick/.test(n)?2:0)+(x.localService===false?1:0)+(/^de[-_]de/i.test(x.lang)?1:0)-(/compact|espeak|robot/.test(n)?6:0)};
+  return v.map(x=>[x,sc(x)]).sort((a,b)=>b[1]-a[1]).map(a=>a[0])};
+const STIMMWAHL=()=>{try{return localStorage.getItem('b2.stimme')||''}catch(e){return ''}};
+const stimme=(k=0)=>{const v=STIMMEN();if(!v.length) return null;const w=STIMMWAHL();const f=w&&v.find(x=>x.name===w);if(f&&!k) return f;const rest=f?[f,...v.filter(x=>x!==f)]:v;return rest[Math.min(k,rest.length-1)]};
+try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>{const s=$('#stimsel');if(s&&!s.dataset.n) {const c=$('#stimcard');c&&(c.outerHTML=stimHTML(),stimWire())}})}catch(e){}
+const stimHTML=()=>{if(!('speechSynthesis' in window)||KI_MOEGLICH) return '';const v=STIMMEN(),w=STIMMWAHL();
+  return `<div class="card" id="stimcard" style="margin-top:12px"><h3>🔊 ${tx('v_h')}</h3><div class="erin"><select id="stimsel" class="cpsel"${v.length?' data-n="'+v.length+'"':''}><option value="">${tx('v_auto')}</option>${v.map(x=>`<option value="${esc(x.name)}"${x.name===w?' selected':''}>${esc(x.name)}</option>`).join('')}</select><button id="stimtest">▶ ${tx('v_test')}</button></div><p class="small">${tx('v_tipp')}</p></div>`};
+function stimWire(){const s=$('#stimsel');if(!s) return;
+  s.addEventListener('change',()=>{try{localStorage.setItem('b2.stimme',s.value)}catch(e){}speak([['A','Guten Tag! So klinge ich jetzt.']])});
+  $('#stimtest').addEventListener('click',()=>speak([['A','Guten Tag! Ich bin Frau Hansen.'],['B','Hallo, ich heiße Anjali. Ich bin neu hier.']]))}
 function speak(dialog){
   if(AI.tts){AI.tts.speak(dialog.map(([w,t])=>({text:t,voice:w==='A'?'airy':w==='C'?'buttery':'rounded',language:'de'}))).catch(()=>{});return}
   try{
     speechSynthesis.cancel();
-    const v=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));
+    const n=STIMMEN().length;
     dialog.forEach(([who,t])=>{
-      const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.95*TEMPO();
-      if(v.length) u.voice=v[Math.min({A:0,B:1,C:2}[who]||0,v.length-1)];
-      u.pitch=who==='A'?1:who==='C'?1.15:0.8;speechSynthesis.speak(u);
+      const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=TEMPO();
+      const i={A:0,B:1,C:2}[who]||0,v=stimme(i);if(v) u.voice=v;
+      /* gleiche Stimme für mehrere Sprecher: nur ganz leicht anders, damit es natürlich bleibt */
+      u.pitch=n>i?1:[1,.92,1.08][i];speechSynthesis.speak(u);
     });
   }catch(e){}
 }
@@ -3090,7 +3107,7 @@ function sprechen(x){
 function sayDE(text){
   const txt=text.replace(/\(.*?\)/g,'').trim();
   if(AI.tts){AI.tts.speak(txt,{language:'de'}).catch(()=>{});return true}
-  try{if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';u.rate=TEMPO();const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v) u.voice=v;speechSynthesis.speak(u);return true}}catch(e){}
+  try{if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';u.rate=TEMPO();const v=stimme(0);if(v) u.voice=v;speechSynthesis.speak(u);return true}}catch(e){}
   return false;
 }
 function wortschatz(){
