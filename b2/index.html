@@ -241,6 +241,9 @@ a.card:hover{transform:translateY(-3px)}
 :root[data-theme=dark] .badge:not(.has){background:#1a2050}:root[data-theme=dark] .fhlink{background:linear-gradient(135deg,#1f2657,#3a1f3a);color:var(--ink)}
 .plan .small,.plan a{color:#5a5f80}.badge.has,.badge.has .small{color:#3a2a10}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .badge:not(.has){background:#1a2050;border-color:#333b74}:root:not([data-theme=light]) #reset{color:#ff9a9a!important;border-color:#a33!important}}
+
+main p,main h1,main h2,main h3,main li,main b,main span,main label{overflow-wrap:break-word}
+@media(max-width:360px){main h1{font-size:min(2em,9.5vw)}}
 </style>
 </head>
 <body>
@@ -1734,10 +1737,10 @@ function plan(){
   const phase=wo==null?2:wo>8?1:wo>4?2:3, tg=TAG(), items=[], n={30:2,60:3,120:4,240:5}[S.minuten]||3, kn=S.niveau?kursNext():null;
   const fz=faelligZahl();
   const M=[['lesen',[...LESEN],pct(LESEN)],['hoeren',[...HOEREN],pct(HOEREN)],['grammatik',[...GRAMMATIK],gramPct()],['schreiben',SCHREIBEN,schreibPct()],['sprechen',[...SPRECHEN,...ROLLEN],sprechPct()]];
-  const nextIn=([b,l])=>{const x=l.find(x=>!S.stars[x.id])||l.find(x=>(S.stars[x.id]||0)<3)||l[0];return {go:b+'-'+x.id,txt:t('m_'+b)+': '+(x.titel||x.themen[0]),done:!!tg.ex[b]}};
-  const prfg=M.filter(x=>x[0]!=='grammatik').slice().sort((a,b)=>a[2]-b[2]);
+  const pk=(tg.pick=tg.pick||{});const nextIn=([b,l])=>{let x=pk[b]&&l.find(y=>y.id===pk[b]);if(!x){x=l.find(x=>!S.stars[x.id])||l.find(x=>(S.stars[x.id]||0)<3)||l[0];pk[b]=x.id}return {go:b+'-'+x.id,txt:t('m_'+b)+': '+(x.titel||x.themen[0]),done:!!tg.ex[b]}};
+  if(!tg.prf) tg.prf=M.filter(x=>x[0]!=='grammatik').slice().sort((a,b)=>a[2]-b[2]).map(x=>x[0]);const prfg=tg.prf.map(b=>M.find(m=>m[0]===b));
   const fehlerItem=()=>{if(S.fehler.length||tg.fok) items.push({go:'fehler',txt:t('pl_fehler',Math.min(3,S.fehler.length+tg.fok)),done:tg.fok>=Math.min(3,S.fehler.length+tg.fok)})};
-  if(kn){
+  if(kn&&kn.niv!=='B2'){
     const kz=n>=4?2:1;
     items.push({go:'kurs-'+kn.id,txt:t('pl_kurs',kn.niv,kn.titel)+(kz>1?' · 2×':''),done:(tg.kn||0)>=kz});
     const vz=n>=4?15:10;items.push({go:'wortschatz',txt:t('pl_vok',vz),done:tg.vok>=vz||(fz===0&&tg.vok>0)});
@@ -1746,6 +1749,7 @@ function plan(){
     fehlerItem();
     return {wo,phase,items,kurs:kn.niv};
   }
+  if(kn&&phase!==3) items.push({go:'kurs-'+kn.id,txt:t('pl_kurs',kn.niv,kn.titel),done:(tg.kn||0)>=1});
   const vz=phase===1||n>=4?15:10;
   items.push({go:'wortschatz',txt:t('pl_vok',vz),done:tg.vok>=vz||(fz===0&&tg.vok>0)});
   if(phase===1&&n>=3) items.push(nextIn(M[2]));
@@ -2182,7 +2186,7 @@ function wortschatz(){
   wortschatzKarten(tabs,wire);
 }
 const mischen=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const NOMEN=()=>VOKABELN.map((v,i)=>[v,i]).filter(([v,i])=>VSICHT(i)&&/^(der|die|das) [A-ZÄÖÜ]/.test(v[1])&&!v[1].includes('/')&&!v[1].includes(',')&&!v[1].includes('('));
+const NOMEN=()=>VOKABELN.map((v,i)=>[v,i]).filter(([v,i])=>VSICHT(i)&&/^(der|die|das) [A-ZÄÖÜ][^ ]*$/.test(v[1])&&!v[1].includes('/')&&!v[1].includes(',')&&!v[1].includes('('));
 function artikelQuiz(tabs,wire){
   let n=0,r=0,q=mischen(NOMEN()).slice(0,10);
   const draw=()=>{
