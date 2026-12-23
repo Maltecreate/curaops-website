@@ -35,6 +35,7 @@
 @font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/noto-naskh-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 @font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 .gtruhe{width:100%;margin-top:12px;min-height:48px;font-weight:800;animation:gwackel 1.6s ease-in-out infinite}.gtruhe.ok{animation:none;text-align:center}@keyframes gwackel{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-2deg)}90%{transform:rotate(2deg)}95%{transform:rotate(-1deg)}}@media (prefers-reduced-motion:reduce){.gtruhe{animation:none}}
+.sbziel,.sbpool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border-radius:14px;margin:10px 0}.sbziel{border:2px dashed var(--line);background:light-dark(#f6f7fb,#1d2233)}.sbw{min-height:44px;padding:6px 14px;border-radius:12px;font-size:1.05rem}.sbres{font-weight:700;padding:10px;border-radius:12px}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -3543,6 +3544,7 @@ function qFrage(rnd,pool,alle,ohneQ){alle=alle||pool;const ART=/^(der|die|das) (
  if(typ<.45) return {k:t('v_welche'),f:esc(v[1]),de:v[1],o:ix.map(k=>esc(uebers(k))),r:ix.indexOf(i),lde:1,idx:i};
  return {k:tx('q_wort'),f:esc(uebers(i)),de:v[1],o:ix.map(k=>esc(VOKABELN[k][1])),r:ix.indexOf(i),ode:1,idx:i}}
 function quizArena(id){gInit();const z=QZST();
+ if(id==='satzbau') return satzbau();
  if(id==='blitz') return qSpiel({modus:'blitz'});
  if(id==='tag') return qSpiel({modus:'tag',seed:QSEED('tag'+heute())});
  if(id==='duell') return qSpiel({modus:'duell',seed:Math.floor(Math.random()*1e9)});
@@ -3550,6 +3552,7 @@ function quizArena(id){gInit();const z=QZST();
  const sw=SCHWACH().length;
  const heuteOk=z.tag===heute();
  app.innerHTML=`<div class="wrap"><h2>🎮 ${tx('qa_h')}</h2><p>${tx('qa_t')}</p><div class="qhub">
+  <a class="card qmode" href="#quiz-satzbau" style="--qc:#7c5cff"><span class="qic">🧩</span><span class="qmid"><b>${tx('sb_h')}</b><span class="small">${tx('sb_k')}</span></span><span class="qtag">${S.stars.sb?starHTML(S.stars.sb):'›'}</span></a>
   <a class="card qmode" href="#quiz-blitz" style="--qc:#f5a524"><span class="qic">⚡</span><span class="qmid"><b>${tx('qb_h')}</b><span class="small">${tx('qb_t')}</span></span><span class="qtag">🏆 ${z.best||0}</span></a>
   <a class="card qmode" href="#quiz-tag" style="--qc:#2fbf71"><span class="qic">📅</span><span class="qmid"><b>${tx('qt_h')}</b><span class="small">${heuteOk?tx('q_heute'):tx('qt_t')}</span></span><span class="qtag">${heuteOk?'✅ '+z.tagR+'/10':'+50 XP'}</span></a>
   <a class="card qmode" href="#quiz-duell" style="--qc:#ff5c8a"><span class="qic">⚔️</span><span class="qmid"><b>${tx('qd_h')}</b><span class="small">${tx('qd_t')}</span></span><span class="qtag">›</span></a>
@@ -3621,7 +3624,7 @@ function dlKarte(){const w=app.querySelector('.wrap');if(!w||w.querySelector('.d
  a.innerHTML=`<span class="qic">🎙️</span><span class="qmid"><b>${tx('dl_h')}</b><span class="small">${tx('dl_t')}</span></span><span class="qtag">›</span>`;(h&&h.nextElementSibling?h.nextElementSibling:h||w.firstChild).after(a)}
 function dialogListe(){const A=kursAlle().filter(o=>(o.x.dialog||[]).length>=2);
  app.innerHTML=`<div class="wrap"><p><a href="#sprechen">${t('zurueck')}</a></p><h2>🎙️ ${tx('dl_h')}</h2><p>${tx('dl_t')}</p>${dlKann()?'':`<p class="card small">ℹ️ ${tx('dl_kein')}</p>`}
-  ${satzKarten()}<h3 class="dlniv">💬 ${tx('dl_dlg')}</h3>${[NIV[MEINNIV()],...NIV.filter((n,k)=>k!==MEINNIV())].map(n=>{const l=A.filter(o=>o.niv===n);return l.length?`<h3 class="dlniv">${n}</h3><div class="dllist">${l.map(o=>{const sc=S.scores['dl_'+o.x.id];return `<button data-go="dialog-${o.x.id}"><span>${esc(o.x.titel)}<br><span class="small">${esc(o.x.thema||'')}</span></span><span class="small">${sc!=null?(S.stars['dl_'+o.x.id]?starHTML(S.stars['dl_'+o.x.id])+' ':'')+sc+' %':tx('dl_neu')}</span></button>`}).join('')}</div>`:''}).join('')}</div>`}
+  ${satzKarten()}${hdlgHTML()}<h3 class="dlniv">💬 ${tx('dl_dlg')}</h3>${[NIV[MEINNIV()],...NIV.filter((n,k)=>k!==MEINNIV())].map(n=>{const l=A.filter(o=>o.niv===n);return l.length?`<h3 class="dlniv">${n}</h3><div class="dllist">${l.map(o=>{const sc=S.scores['dl_'+o.x.id];return `<button data-go="dialog-${o.x.id}"><span>${esc(o.x.titel)}<br><span class="small">${esc(o.x.thema||'')}</span></span><span class="small">${sc!=null?(S.stars['dl_'+o.x.id]?starHTML(S.stars['dl_'+o.x.id])+' ':'')+sc+' %':tx('dl_neu')}</span></button>`}).join('')}</div>`:''}).join('')}</div>`}
 let DLREC=null;
 function dlStopAlles(){try{DLREC&&DLREC.stop()}catch(e){}DLREC=null}
 function dialogUeben(x){const D=x.dialog,rollen=[...new Set(D.map(l=>l[0]))];let ich=sessionStorage.getItem('b2dlr');if(!rollen.includes(ich)) ich=rollen.includes('B')?'B':rollen[1]||rollen[0];
@@ -3702,6 +3705,27 @@ function satzSet(niv){const L=[];const ok=d=>d.length>=8&&d.length<=70&&/[.!?]$/
  try{kursAlle().filter(o=>o.niv===niv).forEach(o=>{(o.x.woerter||[]).forEach(w=>{const d=String(Array.isArray(w)?w[0]:w).trim();if(ok(d)) L.push(d)});(o.x.dialog||[]).forEach(l=>{const d=String(l[1]||'').trim();if(ok(d)) L.push(d)})})}catch(e){}
  const u=[...new Set(L)];return {id:'satz'+niv,titel:tx('sz_h')+' '+niv,dialog:mischen(u).slice(0,8).map(d=>['B',d])}}
 function satzKarten(){const ich=MEINNIV();return `<h3 class="dlniv">🗣️ ${tx('sz_h')}</h3><p class="small">${tx('sz_t')}</p><div class="dllist">${NIV.filter((n,k)=>k<=ich).reverse().map(n=>{const id='dl_satz'+n,sc=S.scores[id];return `<button data-go="dialog-satz${n}"><span>${tx('sz_h')} ${n}<br><span class="small">${tx('sz_8')}</span></span><span class="small">${sc!=null?(S.stars[id]?starHTML(S.stars[id])+' ':'')+sc+' %':tx('dl_neu')}</span></button>`}).join('')}</div>`}
+
+/* ---------- Runde 6: Hör-Dialoge sprechen, Satzbau ---------- */
+const HDLG=()=>(typeof HOEREN!=='undefined'?HOEREN:[]).filter(h=>Array.isArray(h.dialog)&&h.dialog.length>=4&&new Set(h.dialog.map(l=>l[0])).size===2);
+function hdlgHTML(){if(MEINNIV()<2) return '';const L=HDLG();if(!L.length) return '';
+ return `<details class="gmore"><summary>🎧 ${tx('hd_h')} (${L.length})</summary><p class="small">${tx('hd_t')}</p><div class="dllist">${L.map(h=>{const id='dl_'+h.id,sc=S.scores[id];return `<button data-go="dialog-${h.id}"><span>${esc(h.titel)}<br><span class="small">${esc(h.typ||'')}</span></span><span class="small">${sc!=null?(S.stars[id]?starHTML(S.stars[id])+' ':'')+sc+' %':tx('dl_neu')}</span></button>`}).join('')}</div></details>`}
+function satzbau(){const niv=NIV[MEINNIV()];let pool=[];for(let k=MEINNIV();k>=0&&pool.length<5;k--){pool=pool.concat(satzSet(NIV[k]).dialog.map(d=>d[1]).filter(t=>{const n=t.split(' ').length;return n>=3&&n<=9}))}
+ const Q=pool.slice(0,5);if(Q.length<2) return quizArena();let n=0,r=0;
+ const draw=()=>{if(n>=Q.length){const p=Math.round(r/Q.length*100);stern('sb',sterne(p));punkt(5);
+   app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="card qres" style="text-align:center">${KALLE(p>=80?'jubel':'')}<h2>🧩 ${tx('sb_h')}</h2><p class="dlpct">${r} / ${Q.length}</p>${starHTML(sterne(p))}<div class="dlbar"><button class="mini pbtn" type="button" id="sbneu">🔁 ${t('nochmal')}</button><a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
+   $('#sbneu').addEventListener('click',satzbau);return}
+  const satz=Q[n],W=satz.split(' ');let rest=mischen(W.map((w,k)=>({w,k})));if(rest.map(o=>o.w).join(' ')===satz&&W.length>1) rest.reverse();let wahl=[],fertig=false;
+  const zeig=()=>{app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><h2>🧩 ${tx('sb_h')} · ${n+1}/${Q.length}</h2><p class="small">${tx('sb_t')}</p>
+   <div class="sbziel" lang="de">${wahl.map((o,k)=>`<button type="button" class="sbw" data-raus="${k}">${esc(o.w)}</button>`).join('')||'&nbsp;'}</div>
+   <div class="sbpool" lang="de">${rest.map((o,k)=>`<button type="button" class="sbw" data-rein="${k}">${esc(o.w)}</button>`).join('')}</div>
+   <div id="sbfb"></div><div class="row"><button class="p" id="sbok"${rest.length?' disabled':''}>${tx('sb_pruef')}</button></div></div>`;
+   app.querySelectorAll('[data-rein]').forEach(b=>b.addEventListener('click',()=>{if(fertig) return;wahl.push(rest.splice(+b.dataset.rein,1)[0]);zeig()}));
+   app.querySelectorAll('[data-raus]').forEach(b=>b.addEventListener('click',()=>{if(fertig) return;rest.push(wahl.splice(+b.dataset.raus,1)[0]);zeig()}));
+   $('#sbok').addEventListener('click',()=>{if(fertig) return;fertig=true;const ok=wahl.map(o=>o.w).join(' ')===satz;if(ok) r++;try{ton(ok?'ok':'bad')}catch(e){}try{sayDE(satz)}catch(e){}
+    $('#sbfb').innerHTML=`<p class="${ok?'right':'wrong'} sbres" lang="de">${ok?'✅ ':'❌ '}${esc(satz)}</p>`;const b=$('#sbok');b.textContent=tx('sb_weiter');b.disabled=false;b.onclick=()=>{n++;draw()};b.addEventListener('click',()=>{},{once:true})},{once:true})};
+  zeig()};
+ draw()}
 
 function gPunkt(n){gInit();const l0=LVL(S.xp),x=n*10;S.xp+=x;S.wx.x+=x;const fr0=OUTFITS.filter(OFREI).length;if(n>=5){xpFlug(x);if(n===5){QZ().ue++;if(GLAST&&GLAST.n===3&&Date.now()-GLAST.t<3000){S.xp+=25;S.wx.x+=25;S.perf=(S.perf||0)+1;setTimeout(()=>toast('💯 '+tx('pf_ok')),500)}}}GLAST=null;questCheck();if(OUTFITS.filter(OFREI).length>fr0) setTimeout(()=>toast('👔 '+tx('o_neu')),1800);const l1=LVL(S.xp);if(l1>l0){const r=RANG(l1),f=()=>gFeier(tx('lv_auf'),`${r[0]} ${tx('lv')} ${l1} · ${tx(r[1])}`);setTimeout(()=>{if(document.querySelector('.gfeier')) GQ.push(f);else f()},700)}setTimeout(hchip,0)}
 function gZiel(){const s=serie();let neu=false;if(s>0&&s%7===0&&S.schild<2){S.schild++;neu=true}save();
@@ -4255,6 +4279,13 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+hd_h:{de:"Prüfungsdialoge",en:"Exam dialogues",hi:"परीक्षा संवाद",ml:"പരീക്ഷാ സംഭാഷണങ്ങൾ",ta:"தேர்வு உரையாடல்கள்",te:"పరీక్ష సంభాషణలు",kn:"ಪರೀಕ್ಷಾ ಸಂಭಾಷಣೆಗಳು",ur:"امتحانی مکالمے"},
+hd_t:{de:"Längere Gespräche aus dem Hörtraining. Sprich eine Rolle selbst.",en:"Longer conversations from listening practice. Speak one role yourself.",hi:"सुनने के अभ्यास से लंबी बातचीत। एक भूमिका खुद बोलें।",ml:"കേൾവി പരിശീലനത്തിൽ നിന്നുള്ള നീണ്ട സംഭാഷണങ്ങൾ. ഒരു വേഷം നിങ്ങൾ പറയൂ.",ta:"கேட்டல் பயிற்சியிலிருந்து நீண்ட உரையாடல்கள். ஒரு பாத்திரத்தை நீங்களே பேசுங்கள்.",te:"వినడం సాధన నుండి పొడవైన సంభాషణలు. ఒక పాత్ర మీరే మాట్లాడండి.",kn:"ಆಲಿಸುವ ಅಭ್ಯಾಸದಿಂದ ಉದ್ದ ಸಂಭಾಷಣೆಗಳು. ಒಂದು ಪಾತ್ರವನ್ನು ನೀವೇ ಮಾತನಾಡಿ.",ur:"سننے کی مشق سے لمبی گفتگو۔ ایک کردار خود بولیں۔"},
+sb_h:{de:"Satzbau",en:"Sentence builder",hi:"वाक्य बनाओ",ml:"വാക്യം നിർമ്മിക്കൂ",ta:"வாக்கியம் அமைத்தல்",te:"వాక్య నిర్మాణం",kn:"ವಾಕ್ಯ ರಚನೆ",ur:"جملہ بنائیں"},
+sb_k:{de:"Bring die Wörter in die richtige Reihenfolge.",en:"Put the words in the right order.",hi:"शब्दों को सही क्रम में रखें।",ml:"വാക്കുകൾ ശരിയായ ക്രമത്തിലാക്കൂ.",ta:"சொற்களைச் சரியான வரிசையில் வையுங்கள்.",te:"పదాలను సరైన క్రమంలో పెట్టండి.",kn:"ಪದಗಳನ್ನು ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಇಡಿ.",ur:"الفاظ کو صحیح ترتیب میں رکھیں۔"},
+sb_t:{de:"Tippe die Wörter der Reihe nach an. Nochmal tippen nimmt ein Wort zurück.",en:"Tap the words in order. Tap again to take a word back.",hi:"शब्दों को क्रम से टैप करें। दोबारा टैप करने पर शब्द वापस जाता है।",ml:"വാക്കുകൾ ക്രമത്തിൽ ടാപ്പ് ചെയ്യൂ. വീണ്ടും ടാപ്പ് ചെയ്താൽ വാക്ക് തിരികെ പോകും.",ta:"சொற்களை வரிசையாகத் தட்டுங்கள். மீண்டும் தட்டினால் சொல் திரும்பும்.",te:"పదాలను వరుసగా నొక్కండి. మళ్ళీ నొక్కితే పదం వెనక్కి వెళ్తుంది.",kn:"ಪದಗಳನ್ನು ಕ್ರಮವಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ. ಮತ್ತೆ ಟ್ಯಾಪ್ ಮಾಡಿದರೆ ಪದ ಹಿಂತಿರುಗುತ್ತದೆ.",ur:"الفاظ کو ترتیب سے ٹیپ کریں۔ دوبارہ ٹیپ کرنے سے لفظ واپس جاتا ہے۔"},
+sb_pruef:{de:"Prüfen",en:"Check",hi:"जाँचें",ml:"പരിശോധിക്കൂ",ta:"சரிபார்",te:"తనిఖీ",kn:"ಪರಿಶೀಲಿಸಿ",ur:"جانچیں"},
+sb_weiter:{de:"Weiter",en:"Next",hi:"आगे",ml:"അടുത്തത്",ta:"அடுத்து",te:"తర్వాత",kn:"ಮುಂದೆ",ur:"آگے"},
 cb_t:{de:"{0} richtig in Folge!",en:"{0} correct in a row!",hi:"लगातार {0} सही!",ml:"തുടർച്ചയായി {0} ശരി!",ta:"தொடர்ந்து {0} சரி!",te:"వరుసగా {0} సరైనవి!",kn:"ಸತತ {0} ಸರಿ!",ur:"لگاتار {0} درست!"},
 tr_btn:{de:"Tagestruhe öffnen",en:"Open your daily chest",hi:"आज का खज़ाना खोलें",ml:"ഇന്നത്തെ പെട്ടി തുറക്കൂ",ta:"பெட்டியைத் திறக்கவும்",te:"నేటి పెట్టె తెరవండి",kn:"ಇಂದಿನ ಪೆಟ್ಟಿಗೆ ತೆರೆಯಿರಿ",ur:"آج کا صندوق کھولیں"},
 tr_ok:{de:"+{0} XP aus der Tagestruhe. Bis morgen!",en:"+{0} XP from the daily chest. See you tomorrow!",hi:"आज के खज़ाने से +{0} XP। कल मिलते हैं!",ml:"ഇന്നത്തെ പെട്ടിയിൽ നിന്ന് +{0} XP. നാളെ കാണാം!",ta:"பெட்டியிலிருந்து +{0} XP. நாளை சந்திப்போம்!",te:"పెట్టె నుండి +{0} XP. రేపు కలుద్దాం!",kn:"ಪೆಟ್ಟಿಗೆಯಿಂದ +{0} XP. ನಾಳೆ ಸಿಗೋಣ!",ur:"صندوق سے +{0} XP۔ کل ملتے ہیں!"},
@@ -5003,7 +5034,7 @@ try{hdrAva()}catch(e){}
   else if(b==='einstellungen'){einstellungen();if(id) setTimeout(()=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},60)}
   else if(b==='runde') runde();
   else if(b==='quiz') quizArena(id);
-  else if(b==='dialog'){let sx=id&&/^satz(A1|A2|B1|B2)$/.test(id)?satzSet(id.slice(4)):null;if(sx&&sx.dialog.length<2) sx=null;const o=id&&kursAlle().find(o=>o.x.id===id);sx?dialogUeben(sx):o&&(o.x.dialog||[]).length?dialogUeben(o.x):dialogListe()}
+  else if(b==='dialog'){let sx=id&&/^satz(A1|A2|B1|B2)$/.test(id)?satzSet(id.slice(4)):null;if(sx&&sx.dialog.length<2) sx=null;const o=id&&kursAlle().find(o=>o.x.id===id),hx=id&&!o&&HDLG().find(h=>h.id===id);sx?dialogUeben(sx):hx?dialogUeben(hx):o&&(o.x.dialog||[]).length?dialogUeben(o.x):dialogListe()}
   else if(b==='profil') profil();
   else if(b==='kurs'){const o=id&&kursAlle().find(o=>o.x.id===id);o?lektion(o.x,o.niv):kurs()}
   else if(b==='setup') welcome(2);
