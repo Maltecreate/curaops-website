@@ -173,6 +173,7 @@ a.card:hover{transform:translateY(-3px)}
 .welcome{min-height:calc(100vh - 60px)}
 body:has(.welcome) #tabs{display:none!important}
 .modges{margin:-4px 0 10px}.tcard input{margin-top:8px;min-height:44px;border-radius:10px;border:1px solid light-dark(#d5d9e6,#323a6e);padding:6px 10px;width:100%;font:inherit;background:light-dark(#fff,#1b2147);color:inherit}
+.row.kchips.kchips{flex-wrap:wrap!important;overflow:visible;margin:8px 0;padding:0}.kmehr{border-style:dashed!important}
 .kdet{margin-top:12px}.kdet>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:var(--soft);border:1px solid light-dark(#d5d9e6,#323a6e);cursor:pointer;list-style:none}.kdet>summary::-webkit-details-marker{display:none}.kdn{font-weight:800;font-size:1.25em}.kdet>summary .small::after{content:' ▾'}.kdet[open]>summary .small::after{content:' ▴'}.kdet[open]>summary{margin-bottom:8px}
 .sodet summary{cursor:pointer;font-size:1.1em;list-style-position:inside}.sodet[open] summary{margin-bottom:8px}.sodet summary::after{content:' ▾';opacity:.6}.sodet[open] summary::after{content:' ▴'}.welcome .wrap>svg{max-width:220px;display:block;margin:0 auto 8px}.wlgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;max-width:520px}
 .wl{min-height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:1.1rem;font-weight:600;cursor:pointer}
@@ -4124,23 +4125,24 @@ function profil(){const s=profilStats();const zt={z1:'o_z1',z2:'o_z2',z3:'o_z3',
  app.innerHTML=`<div class="wrap"><h2>${S.ava||'🙂'} ${t('pr_h')}</h2>
   <div class="card"><label class="small" for="pname">${t('pr_name')}</label><input id="pname" maxlength="40" value="${esc(S.name||'')}" placeholder="${t('pr_name_ph')}" style="width:100%;min-height:48px;border-radius:12px;border:1px solid #cfd5ea;padding:8px 12px;font:inherit;margin:4px 0 12px">
    <div class="small">${t('pr_bild')}</div><div class="avas">${AVAS.map(a=>`<button class="ava${(S.ava||'🙂')===a?' sel':''}" data-ava="${a}" aria-label="${a}">${a}</button>`).join('')}</div></div>
-  <div class="card" style="margin-top:12px" id="kalle"><h3>👔 ${tx('o_h')}</h3><p class="small">${tx('o_t')}</p><div class="oscr">${OUTFITS.map(o=>{const f=OFREI(o),sel=(S.outfit||'')===o[0];if(o[1]==='x'&&!f) return '';return `<button type="button" class="obtn${sel?' sel':''}" data-outfit="${o[0]}"${f?'':' disabled'} aria-pressed="${sel}">${KALLE('',o[0])}<span>${tx(o[0]?'o_'+o[0]:'o_0')}</span>${f?'':`<span class="small">🔒 ${o[1]==='p10'?tx('o_perf').replace('{0}',(S.perf||0)+'/10'):tx('lv')+' '+o[1]}</span>`}</button>`}).join('')}</div></div>
+  <div class="card" style="margin-top:12px"><h3>📊 ${t('pr_stat')}</h3><div class="pstats">
+   ${box(s.tage,t('pr_tage'))}${box(s.serie,t('pr_serie'))}${box(s.best,t('pr_best'))}${box('★ '+s.sterne,t('pr_sterne'))}${box(s.woerter,t('pr_woerter'))}${box(s.ueb,t('pr_uebungen'))}${box(s.probe==null?'–':s.probe+' %',t('pr_probe'))}</div>
+   <h4 style="margin:16px 0 6px">${t('pr_kal')}</h4><div class="pkal">${tage.map(([k,v])=>`<i class="${v>=ZIEL?'z':v>0?'g':''}" title="${k.split('-').reverse().join('.')}: ${v}"></i>`).join('')}</div><p class="small">${t('pr_kal_t')}</p></div>
   <div class="card" style="margin-top:12px"><h3>🧭 ${t('pr_weg')}</h3>
    <p><b>${t('pr_ziel')}:</b> ${zt?t(zt):'–'}</p><p><b>${t('pr_bereich')}:</b> ${t('b_'+(S.bereich||'andere'))}</p>
    <p><b>${t('pr_niveau')}:</b> ${esc(S.niveau||'A1')}</p><p><b>${t('pr_termin')}:</b> ${S.pruefung?esc(S.pruefung.split('-').reverse().join('.')):t('pr_kein')}</p>
    <p><a href="#setup">${t('o_anpassen')}</a> · <a href="#wege">${t('wg_h')}</a></p></div>
   ${freundeHTML()}
-  <div class="card" style="margin-top:12px"><h3>📊 ${t('pr_stat')}</h3><div class="pstats">
-   ${box(s.tage,t('pr_tage'))}${box(s.serie,t('pr_serie'))}${box(s.best,t('pr_best'))}${box('★ '+s.sterne,t('pr_sterne'))}${box(s.woerter,t('pr_woerter'))}${box(s.ueb,t('pr_uebungen'))}${box(s.probe==null?'–':s.probe+' %',t('pr_probe'))}</div>
-   <h4 style="margin:16px 0 6px">${t('pr_kal')}</h4><div class="pkal">${tage.map(([k,v])=>`<i class="${v>=ZIEL?'z':v>0?'g':''}" title="${k.split('-').reverse().join('.')}: ${v}"></i>`).join('')}</div><p class="small">${t('pr_kal_t')}</p></div>
   <div class="card" style="margin-top:12px"><h3>🏅 ${t('pr_badges')}</h3><p class="small">${t('b_n',BADGES.filter(b=>S.badges[b[0]]).length,BADGES.length)}</p>
    <div class="badges">${BADGES.map(b=>{const has=!!S.badges[b[0]],L=BLANG(b);return `<div class="badge${has?' has':''}" title="${esc(L[1])}"><span class="bico">${b[1]}</span><b>${esc(L[0])}</b></div>`}).join('')}</div></div>
+  <div class="card" style="margin-top:12px" id="kalle"><h3>👔 ${tx('o_h')}</h3><p class="small">${tx('o_t')}</p><div class="oscr">${OUTFITS.map(o=>{const f=OFREI(o),sel=(S.outfit||'')===o[0];if(o[1]==='x'&&!f) return '';return `<button type="button" class="obtn${sel?' sel':''}" data-outfit="${o[0]}"${f?'':' disabled'} aria-pressed="${sel}">${KALLE('',o[0])}<span>${tx(o[0]?'o_'+o[0]:'o_0')}</span>${f?'':`<span class="small">🔒 ${o[1]==='p10'?tx('o_perf').replace('{0}',(S.perf||0)+'/10'):tx('lv')+' '+o[1]}</span>`}</button>`}).join('')}</div></div>
+  <details class="card sodet" style="margin-top:12px"><summary><b>📤 ${tx('pr_mehr')}</b></summary>
   <div class="card" style="margin-top:12px"><h3>📤 ${t('pr_teil_h')}</h3><p>${t('pr_teil_t')}</p><pre class="pteil">${esc(teilText())}</pre>
    <div class="row">${navigator.share?`<button class="a" id="pshare">${t('pr_teil_btn')}</button>`:''}<a class="mini pbtn" id="pwa" href="https://wa.me/?text=${encodeURIComponent(teilText())}" target="_blank" rel="noopener">${t('pr_wa')}</a></div></div>
   <div class="card" style="margin-top:12px"><h3>💾 ${t('pr_sich_h')}</h3><p>${t('pr_sich_t')}</p>
    <div class="row"><button class="a" id="pdown">${t('pr_down')}</button><button class="mini" id="pcopy">${t('pr_copy')}</button></div>
    <div class="row" style="margin-top:10px"><label class="mini pbtn" for="pfile">${t('pr_load')}</label><input type="file" id="pfile" accept=".json,application/json,text/plain" hidden><button class="mini" id="ppastebtn">${t('pr_paste')}</button></div>
-   <div id="ppaste" hidden style="margin-top:10px"><textarea id="ptxt" placeholder="${t('pr_paste_ph')}" style="min-height:90px"></textarea><button class="a" id="pgo" style="margin-top:8px">${t('pr_load')}</button></div></div>
+   <div id="ppaste" hidden style="margin-top:10px"><textarea id="ptxt" placeholder="${t('pr_paste_ph')}" style="min-height:90px"></textarea><button class="a" id="pgo" style="margin-top:8px">${t('pr_load')}</button></div></div></details>
  </div>`;
  $('#pname').addEventListener('input',e=>{S.name=e.target.value.trim();save();const w=$('#pwa');if(w) w.href='https://wa.me/?text='+encodeURIComponent(teilText());const p=app.querySelector('.pteil');if(p) p.textContent=teilText();hdrAva()});
  app.querySelectorAll('[data-ava]').forEach(b=>b.addEventListener('click',()=>{S.ava=b.dataset.ava;save();hdrAva();profil()}));
@@ -4264,6 +4266,9 @@ gm_mehr:{de:"Mehr: Level, Wort des Tages, Quiz, Liga",en:"More: level, word of t
 nv_h:{de:"Hinweis für {0}",en:"Note for {0}",hi:"{0} के लिए सूचना",ml:"{0} ന് ഒരു കുറിപ്പ്",ta:"{0} க்கான குறிப்பு",te:"{0} కోసం సూచన",kn:"{0} ಗಾಗಿ ಸೂಚನೆ",ur:"{0} کے لیے نوٹ"},
 nv_t:{de:"Das hier sind echte Prüfungsaufgaben auf B2-Niveau. Für den Anfang sind sie noch zu schwer. Lerne zuerst im Kurs, hier antippen.",en:"These are real B2 exam tasks. They are still too hard for a beginner. Learn in the course first, tap here.",hi:"ये असली B2 परीक्षा के कार्य हैं। शुरुआत के लिए ये अभी बहुत कठिन हैं। पहले कोर्स में सीखें, यहाँ टैप करें।",ml:"ഇവ യഥാർത്ഥ B2 പരീക്ഷാ ജോലികളാണ്. തുടക്കക്കാർക്ക് ഇപ്പോൾ ഇത് വളരെ ബുദ്ധിമുട്ടാണ്. ആദ്യം കോഴ്സിൽ പഠിക്കൂ, ഇവിടെ ടാപ്പ് ചെയ്യൂ.",ta:"இவை உண்மையான B2 தேர்வுப் பணிகள். தொடக்கத்தில் இவை இன்னும் கடினம். முதலில் பாடநெறியில் கற்கவும், இங்கே தட்டவும்.",te:"ఇవి నిజమైన B2 పరీక్ష పనులు. ప్రారంభంలో ఇవి ఇంకా కష్టం. ముందు కోర్సులో నేర్చుకోండి, ఇక్కడ నొక్కండి.",kn:"ಇವು ನಿಜವಾದ B2 ಪರೀಕ್ಷಾ ಕಾರ್ಯಗಳು. ಆರಂಭದಲ್ಲಿ ಇವು ಇನ್ನೂ ಕಷ್ಟ. ಮೊದಲು ಕೋರ್ಸ್‌ನಲ್ಲಿ ಕಲಿಯಿರಿ, ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",ur:"یہ اصل B2 امتحان کے کام ہیں۔ شروع میں یہ ابھی بہت مشکل ہیں۔ پہلے کورس میں سیکھیں، یہاں ٹیپ کریں۔"},
 nv_dein:{de:"Passend für dich ({0} und leichter)",en:"Right for you ({0} and easier)",hi:"आपके लिए सही ({0} और आसान)",ml:"നിങ്ങൾക്ക് അനുയോജ്യം ({0} യും എളുപ്പമുള്ളതും)",ta:"உங்களுக்கு ஏற்றது ({0} மற்றும் எளிதானவை)",te:"మీకు సరైనవి ({0} మరియు సులభమైనవి)",kn:"ನಿಮಗೆ ಸೂಕ್ತ ({0} ಮತ್ತು ಸುಲಭ)",ur:"آپ کے لیے موزوں ({0} اور آسان)"},
+v_themen:{de:"Alle Themen",en:"All topics",hi:"सभी विषय",ml:"എല്ലാ വിഷയങ്ങളും",ta:"அனைத்து தலைப்புகள்",te:"అన్ని అంశాలు",kn:"ಎಲ್ಲಾ ವಿಷಯಗಳು",ur:"تمام موضوعات"},
+p_mehr_saetze:{de:"Weitere Prüfungssätze",en:"More exam sets",hi:"और परीक्षा सेट",ml:"കൂടുതൽ പരീക്ഷാ സെറ്റുകൾ",ta:"மேலும் தேர்வுத் தொகுப்புகள்",te:"మరిన్ని పరీక్షా సెట్లు",kn:"ಇನ್ನಷ್ಟು ಪರೀಕ್ಷಾ ಸೆಟ್‌ಗಳು",ur:"مزید امتحانی سیٹ"},
+pr_mehr:{de:"Teilen und sichern",en:"Share and back up",hi:"साझा करें और बैकअप लें",ml:"പങ്കിടുക, ബാക്കപ്പ് എടുക്കുക",ta:"பகிர்ந்து காப்புப்பிரதி எடு",te:"షేర్ చేసి బ్యాకప్ తీసుకోండి",kn:"ಹಂಚಿ ಮತ್ತು ಬ್ಯಾಕಪ್ ಮಾಡಿ",ur:"شیئر اور بیک اپ"},
 set_mehr:{de:"Mehr Einstellungen",en:"More settings",hi:"और सेटिंग्स",ml:"കൂടുതൽ ക്രമീകരണങ്ങൾ",ta:"மேலும் அமைப்புகள்",te:"మరిన్ని సెట్టింగ్‌లు",kn:"ಇನ್ನಷ್ಟು ಸೆಟ್ಟಿಂಗ್‌ಗಳು",ur:"مزید ترتیبات"},
 nv_spaeter:{de:"Für später",en:"For later",hi:"बाद के लिए",ml:"പിന്നീടത്തേക്ക്",ta:"பின்னர்",te:"తర్వాత కోసం",kn:"ನಂತರಕ್ಕೆ",ur:"بعد کے لیے"},
 nv_spaeter_t:{de:"Schwerere Themen. Du kannst sie schon öffnen, aber sie sind noch nicht dran.",en:"Harder topics. You can open them, but they are not due yet.",hi:"कठिन विषय। आप इन्हें खोल सकते हैं, पर अभी इनकी बारी नहीं है।",ml:"കൂടുതൽ കഠിനമായ വിഷയങ്ങൾ. തുറക്കാം, പക്ഷേ ഇപ്പോൾ ഇവയുടെ സമയമായിട്ടില്ല.",ta:"கடினமான தலைப்புகள். திறக்கலாம், ஆனால் இன்னும் நேரம் வரவில்லை.",te:"కష్టమైన అంశాలు. తెరవవచ్చు, కానీ ఇంకా వీటి సమయం రాలేదు.",kn:"ಕಠಿಣ ವಿಷಯಗಳು. ತೆರೆಯಬಹುದು, ಆದರೆ ಇನ್ನೂ ಸಮಯ ಬಂದಿಲ್ಲ.",ur:"مشکل موضوعات۔ آپ انہیں کھول سکتے ہیں، لیکن ابھی ان کی باری نہیں۔"},
@@ -4604,14 +4609,15 @@ function vokQuiz(tabs,wire){
       $('#nx').addEventListener('click',()=>{n++;draw()});$('#nx').focus()}));
   };draw();
 }
+let KMEHR=false;
 function wortschatzKarten(tabs,wire){
   let kat=sessionStorage.getItem('b2kat')||'Alle',extra=false,nivAus=false;if(!KATS().includes(kat)) kat='Alle';
   const kats=KATS();
   const pool=()=>VOKABELN.map((v,i)=>[v,i]).filter(([v,i])=>VSICHT(i)&&(kat==='Alle'||v[0]===kat)&&(extra||faellig(i))&&(nivAus||wOk(i))).sort((a,b)=>(S.vok[a[1]]||0)-(S.vok[b[1]]||0)||Math.random()-.5);
-  let q=pool(),auf=false;{const alle=VOKABELN.filter((v,i)=>VSICHT(i)&&(kat==='Alle'||v[0]===kat)),ok=alle.filter((v,i)=>wOk(VOKABELN.indexOf(v)));if(ok.length<10){nivAus=true;q=pool()}}
+  const nivPruef=()=>{nivAus=false;const ok=VOKABELN.filter((v,i)=>VSICHT(i)&&(kat==='Alle'||v[0]===kat)&&wOk(i));if(ok.length<10) nivAus=true};nivPruef();let q=pool(),auf=false;
   const draw=()=>{
     const head=`<h2>${t('m_wortschatz')}</h2>${tabs}
-     <div class="row">${kats.map(c=>`<button class="${c===kat?'p':''}" data-k="${c}">${t('k_'+c)}</button>`).join('')}</div>
+     <div class="row kchips">${(KMEHR?kats:kats.slice(0,8).concat(kats.slice(0,8).includes(kat)?[]:[kat])).map(c=>`<button class="${c===kat?'p':''}" data-k="${c}">${t('k_'+c)}</button>`).join('')}${kats.length>8?`<button type="button" class="kmehr" data-kmehr="1">${KMEHR?'−':'＋'} ${tx('v_themen')}</button>`:''}</div>
      <div class="row"><span class="small">${t('vorderseite')}</span><button class="${S.richtung==='de'?'p':''}" data-r="de">Deutsch</button><button class="${S.richtung==='en'?'p':''}" data-r="en">${TRNAME()}</button></div>`;
     const foot=`<div class="bar"><i style="width:${vokPct()}%"></i></div><p class="small">${t('vok_stand',vokPct(),faelligZahl())}</p>`;
     if(!q.length){
@@ -4639,8 +4645,9 @@ function wortschatzKarten(tabs,wire){
     $('#no').addEventListener('click',()=>{if(!auf){flip();return}try{ton('bad')}catch(e){}S.vok[i]=0;S.due[i]=heute();punkt();q.push(q.shift());auf=false;draw()});
     $('#say').addEventListener('click',()=>{if(!sayDE(v[1])) $('#sayst').textContent=t('keintts')});
     }
-    app.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{kat=b.dataset.k;try{sessionStorage.setItem('b2kat',kat)}catch(e){};q=pool();auf=false;draw()}));
+    app.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{kat=b.dataset.k;try{sessionStorage.setItem('b2kat',kat)}catch(e){};nivPruef();q=pool();auf=false;draw()}));
     app.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{S.richtung=b.dataset.r;save();auf=false;draw()}));wire();
+    app.querySelectorAll('[data-kmehr]').forEach(b=>b.addEventListener('click',()=>{KMEHR=!KMEHR;draw()}));
   };draw();
 }
 
@@ -4704,7 +4711,7 @@ function probe(){
    ${S.prun&&MODI[S.prun.mk]?`<div class="card" id="prun" style="border:2px solid var(--c)"><h3>⏸ ${t('p_fort_h')}</h3><p>${esc(t('p_fort_t',modName(S.prun.mk),S.prun.erg.length+1,MODI[S.prun.mk].teile.length,Math.max(0,Math.round((S.prun.ende-Date.now())/60000))))}</p><div class="row"><button class="p" id="pfort">${t('p_fort')}</button><button id="pverw">${t('p_verwerfen')}</button></div></div>`:''}
    <p>${t('p_intro')}</p>
    <h3>${t('p_saetze_h')}</h3><p class="small">${t('p_saetze_t')}</p>
-   <div class="grid">${Object.keys(SAETZE).map(k=>`<div class="card satz"><h3>📝 ${t('p_satz',k)}</h3><div class="satzmods">${['lesen','hoeren','schreiben'].map(mod=>{const mk='s'+k+mod,best=Math.max(-1,...S.probe.filter(x=>x.m===mk).map(x=>x.p));return `<button class="satzbtn" style="--c:${modOf(mod)}" data-modus="${mk}" ${mod==='schreiben'?'data-ai="sample" hidden':''}><b>${t('m_'+mod)}</b><span class="small">${t('min',SZEIT[mod])}${best>=0?' · '+best+' %'+(best>=60?' ✓':''):''}</span></button>`}).join('')}</div></div>`).join('')}</div>
+   ${(()=>{const an=k=>S.probe.some(x=>/^s\d+/.test(x.m)&&x.m.match(/^s(\d+)/)[1]===String(k));let frei=0;const zeig=Object.keys(SAETZE).filter(k=>an(k)||frei++<3),rest=Object.keys(SAETZE).filter(k=>!zeig.includes(k));const sk=k=>`<div class="card satz"><h3>📝 ${t('p_satz',k)}</h3><div class="satzmods">${['lesen','hoeren','schreiben'].map(mod=>{const mk='s'+k+mod,best=Math.max(-1,...S.probe.filter(x=>x.m===mk).map(x=>x.p));return `<button class="satzbtn" style="--c:${modOf(mod)}" data-modus="${mk}" ${mod==='schreiben'?'data-ai="sample" hidden':''}><b>${t('m_'+mod)}</b><span class="small">${t('min',SZEIT[mod])}${best>=0?' · '+best+' %'+(best>=60?' ✓':''):''}</span></button>`}).join('')}</div></div>`;return `<div class="grid">${zeig.map(sk).join('')}</div>${rest.length?`<details class="card sodet" style="margin-top:12px"><summary><b>${tx('p_mehr_saetze')} (${rest.length})</b></summary><div class="grid">${rest.map(sk).join('')}</div></details>`:''}`})()}
    <h3 style="margin-top:22px">${t('p_schnelltests')}</h3>
    <div class="grid">${Object.entries(MODI).filter(([k,m])=>!m.satz).map(([k,m])=>`<div class="card" style="--c:${k==='komplett'?'#8e4fe0':k==='lh'?'#2f6fec':'#0ea5a4'}" ${m.ki?'data-ai="sample" hidden':''}>
      <h3>${t(m.name)}</h3><div class="timer" style="font-size:26px">${t('min',m.min)}</div><p class="small">${t(m.text)}</p>
