@@ -36,6 +36,7 @@
 @font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 .spchk{margin-top:12px}.spl{list-style:none;padding:0;margin:6px 0}.spl li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;margin:4px 0}.spz{padding:8px 10px;border-radius:10px;font-weight:700}
 .kregen{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999}.kregen i{position:absolute;top:-20px;border-radius:2px;animation:kregenfall linear forwards}@keyframes kregenfall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
+.abrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.abb{min-height:64px;font-size:1.35rem;font-weight:800;border-radius:16px}.ab-der{--ac:#2f6fec}.ab-die{--ac:#e5484d}.ab-das{--ac:#2fbf71}.abb{border:3px solid var(--ac)}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -3656,6 +3657,8 @@ function qFrage(rnd,pool,alle,ohneQ){alle=alle||pool;const ART=/^(der|die|das) (
  if(typ<.45) return {k:t('v_welche'),f:esc(v[1]),de:v[1],o:ix.map(k=>esc(uebers(k))),r:ix.indexOf(i),lde:1,idx:i};
  return {k:tx('q_wort'),f:esc(uebers(i)),de:v[1],o:ix.map(k=>esc(VOKABELN[k][1])),r:ix.indexOf(i),ode:1,idx:i}}
 function quizArena(id){gInit();const z=QZST();
+ if(id==='artikel') return artikelBlitz();
+ if(id==='diktat') return diktatSpiel();
  if(id==='satzbau') return satzbau();
  if(id==='hoeren') return hoerSpiel();
  if(id==='memory') return memorySpiel();
@@ -3667,6 +3670,8 @@ function quizArena(id){gInit();const z=QZST();
  const sw=SCHWACH().length;
  const heuteOk=z.tag===heute();
  app.innerHTML=`<div class="wrap"><h2>🎮 ${tx('qa_h')}</h2><p>${tx('qa_t')}</p><div class="qhub">
+  <a class="card qmode" href="#quiz-artikel" style="--qc:#f5a524"><span class="qic">⚡</span><span class="qmid"><b>${tx('ab_h')}</b><span class="small">${tx('ab_k')}</span></span><span class="qtag">${S.stars.spa?starHTML(S.stars.spa):'›'}</span></a>
+  <a class="card qmode" href="#quiz-diktat" style="--qc:#0ea5a4"><span class="qic">✍️</span><span class="qmid"><b>${tx('dk_h')}</b><span class="small">${tx('dk_k')}</span></span><span class="qtag">${S.stars.spd?starHTML(S.stars.spd):'›'}</span></a>
   <a class="card qmode" href="#quiz-hoeren" style="--qc:#0ea5a4"><span class="qic">🎧</span><span class="qmid"><b>${tx('sh_h')}</b><span class="small">${tx('sh_k')}</span></span><span class="qtag">${S.stars.sph?starHTML(S.stars.sph):'›'}</span></a>
   <a class="card qmode" href="#quiz-memory" style="--qc:#2f6fec"><span class="qic">🃏</span><span class="qmid"><b>${tx('sm_h')}</b><span class="small">${tx('sm_k')}</span></span><span class="qtag">${S.stars.spm?starHTML(S.stars.spm):'›'}</span></a>
   <a class="card qmode" href="#quiz-salat" style="--qc:#e5484d"><span class="qic">🔤</span><span class="qmid"><b>${tx('ss_h')}</b><span class="small">${tx('ss_k')}</span></span><span class="qtag">${S.stars.sps?starHTML(S.stars.sps):'›'}</span></a>
@@ -3822,7 +3827,7 @@ function truheHTML(z){if(z<ZIEL||S.truhe===heute()) return '';
 function satzSet(niv){const L=[];const ok=d=>d.length>=8&&d.length<=70&&/[.!?]$/.test(d)&&!/[\/(…+–]/.test(d)&&d.split(' ').length>=2;
  try{kursAlle().filter(o=>o.niv===niv).forEach(o=>{(o.x.woerter||[]).forEach(w=>{const d=String(Array.isArray(w)?w[0]:w).trim();if(ok(d)) L.push(d)});(o.x.dialog||[]).forEach(l=>{const d=String(l[1]||'').trim();if(ok(d)) L.push(d)})})}catch(e){}
  const u=[...new Set(L)];return {id:'satz'+niv,titel:tx('sz_h')+' '+niv,dialog:mischen(u).slice(0,8).map(d=>['B',d])}}
-function satzKarten(){const ich=MEINNIV();return `<h3 class="dlniv">🗣️ ${tx('sz_h')}</h3><p class="small">${tx('sz_t')}</p><div class="dllist">${NIV.filter((n,k)=>k<=ich).reverse().map(n=>{const id='dl_satz'+n,sc=S.scores[id];return `<button data-go="dialog-satz${n}"><span>${tx('sz_h')} ${n}<br><span class="small">${tx('sz_8')}</span></span><span class="small">${sc!=null?(S.stars[id]?starHTML(S.stars[id])+' ':'')+sc+' %':tx('dl_neu')}</span></button>`}).join('')}</div>`}
+function satzKarten(){const ich=MEINNIV();return `<h3 class="dlniv">🗣️ ${tx('sz_h')}</h3><p class="small">${tx('sz_t')}</p><div class="dllist"><button data-go="dialog-zahlen"><span>🔢 ${tx('zs_h')}<br><span class="small">${tx('zs_t')}</span></span><span class="small">${S.scores.dl_zahlen!=null?(S.stars.dl_zahlen?starHTML(S.stars.dl_zahlen)+' ':'')+S.scores.dl_zahlen+' %':tx('dl_neu')}</span></button>${NIV.filter((n,k)=>k<=ich).reverse().map(n=>{const id='dl_satz'+n,sc=S.scores[id];return `<button data-go="dialog-satz${n}"><span>${tx('sz_h')} ${n}<br><span class="small">${tx('sz_8')}</span></span><span class="small">${sc!=null?(S.stars[id]?starHTML(S.stars[id])+' ':'')+sc+' %':tx('dl_neu')}</span></button>`}).join('')}</div>`}
 
 /* ---------- Runde 6: Hör-Dialoge sprechen, Satzbau ---------- */
 const HDLG=()=>(typeof HOEREN!=='undefined'?HOEREN:[]).filter(h=>Array.isArray(h.dialog)&&h.dialog.length>=4&&new Set(h.dialog.map(l=>l[0])).size===2);
@@ -3897,6 +3902,36 @@ function konfetti(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matche
  const w=document.createElement('div');w.className='kregen';w.setAttribute('aria-hidden','true');
  w.innerHTML=Array.from({length:90},(_,i)=>`<i style="left:${Math.random()*100}%;background:${F[i%F.length]};animation-delay:${(Math.random()*1.2).toFixed(2)}s;animation-duration:${(2.4+Math.random()*1.8).toFixed(2)}s;--dx:${Math.round(Math.random()*120-60)}px;--r:${Math.round(Math.random()*720)}deg;width:${6+Math.round(Math.random()*6)}px;height:${8+Math.round(Math.random()*8)}px"></i>`).join('');
  document.body.appendChild(w);setTimeout(()=>w.remove(),5200)}
+
+/* ---------- Runde 8: Artikel-Blitz, Diktat, Zahlen sprechen ---------- */
+function artikelBlitz(){const P=mischen(NOMEN().filter(([v,i])=>wOk(i)).length>=20?NOMEN().filter(([v,i])=>wOk(i)):NOMEN());if(P.length<5) return quizArena();
+ const ENDE=45,t0=Date.now();let k=0,r=0,f=0,aus=false;const zeit=()=>Math.max(0,ENDE-Math.round((Date.now()-t0)/1000));
+ const ende=()=>{if(aus) return;aus=true;clearInterval(tick);const best=Math.max(S.abBest||0,r);const neu=r>(S.abBest||0);S.abBest=best;save();stern('spa',r>=15?3:r>=10?2:r>=5?1:0);punkt(5);
+  app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="card qres" style="text-align:center">${KALLE(r>=10?'jubel':'')}<h2>⚡ ${tx('ab_h')}</h2><p class="dlpct">${r} ✅ · ${f} ❌</p><p class="small">🏆 ${tx('ab_rek')}: ${best}${neu&&r>0?' · '+tx('ab_neu'):''}</p><div class="dlbar"><button class="mini pbtn" type="button" id="spneu">🔁 ${t('nochmal')}</button><a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
+  if(neu&&r>0){try{konfetti()}catch(e){}}$('#spneu').addEventListener('click',artikelBlitz)};
+ const zeig=()=>{if(aus) return;const [v,i]=P[k%P.length],m=v[1].match(/^(der|die|das) (.*)$/);
+  app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="qtop"><b>⏱ <span id="qt">${zeit()}</span> s</b><div class="qbar"><i id="qb" style="width:${zeit()/ENDE*100}%"></i></div><b>✅ ${r}</b></div>
+   <div class="flash" style="cursor:default" lang="de">${esc(m[2])}<small>${esc(String(uebers(i)))}</small></div>
+   <div class="abrow">${['der','die','das'].map(a=>`<button class="abb ab-${a}" data-ab="${a}" lang="de">${a}</button>`).join('')}</div></div>`;
+  app.querySelectorAll('[data-ab]').forEach(b=>b.addEventListener('click',()=>{if(aus||app.querySelector('.abb.right')) return;const ok=b.dataset.ab===m[1];app.querySelector(`[data-ab="${m[1]}"]`).classList.add('right');if(ok) r++;else{f++;b.classList.add('wrong')}
+   try{ton(ok?'ok':'bad')}catch(e){}k++;setTimeout(zeig,ok?250:900)}))};
+ clearInterval(tick);tick=setInterval(()=>{const e=document.getElementById('qt');if(!e){clearInterval(tick);return}const z=zeit();e.textContent=z;const b=document.getElementById('qb');if(b) b.style.width=(z/ENDE*100)+'%';if(z<=0) ende()},250);
+ zeig()}
+function diktatSpiel(){const niv=NIV[MEINNIV()];let L=[];for(let k=MEINNIV();k>=0&&L.length<5;k--) L=L.concat(satzSet(NIV[k]).dialog.map(d=>d[1]).filter(t=>t.split(' ').length<=8));
+ const Q=L.slice(0,5);if(Q.length<2) return quizArena();let n=0,sum=0;
+ const zeig=()=>{if(n>=Q.length) return spEnde('spd','✍️ '+tx('dk_h'),Math.round(sum/100),Q.length,diktatSpiel);const soll=Q[n];
+  app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><h2>✍️ ${tx('dk_h')} · ${n+1}/${Q.length}</h2><p class="small">${tx('dk_t')}</p>
+   <div class="row" style="justify-content:center;margin:12px 0"><button class="p sbig" type="button" id="dkplay">🔊 ${tx('sh_nochmal')}</button><button class="mini pbtn" type="button" id="dklang">🐢 0,75×</button></div>
+   <textarea id="dkin" lang="de" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:70px" aria-label="${tx('dk_h')}"></textarea>
+   <div id="dkfb"></div><div class="row"><button class="p" id="dkok">${tx('sb_pruef')}</button></div></div>`;
+  const spiel=(lang)=>{let alt=null;try{if(lang){alt=localStorage.getItem('b2.tempo');localStorage.setItem('b2.tempo','0.75')}}catch(e){}try{sayDE(soll)}catch(e){}if(lang) setTimeout(()=>{try{alt==null?localStorage.removeItem('b2.tempo'):localStorage.setItem('b2.tempo',alt)}catch(e){}},400)};
+  $('#dkplay').addEventListener('click',()=>spiel(false));$('#dklang').addEventListener('click',()=>spiel(true));setTimeout(()=>spiel(false),250);
+  $('#dkok').addEventListener('click',()=>{const b=$('#dkok');if(b.dataset.w){n++;return zeig()}const v=$('#dkin').value.trim();if(!v){$('#dkin').focus();return}
+   const c=dlVergleich(soll,v);sum+=c.p>=90?100:c.p>=60?50:0;try{ton(c.p>=90?'ok':'bad')}catch(e){}
+   $('#dkfb').innerHTML=`<div class="card"><p lang="de" class="sbres ${c.p>=90?'right':'wrong'}">${c.p>=90?'✅':'❌'} ${c.html}</p><p class="small">${c.p} %</p></div>`;b.textContent=tx('sb_weiter');b.dataset.w='1'})};
+ zeig()}
+const ZAHLEN=[12,13,15,16,17,19,21,24,27,30,33,38,41,45,47,52,56,63,68,71,74,79,82,85,88,93,96,99,101,115,150,199,230,348,475,512,699,725,860,999,1000,1250,1989,1995,2000,2004,2010,2015,2020,2024,2025,2026,2030,3400,5800,7500,12000,15000,25000,100000].map(String);
+function zahlSet(){return {id:'zahlen',titel:'🔢 '+tx('zs_h'),dialog:mischen(ZAHLEN).slice(0,8).map(d=>['B',d])}}
 
 function gPunkt(n){gInit();const l0=LVL(S.xp),x=n*10;S.xp+=x;S.wx.x+=x;const fr0=OUTFITS.filter(OFREI).length;if(n>=5){xpFlug(x);if(n===5){QZ().ue++;if(GLAST&&GLAST.n===3&&Date.now()-GLAST.t<3000){S.xp+=25;S.wx.x+=25;S.perf=(S.perf||0)+1;setTimeout(()=>toast('💯 '+tx('pf_ok')),500)}}}GLAST=null;questCheck();if(OUTFITS.filter(OFREI).length>fr0) setTimeout(()=>toast('👔 '+tx('o_neu')),1800);const l1=LVL(S.xp);if(l1>l0){const r=RANG(l1),f=()=>gFeier(tx('lv_auf'),`${r[0]} ${tx('lv')} ${l1} · ${tx(r[1])}`);setTimeout(()=>{if(document.querySelector('.gfeier')) GQ.push(f);else f()},700)}setTimeout(hchip,0)}
 function gZiel(){const s=serie();let neu=false;if(s>0&&s%7===0&&S.schild<2){S.schild++;neu=true}save();
@@ -4450,6 +4485,15 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+ab_h:{de:"Artikel-Blitz",en:"Article blitz",hi:"आर्टिकल ब्लिट्ज़",ml:"ആർട്ടിക്കിൾ ബ്ലിറ്റ്സ്",ta:"ஆர்டிக்கிள் பிளிட்ஸ்",te:"ఆర్టికల్ బ్లిట్జ్",kn:"ಆರ್ಟಿಕಲ್ ಬ್ಲಿಟ್ಜ್",ur:"آرٹیکل بلٹز"},
+ab_k:{de:"der, die oder das? So viele wie möglich in 45 Sekunden.",en:"der, die or das? As many as you can in 45 seconds.",hi:"der, die या das? 45 सेकंड में जितने हो सकें।",ml:"der, die അല്ലെങ്കിൽ das? 45 സെക്കൻഡിൽ കഴിയുന്നത്ര.",ta:"der, die அல்லது das? 45 வினாடிகளில் முடிந்தவரை.",te:"der, die లేదా das? 45 సెకన్లలో వీలైనన్ని.",kn:"der, die ಅಥವಾ das? 45 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಸಾಧ್ಯವಾದಷ್ಟು.",ur:"der، die یا das؟ 45 سیکنڈ میں جتنے ہو سکیں۔"},
+ab_rek:{de:"Rekord",en:"Record",hi:"रिकॉर्ड",ml:"റെക്കോർഡ്",ta:"சாதனை",te:"రికార్డ్",kn:"ದಾಖಲೆ",ur:"ریکارڈ"},
+ab_neu:{de:"Neuer Rekord!",en:"New record!",hi:"नया रिकॉर्ड!",ml:"പുതിയ റെക്കോർഡ്!",ta:"புதிய சாதனை!",te:"కొత్త రికార్డ్!",kn:"ಹೊಸ ದಾಖಲೆ!",ur:"نیا ریکارڈ!"},
+dk_h:{de:"Diktat",en:"Dictation",hi:"श्रुतलेख",ml:"കേട്ടെഴുത്ത്",ta:"சொல்வதை எழுதுதல்",te:"డిక్టేషన్",kn:"ಡಿಕ್ಟೇಶನ್",ur:"املا"},
+dk_k:{de:"Hör einen Satz und schreib ihn auf.",en:"Listen to a sentence and write it down.",hi:"एक वाक्य सुनें और लिखें।",ml:"ഒരു വാക്യം കേട്ട് എഴുതൂ.",ta:"ஒரு வாக்கியத்தைக் கேட்டு எழுதுங்கள்.",te:"ఒక వాక్యం విని రాయండి.",kn:"ಒಂದು ವಾಕ್ಯ ಕೇಳಿ ಬರೆಯಿರಿ.",ur:"ایک جملہ سنیں اور لکھیں۔"},
+dk_t:{de:"Hör genau hin und schreib den Satz auf Deutsch.",en:"Listen carefully and write the sentence in German.",hi:"ध्यान से सुनें और वाक्य जर्मन में लिखें।",ml:"ശ്രദ്ധിച്ച് കേട്ട് വാക്യം ജർമ്മനിൽ എഴുതൂ.",ta:"கவனமாகக் கேட்டு வாக்கியத்தை ஜெர்மனில் எழுதுங்கள்.",te:"జాగ్రత్తగా విని వాక్యాన్ని జర్మన్‌లో రాయండి.",kn:"ಗಮನವಿಟ್ಟು ಕೇಳಿ ವಾಕ್ಯವನ್ನು ಜರ್ಮನ್‌ನಲ್ಲಿ ಬರೆಯಿರಿ.",ur:"غور سے سنیں اور جملہ جرمن میں لکھیں۔"},
+zs_h:{de:"Zahlen sprechen",en:"Say numbers",hi:"संख्याएँ बोलें",ml:"സംഖ്യകൾ പറയൂ",ta:"எண்களைச் சொல்லுங்கள்",te:"సంఖ్యలు చెప్పండి",kn:"ಸಂಖ್ಯೆಗಳನ್ನು ಹೇಳಿ",ur:"اعداد بولیں"},
+zs_t:{de:"8 Zahlen und Jahreszahlen laut sagen",en:"Say 8 numbers and years out loud",hi:"8 संख्याएँ और साल ज़ोर से बोलें",ml:"8 സംഖ്യകളും വർഷങ്ങളും ഉറക്കെ പറയൂ",ta:"8 எண்கள் மற்றும் ஆண்டுகளை உரக்கச் சொல்லுங்கள்",te:"8 సంఖ్యలు, సంవత్సరాలు గట్టిగా చెప్పండి",kn:"8 ಸಂಖ್ಯೆಗಳು ಮತ್ತು ವರ್ಷಗಳನ್ನು ಜೋರಾಗಿ ಹೇಳಿ",ur:"8 اعداد اور سال بلند آواز میں بولیں"},
 ps_ein:{de:"Du hast in {0} über 60 %. Für die ganze Prüfung brauchst du das in allen vier Modulen.",en:"You scored over 60% in {0}. For the full exam you need this in all four modules.",hi:"{0} में आपके 60% से ज़्यादा हैं। पूरी परीक्षा के लिए चारों मॉड्यूल में यह चाहिए।",ml:"{0} ൽ നിങ്ങൾക്ക് 60% ൽ കൂടുതൽ ഉണ്ട്. മുഴുവൻ പരീക്ഷയ്ക്ക് നാല് മൊഡ്യൂളുകളിലും ഇത് വേണം.",ta:"{0} இல் 60% க்கு மேல் பெற்றீர்கள். முழுத் தேர்வுக்கு நான்கு பிரிவுகளிலும் இது தேவை.",te:"{0} లో మీకు 60% కంటే ఎక్కువ వచ్చింది. పూర్తి పరీక్షకు నాలుగు మాడ్యూల్స్‌లోనూ ఇది కావాలి.",kn:"{0} ನಲ್ಲಿ ನಿಮಗೆ 60% ಕ್ಕಿಂತ ಹೆಚ್ಚು ಬಂದಿದೆ. ಪೂರ್ಣ ಪರೀಕ್ಷೆಗೆ ನಾಲ್ಕೂ ಮಾಡ್ಯೂಲ್‌ಗಳಲ್ಲಿ ಇದು ಬೇಕು.",ur:"{0} میں آپ کے 60% سے زیادہ ہیں۔ پورے امتحان کے لیے چاروں ماڈیولز میں یہ چاہیے۔"},
 ps_teil:{de:"Alle geübten Module über 60 %. Für die ganze Prüfung brauchst du das in allen vier Modulen.",en:"All practised modules above 60%. For the full exam you need this in all four modules.",hi:"सभी अभ्यास किए मॉड्यूल 60% से ऊपर। पूरी परीक्षा के लिए चारों मॉड्यूल में यह चाहिए।",ml:"പരിശീലിച്ച എല്ലാ മൊഡ്യൂളുകളും 60% ന് മുകളിൽ. മുഴുവൻ പരീക്ഷയ്ക്ക് നാലിലും ഇത് വേണം.",ta:"பயிற்சி செய்த அனைத்துப் பிரிவுகளும் 60% க்கு மேல். முழுத் தேர்வுக்கு நான்கிலும் இது தேவை.",te:"సాధన చేసిన అన్ని మాడ్యూల్స్ 60% పైన. పూర్తి పరీక్షకు నాలుగింటిలోనూ ఇది కావాలి.",kn:"ಅಭ್ಯಾಸ ಮಾಡಿದ ಎಲ್ಲಾ ಮಾಡ್ಯೂಲ್‌ಗಳು 60% ಮೇಲೆ. ಪೂರ್ಣ ಪರೀಕ್ಷೆಗೆ ನಾಲ್ಕರಲ್ಲೂ ಇದು ಬೇಕು.",ur:"مشق کیے گئے تمام ماڈیولز 60% سے اوپر۔ پورے امتحان کے لیے چاروں میں یہ چاہیے۔"},
 dl_selbst:{de:"Selbst sprechen",en:"Speak yourself",hi:"खुद बोलें",ml:"സ്വയം സംസാരിക്കൂ",ta:"நீங்களே பேசுங்கள்",te:"మీరే మాట్లాడండి",kn:"ನೀವೇ ಮಾತನಾಡಿ",ur:"خود بولیں"},
@@ -5228,7 +5272,7 @@ try{hdrAva()}catch(e){}
   else if(b==='einstellungen'){einstellungen();if(id) setTimeout(()=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},60)}
   else if(b==='runde') runde();
   else if(b==='quiz') quizArena(id);
-  else if(b==='dialog'){let sx=id&&/^satz(A1|A2|B1|B2)$/.test(id)?satzSet(id.slice(4)):null;if(sx&&sx.dialog.length<2) sx=null;const o=id&&kursAlle().find(o=>o.x.id===id),hx=id&&!o&&HDLG().find(h=>h.id===id);sx?dialogUeben(sx):hx?dialogUeben(hx):o&&(o.x.dialog||[]).length?dialogUeben(o.x):dialogListe()}
+  else if(b==='dialog'){let sx=id&&/^satz(A1|A2|B1|B2)$/.test(id)?satzSet(id.slice(4)):id==='zahlen'?zahlSet():null;if(sx&&sx.dialog.length<2) sx=null;const o=id&&kursAlle().find(o=>o.x.id===id),hx=id&&!o&&HDLG().find(h=>h.id===id);sx?dialogUeben(sx):hx?dialogUeben(hx):o&&(o.x.dialog||[]).length?dialogUeben(o.x):dialogListe()}
   else if(b==='profil') profil();
   else if(b==='kurs'){const o=id&&kursAlle().find(o=>o.x.id===id);o?lektion(o.x,o.niv):kurs()}
   else if(b==='setup') welcome(2);
