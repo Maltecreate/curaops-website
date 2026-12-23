@@ -173,6 +173,7 @@ a.card:hover{transform:translateY(-3px)}
 .welcome{min-height:calc(100vh - 60px)}
 body:has(.welcome) #tabs{display:none!important}
 .modges{margin:-4px 0 10px}.tcard input{margin-top:8px;min-height:44px;border-radius:10px;border:1px solid light-dark(#d5d9e6,#323a6e);padding:6px 10px;width:100%;font:inherit;background:light-dark(#fff,#1b2147);color:inherit}
+.kdet{margin-top:12px}.kdet>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:var(--soft);border:1px solid light-dark(#d5d9e6,#323a6e);cursor:pointer;list-style:none}.kdet>summary::-webkit-details-marker{display:none}.kdn{font-weight:800;font-size:1.25em}.kdet>summary .small::after{content:' ▾'}.kdet[open]>summary .small::after{content:' ▴'}.kdet[open]>summary{margin-bottom:8px}
 .sodet summary{cursor:pointer;font-size:1.1em;list-style-position:inside}.sodet[open] summary{margin-bottom:8px}.sodet summary::after{content:' ▾';opacity:.6}.sodet[open] summary::after{content:' ▴'}.welcome .wrap>svg{max-width:220px;display:block;margin:0 auto 8px}.wlgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;max-width:520px}
 .wl{min-height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:1.1rem;font-weight:600;cursor:pointer}
 .wl:hover,.wl:focus-visible{background:rgba(255,255,255,.25)}#wskip{font-size:1rem;padding:0 18px}
@@ -3624,8 +3625,9 @@ function kurs(){gInit();S.kiste=S.kiste&&typeof S.kiste==='object'&&!Array.isArr
   const quote=n=>{const l=KURS[n]||[];return l.length?l.filter(x=>S.stars[x.id]).length/l.length:0};
   const offen=n=>{const i=NIV.indexOf(n);return i<=ab||quote(NIV[i-1])>=.8};
   let h='',k=0;
-  NIV.forEach(n=>{const list=KURS[n]||[],lo=offen(n);h+=`<h3 class="kniv">${n}</h3>`;
-   if(!list.length){h+=`<p class="card small">${t('k_bald')}</p>`;return}
+  const AKT=(nx&&NIV.find(n=>(KURS[n]||[]).some(x=>x.id===nx.id)))||S.niveau||'A1',HN={};
+  NIV.forEach(n=>{let h='';const list=KURS[n]||[],lo=offen(n);
+   if(!list.length){HN[n]=`<p class="card small">${t('k_bald')}</p>`;return}
    if(!lo) h+=`<p class="small">🔒 ${tx('p_stufe_zu')}</p>`;
    h+=`<div class="pfad" style="--pc:${FARBE[n]}">`;
    for(let u=0;u*5<list.length;u++){const teil=list.slice(u*5,u*5+5),fertig=teil.filter(x=>S.stars[x.id]).length,key=n+'-'+u;
@@ -3635,10 +3637,11 @@ function kurs(){gInit();S.kiste=S.kiste&&typeof S.kiste==='object'&&!Array.isArr
      h+=`<a class="pnode ${cls}" href="#kurs-${x.id}" style="--dx:${DX[k++%8]}px"${auf||done?'':' data-zu="1"'}>${jetzt?`<span class="pjetzt">${KALLE('')}<span class="gbub">${tx('p_los')}</span></span>`:''}<span class="pkreis">${done?'★':auf?i+1:'🔒'}</span><span class="plab">${esc(x.titel)}</span>${done?starHTML(S.stars[x.id]):''}</a>`});
     const alle=fertig===teil.length,auf2=!!S.kiste[key];
     h+=`<button type="button" class="pnode ${auf2?'offen':alle?'bereit':'zu'}" data-kiste="${key}" data-ok="${alle?1:0}" style="--dx:${DX[k++%8]}px"><span class="pkiste">${auf2?'🎉':'🎁'}</span><span class="plab">${auf2?'+100 XP':alle?tx('p_kiste_auf'):''}</span></button>`}
-   h+='</div>'});
+   h+='</div>';HN[n]=h});
+  h=[AKT,...NIV.filter(n=>n!==AKT)].map(n=>{const l=KURS[n]||[],f=l.filter(x=>S.stars[x.id]).length;return `<details class="kdet"${n===AKT?' open':''}><summary><span class="kdn">${n}</span><span class="small">${l.length?f+'/'+l.length+' ★':''}${offen(n)?'':' · 🔒'}</span></summary>${HN[n]}</details>`}).join('');
   app.innerHTML=`<div class="wrap"><h2>🎓 ${t('k_h')}</h2><p>${t('k_t')}</p>
    ${S.niveau?`<p class="small">${t('k_dein')}: <b>${S.niveau}</b> · <a href="#setup">${t('o_anpassen')}</a></p>`:''}${h}
-   <h3 class="kniv">🎯</h3><a class="card kcard" href="#ueben"><span class="knum">🎯</span><span class="kmid"><b>${t('k_zum_b2')}</b><span class="small">${t('k_b2_t')}</span></span><span class="kst">›</span></a></div>`;
+   <a class="card kcard" href="#ueben" style="margin-top:16px"><span class="knum">🎯</span><span class="kmid"><b>${t('k_zum_b2')}</b><span class="small">${t('k_b2_t')}</span></span><span class="kst">›</span></a></div>`;
   app.querySelectorAll('[data-zu]').forEach(a=>a.addEventListener('click',e=>{if(!confirm(tx('p_gesperrt'))) e.preventDefault()}));
   app.querySelectorAll('[data-kiste]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.kiste;
    if(S.kiste[key]) return;if(b.dataset.ok!=='1'){toast('🎁 '+tx('p_kiste_zu'));return}
@@ -3795,7 +3798,7 @@ function ueben(){
 }
 
 function welcome(step){
-  step=step||1;const N=6;
+  step=step||1;if(step===6) step=7;const N=5;
   const kopf=n=>`<p class="wstep">${t('o_schritt',n,N)}</p>`;
   const opt=(arr,cur)=>`<div class="wopts">${arr.map(([v,l,s])=>`<button class="wo${String(cur)===String(v)?' sel':''}" data-v="${v}"><b>${l}</b>${s?`<span>${s}</span>`:''}</button>`).join('')}</div>`;
   const zur=step>2||(step===2&&!S.ok)?`<p class="small" style="color:inherit;opacity:.85;margin-top:16px"><a href="#" id="wback" style="color:inherit">${step===2?t('w_back'):t('zurueck')}</a></p>`:'';
@@ -3813,11 +3816,10 @@ function welcome(step){
     const mon=monateBisB2(S.niveau,S.minuten),kn=kursNext();
     let check='';if(S.pruefung){const verf=(new Date(S.pruefung+'T00:00')-new Date())/864e5/30.4;check=verf>=mon?`<b>${t('o_passt')}</b>`:`<b class="wwarn">${t('o_knapp')}</b>`}
     const zt={z1:'o_z1',z2:'o_z2',z3:'o_z3',z4:'o_z4'}[S.zielTyp]||'o_z1';
-    body=`${kopf(6)}<h1>${t('o_plan_h')}</h1><div class="wsum">
+    body=`${kopf(5)}<h1>${t('o_plan_h')}</h1><div class="wsum">
       <p>🎯 ${t(zt)}</p><p>💼 ${t('b_'+(S.bereich||'andere'))}</p><p>📘 ${kn?t('o_start',kn.niv):t('o_start_b2')}</p>
       <p>⏱ ${t('o_proTag',ZEITTXT(S.minuten),ZIEL)}</p>
-      <p>📅 ${S.pruefung?esc(S.pruefung.split('-').reverse().join('.')):t('o_ohne')}</p>
-      <p>${t('o_dauer',ZEITTXT(S.minuten),mon)}</p>${check?`<p>${check}</p>`:''}</div>
+      ${S.pruefung?`<p>📅 ${esc(S.pruefung.split('-').reverse().join('.'))}</p>`:''}</div>
       <button class="a weiter" id="wfin">${t('o_los')}</button>
       <p class="small" style="color:#fff;opacity:.85;margin-top:12px">🧭 ${t('wg_start')}</p>`;
   }
@@ -3827,7 +3829,7 @@ function welcome(step){
   app.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;
     if(step===2) S.zielTyp=v;else if(step===3) S.bereich=v;else if(step===4) S.niveau=v;else if(step===5){S.minuten=+v;ZIEL=S.ziel=KMIN[+v]}
     save();welcome(step+1)}));
-  const wb=$('#wback');wb&&wb.addEventListener('click',e=>{e.preventDefault();welcome(step-1)});
+  const wb=$('#wback');wb&&wb.addEventListener('click',e=>{e.preventDefault();welcome(step===7?5:step-1)});
   if(step===6){$('#wgo').addEventListener('click',()=>{S.pruefung=$('#wdate').value||S.pruefung;save();welcome(7)});$('#wskip').addEventListener('click',()=>{S.pruefung='';save();welcome(7)})}
   if(step===7) $('#wfin').addEventListener('click',()=>{S.ok=true;save();if(location.hash==='#start') route();else location.hash='start'});
 }
