@@ -3733,7 +3733,7 @@ function wdtHTML(){const i=wdtIdx();if(i==null) return '';const v=VOKABELN[i],ok
 const SCHWACH=()=>VIDX().filter(i=>S.vok[i]!=null&&(+S.vok[i]||0)<=1);
 
 const DLZ={null:0,eins:1,ein:1,eine:1,zwei:2,drei:3,vier:4,'fünf':5,sechs:6,sieben:7,acht:8,neun:9,zehn:10,elf:11,'zwölf':12,dreizehn:13,vierzehn:14,'fünfzehn':15,sechzehn:16,siebzehn:17,achtzehn:18,neunzehn:19,zwanzig:20,'dreißig':30,vierzig:40,'fünfzig':50,hundert:100};
-const dlTok=t=>String(t).toLowerCase().replace(/[„“"‚‘'»«]/g,'').replace(/(\d)[.:](\d)/g,'$1 $2').replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/-/g,' ').split(/\s+/).filter(Boolean);
+const dlTok=t=>String(t).toLowerCase().replace(/[„“"‚‘'»«]/g,'').replace(/(\d)[. \u00a0\u202f](?=\d{3}(?!\d))/g,'$1').replace(/(\d)[.:](\d)/g,'$1 $2').replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/-/g,' ').split(/\s+/).filter(Boolean);
 const dlNorm=w=>{w=w.replace(/ß/g,'ss');const z=DLZ[w];return z!=null&&!/^ein/.test(w)?String(z):w};
 const dlLev=(a,b)=>{const m=a.length,n=b.length;if(!m) return n;if(!n) return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
 function dlVergleich(soll,ist){const S0=dlTok(soll),A=S0.map(dlNorm),B=dlTok(ist).map(dlNorm),m=A.length,n=B.length;
@@ -3906,15 +3906,15 @@ function konfetti(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matche
 
 /* ---------- Runde 8: Artikel-Blitz, Diktat, Zahlen sprechen ---------- */
 function artikelBlitz(){const P=mischen(NOMEN().filter(([v,i])=>wOk(i)).length>=20?NOMEN().filter(([v,i])=>wOk(i)):NOMEN());if(P.length<5) return quizArena();
- const ENDE=45,t0=Date.now();let k=0,r=0,f=0,aus=false;const zeit=()=>Math.max(0,ENDE-Math.round((Date.now()-t0)/1000));
+ const ENDE=45,t0=Date.now();let k=0,r=0,f=0,aus=false;const AF=[];const zeit=()=>Math.max(0,ENDE-Math.round((Date.now()-t0)/1000));
  const ende=()=>{if(aus) return;aus=true;clearInterval(tick);const best=Math.max(S.abBest||0,r);const neu=r>(S.abBest||0);S.abBest=best;save();stern('spa',r>=15?3:r>=10?2:r>=5?1:0);punkt(5);
-  app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="card qres" style="text-align:center">${KALLE(r>=10?'jubel':'')}<h2>⚡ ${tx('ab_h')}</h2><p class="dlpct">${r} ✅ · ${f} ❌</p><p class="small">🏆 ${tx('ab_rek')}: ${best}${neu&&r>0?' · '+tx('ab_neu'):''}</p><div class="dlbar"><button class="mini pbtn" type="button" id="spneu">🔁 ${t('nochmal')}</button><a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
+  app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="card qres" style="text-align:center">${KALLE(r>=10?'jubel':'')}<h2>⚡ ${tx('ab_h')}</h2><p class="dlpct">${r} ✅ · ${f} ❌</p><p class="small">🏆 ${tx('ab_rek')}: ${best}${neu&&r>0?' · '+tx('ab_neu'):''}</p>${AF.length?`<div class="qfehl"><h3>${t('g_review')}</h3>${AF.slice(0,12).map(w=>`<div class="qfz"><b lang="de">${esc(w)}</b></div>`).join('')}</div>`:''}<div class="dlbar"><button class="mini pbtn" type="button" id="spneu">🔁 ${t('nochmal')}</button><a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
   if(neu&&r>0){try{konfetti()}catch(e){}}$('#spneu').addEventListener('click',artikelBlitz)};
  const zeig=()=>{if(aus) return;const [v,i]=P[k%P.length],m=v[1].match(/^(der|die|das) (.*)$/);
   app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="qtop"><b>⏱ <span id="qt">${zeit()}</span> s</b><div class="qbar"><i id="qb" style="width:${zeit()/ENDE*100}%"></i></div><b>✅ ${r}</b></div>
    <div class="flash" style="cursor:default" lang="de">${esc(m[2])}<small>${esc(String(uebers(i)))}</small></div>
    <div class="abrow">${['der','die','das'].map(a=>`<button class="abb ab-${a}" data-ab="${a}" lang="de">${a}</button>`).join('')}</div></div>`;
-  app.querySelectorAll('[data-ab]').forEach(b=>b.addEventListener('click',()=>{if(aus||app.querySelector('.abb.right')) return;const ok=b.dataset.ab===m[1];app.querySelector(`[data-ab="${m[1]}"]`).classList.add('right');if(ok) r++;else{f++;b.classList.add('wrong')}
+  app.querySelectorAll('[data-ab]').forEach(b=>b.addEventListener('click',()=>{if(aus||app.querySelector('.abb.right')) return;const ok=b.dataset.ab===m[1];app.querySelector(`[data-ab="${m[1]}"]`).classList.add('right');if(ok) r++;else{f++;b.classList.add('wrong');if(!AF.includes(v[1])) AF.push(v[1])}
    try{ton(ok?'ok':'bad')}catch(e){}k++;setTimeout(zeig,ok?250:900)}))};
  clearInterval(tick);tick=setInterval(()=>{const e=document.getElementById('qt');if(!e){clearInterval(tick);return}const z=zeit();e.textContent=z;const b=document.getElementById('qb');if(b) b.style.width=(z/ENDE*100)+'%';if(z<=0) ende()},250);
  zeig()}
@@ -3926,7 +3926,7 @@ function diktatSpiel(){const niv=NIV[MEINNIV()];let L=[];for(let k=MEINNIV();k>=
    <textarea id="dkin" lang="de" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:70px" aria-label="${tx('dk_h')}"></textarea>
    <div id="dkfb"></div><div class="row"><button class="p" id="dkok">${tx('sb_pruef')}</button></div></div>`;
   const spiel=(lang)=>{let alt=null;try{if(lang){alt=localStorage.getItem('b2.tempo');localStorage.setItem('b2.tempo','0.75')}}catch(e){}try{sayDE(soll)}catch(e){}if(lang) setTimeout(()=>{try{alt==null?localStorage.removeItem('b2.tempo'):localStorage.setItem('b2.tempo',alt)}catch(e){}},400)};
-  $('#dkplay').addEventListener('click',()=>spiel(false));$('#dklang').addEventListener('click',()=>spiel(true));setTimeout(()=>spiel(false),250);
+  $('#dkin').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#dkok').click()}});$('#dkplay').addEventListener('click',()=>spiel(false));$('#dklang').addEventListener('click',()=>spiel(true));setTimeout(()=>spiel(false),250);
   $('#dkok').addEventListener('click',()=>{const b=$('#dkok');if(b.dataset.w){n++;return zeig()}const v=$('#dkin').value.trim();if(!v){$('#dkin').focus();return}
    const c=dlVergleich(soll,v);sum+=c.p>=90?100:c.p>=60?50:0;try{ton(c.p>=90?'ok':'bad')}catch(e){}
    $('#dkfb').innerHTML=`<div class="card"><p lang="de" class="sbres ${c.p>=90?'right':'wrong'}">${c.p>=90?'✅':'❌'} ${c.html}</p><p class="small">${c.p} %</p></div>`;b.textContent=tx('sb_weiter');b.dataset.w='1'})};
