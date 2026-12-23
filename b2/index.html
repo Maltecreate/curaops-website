@@ -34,6 +34,7 @@
 @font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/noto-naskh-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 @font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/noto-naskh-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 @font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+.gtruhe{width:100%;margin-top:12px;min-height:48px;font-weight:800;animation:gwackel 1.6s ease-in-out infinite}.gtruhe.ok{animation:none;text-align:center}@keyframes gwackel{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-2deg)}90%{transform:rotate(2deg)}95%{transform:rotate(-1deg)}}@media (prefers-reduced-motion:reduce){.gtruhe{animation:none}}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -3502,7 +3503,7 @@ function tonCtx(){try{if(!ACX){const C=window.AudioContext||window.webkitAudioCo
 let TONOUT=null,TONLAST=0;
 function tonEntsperren(){const c=tonCtx();if(!c) return;try{const bf=c.createBuffer(1,1,22050),sr=c.createBufferSource();sr.buffer=bf;sr.connect(c.destination);sr.start(0)}catch(e){}}
 ['pointerdown','touchend','keydown','click'].forEach(ev=>addEventListener(ev,()=>{if(!ACX||ACX.state!=='running') tonEntsperren()},{capture:true,passive:true}));
-function ton(a){if(!TONAN()) return;const jetzt=Date.now();if(a!=='feier'&&jetzt-TONLAST<120) return;TONLAST=jetzt;
+function ton(a){try{comboZaehl(a)}catch(e){}if(!TONAN()) return;const jetzt=Date.now();if(a!=='feier'&&jetzt-TONLAST<120) return;TONLAST=jetzt;
  try{if(navigator.vibrate) navigator.vibrate(a==='bad'?[90,50,90]:a==='feier'?[40,60,40,60,80]:30)}catch(e){}
  const c=tonCtx();if(!c) return;
  const spiel=()=>{try{const t0=c.currentTime+.01;
@@ -3619,7 +3620,7 @@ function dlKarte(){const w=app.querySelector('.wrap');if(!w||w.querySelector('.d
  a.innerHTML=`<span class="qic">🎙️</span><span class="qmid"><b>${tx('dl_h')}</b><span class="small">${tx('dl_t')}</span></span><span class="qtag">›</span>`;(h&&h.nextElementSibling?h.nextElementSibling:h||w.firstChild).after(a)}
 function dialogListe(){const A=kursAlle().filter(o=>(o.x.dialog||[]).length>=2);
  app.innerHTML=`<div class="wrap"><p><a href="#sprechen">${t('zurueck')}</a></p><h2>🎙️ ${tx('dl_h')}</h2><p>${tx('dl_t')}</p>${dlKann()?'':`<p class="card small">ℹ️ ${tx('dl_kein')}</p>`}
-  ${NIV.map(n=>{const l=A.filter(o=>o.niv===n);return l.length?`<h3 class="dlniv">${n}</h3><div class="dllist">${l.map(o=>{const sc=S.scores['dl_'+o.x.id];return `<button data-go="dialog-${o.x.id}"><span>${esc(o.x.titel)}<br><span class="small">${esc(o.x.thema||'')}</span></span><span class="small">${sc!=null?(S.stars['dl_'+o.x.id]?starHTML(S.stars['dl_'+o.x.id])+' ':'')+sc+' %':tx('dl_neu')}</span></button>`}).join('')}</div>`:''}).join('')}</div>`}
+  ${satzKarten()}<h3 class="dlniv">💬 ${tx('dl_dlg')}</h3>${[NIV[MEINNIV()],...NIV.filter((n,k)=>k!==MEINNIV())].map(n=>{const l=A.filter(o=>o.niv===n);return l.length?`<h3 class="dlniv">${n}</h3><div class="dllist">${l.map(o=>{const sc=S.scores['dl_'+o.x.id];return `<button data-go="dialog-${o.x.id}"><span>${esc(o.x.titel)}<br><span class="small">${esc(o.x.thema||'')}</span></span><span class="small">${sc!=null?(S.stars['dl_'+o.x.id]?starHTML(S.stars['dl_'+o.x.id])+' ':'')+sc+' %':tx('dl_neu')}</span></button>`}).join('')}</div>`:''}).join('')}</div>`}
 let DLREC=null;
 function dlStopAlles(){try{DLREC&&DLREC.stop()}catch(e){}DLREC=null}
 function dialogUeben(x){const D=x.dialog,rollen=[...new Set(D.map(l=>l[0]))];let ich=sessionStorage.getItem('b2dlr');if(!rollen.includes(ich)) ich=rollen.includes('B')?'B':rollen[1]||rollen[0];
@@ -3631,7 +3632,7 @@ function dialogUeben(x){const D=x.dialog,rollen=[...new Set(D.map(l=>l[0]))];let
   $('#dlneu').addEventListener('click',()=>dialogUeben(x))};
  const draw=()=>{dlStopAlles();
   app.innerHTML=`<div class="wrap"><p><a href="#dialog">${t('zurueck')}</a></p><h2>🎙️ ${esc(x.titel)}</h2>
-   <div class="row" style="align-items:center;flex-wrap:wrap;gap:8px"><span class="small">${tx('dl_rolle')}:</span>${rollen.map(r=>`<button class="${r===ich?'p':''}" data-dlrolle="${r}">${r}</button>`).join('')}<button class="mini pbtn" type="button" id="dlvers">${vers?'👁️ '+tx('dl_zeigen'):'🙈 '+tx('dl_vers')}</button></div>
+   <div class="row" style="align-items:center;flex-wrap:wrap;gap:8px">${rollen.length>1?`<span class="small">${tx('dl_rolle')}:</span>`:''}${rollen.length<2?'':rollen.map(r=>`<button class="${r===ich?'p':''}" data-dlrolle="${r}">${r}</button>`).join('')}<button class="mini pbtn" type="button" id="dlvers">${vers?'👁️ '+tx('dl_zeigen'):'🙈 '+tx('dl_vers')}</button></div>
    <div class="dlchat">${chat()}</div><div id="dlakt"></div></div>`;
   app.querySelectorAll('[data-dlrolle]').forEach(b=>b.addEventListener('click',()=>{sessionStorage.setItem('b2dlr',b.dataset.dlrolle);dialogUeben(x)}));
   $('#dlvers').addEventListener('click',()=>{vers=!vers;localStorage.setItem('b2.dlvers',vers?'1':'0');draw()});
@@ -3689,6 +3690,18 @@ function gramListe(AG){const ich=MEINNIV(),L=AG.slice().sort((a,b)=>NIV.indexOf(
  const jetzt=L.filter(gOk).sort((a,b)=>NIV.indexOf(gNiv(b))-NIV.indexOf(gNiv(a))),spaet=L.filter(g=>!gOk(g));
  app.innerHTML=`<div class="wrap"><h2>${t('m_grammatik')}</h2><p>${t('i_grammatik')}</p><h3>${tx('nv_dein').replace('{0}',S.niveau||'A1')}</h3><div class="list">${jetzt.map(btn).join('')}</div>${spaet.length?`<details class="card sodet" style="margin-top:20px"><summary><b>${tx('nv_spaeter')} (${spaet.length})</b></summary><p class="small">${tx('nv_spaeter_t')}</p><div class="list">${spaet.map(btn).join('')}</div></details>`:''}</div>`}
 
+/* ---------- Runde 5: Combo, Tagestruhe, Sätze nachsprechen ---------- */
+let COMBO=0,COMBOT=0;
+function comboZaehl(a){const j=Date.now();if(j-COMBOT<150) return;COMBOT=j;if(a==='bad'){COMBO=0;return}if(a!=='ok') return;COMBO++;
+ if(COMBO===3||COMBO===5||COMBO%10===0){if(COMBO>(S.comboMax||0)){S.comboMax=COMBO;save()}try{toast('🔥 '+tx('cb_t').replace('{0}',COMBO))}catch(e){}}}
+function truheHTML(z){if(z<ZIEL||S.truhe===heute()) return '';
+ setTimeout(()=>{const b=document.getElementById('gtruhe');b&&b.addEventListener('click',()=>{if(S.truhe===heute()) return;const x=10+QSEED('truhe'+heute())%5*10;S.truhe=heute();S.xp+=x;if(S.wx) S.wx.x+=x;save();try{xpFlug(x);ton('feier')}catch(e){}b.outerHTML=`<p class="gtruhe ok">🎁 ${tx('tr_ok').replace('{0}',x)}</p>`;try{badgeCheck()}catch(e){}})},0);
+ return `<button class="p gtruhe" type="button" id="gtruhe">🎁 ${tx('tr_btn')}</button>`}
+function satzSet(niv){const L=[];const ok=d=>d.length>=8&&d.length<=70&&/[.!?]$/.test(d)&&!/[\/(…+–]/.test(d)&&d.split(' ').length>=2;
+ try{kursAlle().filter(o=>o.niv===niv).forEach(o=>{(o.x.woerter||[]).forEach(w=>{const d=String(Array.isArray(w)?w[0]:w).trim();if(ok(d)) L.push(d)});(o.x.dialog||[]).forEach(l=>{const d=String(l[1]||'').trim();if(ok(d)) L.push(d)})})}catch(e){}
+ const u=[...new Set(L)];return {id:'satz'+niv,titel:tx('sz_h')+' '+niv,dialog:mischen(u).slice(0,8).map(d=>['B',d])}}
+function satzKarten(){const ich=MEINNIV();return `<h3 class="dlniv">🗣️ ${tx('sz_h')}</h3><p class="small">${tx('sz_t')}</p><div class="dllist">${NIV.filter((n,k)=>k<=ich).reverse().map(n=>{const id='dl_satz'+n,sc=S.scores[id];return `<button data-go="dialog-satz${n}"><span>${tx('sz_h')} ${n}<br><span class="small">${tx('sz_8')}</span></span><span class="small">${sc!=null?(S.stars[id]?starHTML(S.stars[id])+' ':'')+sc+' %':tx('dl_neu')}</span></button>`}).join('')}</div>`}
+
 function gPunkt(n){gInit();const l0=LVL(S.xp),x=n*10;S.xp+=x;S.wx.x+=x;const fr0=OUTFITS.filter(OFREI).length;if(n>=5){xpFlug(x);if(n===5){QZ().ue++;if(GLAST&&GLAST.n===3&&Date.now()-GLAST.t<3000){S.xp+=25;S.wx.x+=25;S.perf=(S.perf||0)+1;setTimeout(()=>toast('💯 '+tx('pf_ok')),500)}}}GLAST=null;questCheck();if(OUTFITS.filter(OFREI).length>fr0) setTimeout(()=>toast('👔 '+tx('o_neu')),1800);const l1=LVL(S.xp);if(l1>l0){const r=RANG(l1),f=()=>gFeier(tx('lv_auf'),`${r[0]} ${tx('lv')} ${l1} · ${tx(r[1])}`);setTimeout(()=>{if(document.querySelector('.gfeier')) GQ.push(f);else f()},700)}setTimeout(hchip,0)}
 function gZiel(){const s=serie();let neu=false;if(s>0&&s%7===0&&S.schild<2){S.schild++;neu=true}save();
  const F=['#f5a524','#ff7a3d','#5b6ef5','#2fbf71','#ff5c8a','#ffd84d'];
@@ -3707,6 +3720,7 @@ function gameHTML(){gInit();const z=S.days[heute()]||0,p=Math.min(100,Math.round
  return `<div class="card gcard">${gef?`<div class="ggef" role="status"><span>🔥</span><span>${tx('gef').replace('{0}',sr).replace('{1}',(ZIEL-z)*10)}</span></div>`:''}${wrH}<div class="gtop"><a href="#profil" aria-label="${tx('o_h')}" style="flex:none">${KALLE(z>=ZIEL?'jubel':'')}</a><div class="gbub">${tx(z>=ZIEL?'g_m3':z>0?'g_m2':'g_m1')}</div></div>
   <div class="gstats gkurz"><div class="gst"><div class="ring" style="--p:${p}"><span>${p}%</span></div><div><b>${Math.min(z,ZIEL)*10} / ${ZIEL*10} XP</b><div class="small">${tx('g_heute')}</div></div></div>
    <div class="gst"><span class="gic">🔥</span><div><b>${serie()}</b><div class="small">${tx('g_serie')}</div></div></div></div>
+  ${truheHTML(z)}
   <div class="gq"><h4>🎯 ${tx('q_h')}</h4>${QLIST().map(([k,v,m],i)=>{const ok=QZ().ok[i];let go='wortschatz';if(i===1){let n=null;try{n=kursNext()}catch(e){}go=n?'kurs-'+n.id:'ueben'}else if(i===2) go='runde';return `<a class="gqr${ok?' ok':''}" href="#${go}"><span>${ok?'✅':'🔗'}</span><div class="gqt">${tx(k)}<div class="gqb"><i style="width:${Math.round(v/m*100)}%"></i></div></div><span class="gqx">${v}/${m}</span><span class="gqp" aria-hidden="true">›</span></a>`}).join('')}</div>
   <details class="gmore"${GMOFFEN()?' open':''}><summary>${tx('gm_mehr')}</summary>
   <div class="gstats"><div class="gst"><span class="gic">🛡️</span><div><b>${S.schild} / 2</b><div class="small">${tx('g_schild')}</div></div></div>
@@ -4239,6 +4253,13 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+cb_t:{de:"{0} richtig in Folge!",en:"{0} correct in a row!",hi:"लगातार {0} सही!",ml:"തുടർച്ചയായി {0} ശരി!",ta:"தொடர்ந்து {0} சரி!",te:"వరుసగా {0} సరైనవి!",kn:"ಸತತ {0} ಸರಿ!",ur:"لگاتار {0} درست!"},
+tr_btn:{de:"Tagestruhe öffnen",en:"open your daily chest",hi:"आज का खज़ाना खोलें",ml:"ഇന്നത്തെ പെട്ടി തുറക്കൂ",ta:"பெட்டியைத் திறக்கவும்",te:"నేటి పెట్టె తెరవండి",kn:"ಇಂದಿನ ಪೆಟ್ಟಿಗೆ ತೆರೆಯಿರಿ",ur:"آج کا صندوق کھولیں"},
+tr_ok:{de:"+{0} XP aus der Tagestruhe. Bis morgen!",en:"+{0} XP from the daily chest. See you tomorrow!",hi:"आज के खज़ाने से +{0} XP। कल मिलते हैं!",ml:"ഇന്നത്തെ പെട്ടിയിൽ നിന്ന് +{0} XP. നാളെ കാണാം!",ta:"பெட்டியிலிருந்து +{0} XP. நாளை சந்திப்போம்!",te:"పెట్టె నుండి +{0} XP. రేపు కలుద్దాం!",kn:"ಪೆಟ್ಟಿಗೆಯಿಂದ +{0} XP. ನಾಳೆ ಸಿಗೋಣ!",ur:"صندوق سے +{0} XP۔ کل ملتے ہیں!"},
+sz_h:{de:"Sätze nachsprechen",en:"Repeat sentences",hi:"वाक्य दोहराएँ",ml:"വാക്യങ്ങൾ ആവർത്തിക്കൂ",ta:"வாக்கியங்களைத் திரும்பச் சொல்லுங்கள்",te:"వాక్యాలు మళ్ళీ చెప్పండి",kn:"ವಾಕ್ಯಗಳನ್ನು ಪುನರಾವರ್ತಿಸಿ",ur:"جملے دہرائیں"},
+sz_t:{de:"Hör den Satz, sprich ihn nach. Die App sagt dir, wie gut es war.",en:"Listen to the sentence and say it. The app tells you how well it went.",hi:"वाक्य सुनें और बोलें। ऐप बताएगा कि कितना अच्छा था।",ml:"വാക്യം കേട്ട് പറയൂ. എത്ര നന്നായെന്ന് ആപ്പ് പറയും.",ta:"வாக்கியத்தைக் கேட்டுச் சொல்லுங்கள். எவ்வளவு நன்றாக இருந்தது என்று ஆப் சொல்லும்.",te:"వాక్యం విని చెప్పండి. ఎంత బాగుందో యాప్ చెబుతుంది.",kn:"ವಾಕ್ಯ ಕೇಳಿ ಹೇಳಿ. ಎಷ್ಟು ಚೆನ್ನಾಗಿತ್ತು ಎಂದು ಆ್ಯಪ್ ಹೇಳುತ್ತದೆ.",ur:"جملہ سنیں اور بولیں۔ ایپ بتائے گی کہ کتنا اچھا تھا۔"},
+sz_8:{de:"8 Sätze, jedes Mal neu gemischt",en:"8 sentences, new mix every time",hi:"8 वाक्य, हर बार नए",ml:"8 വാക്യങ്ങൾ, ഓരോ തവണയും പുതിയത്",ta:"8 வாக்கியங்கள், ஒவ்வொரு முறையும் புதியவை",te:"8 వాక్యాలు, ప్రతిసారీ కొత్తవి",kn:"8 ವಾಕ್ಯಗಳು, ಪ್ರತಿ ಬಾರಿ ಹೊಸದು",ur:"8 جملے، ہر بار نئے"},
+dl_dlg:{de:"Dialoge",en:"Dialogues",hi:"संवाद",ml:"സംഭാഷണങ്ങൾ",ta:"உரையாடல்கள்",te:"సంభాషణలు",kn:"ಸಂಭಾಷಣೆಗಳು",ur:"مکالمے"},
 gm_mehr:{de:"Mehr: Level, Wort des Tages, Quiz, Liga",en:"More: level, word of the day, quiz, league",hi:"और: लेवल, आज का शब्द, क्विज़, लीग",ml:"കൂടുതൽ: ലെവൽ, ഇന്നത്തെ വാക്ക്, ക്വിസ്, ലീഗ്",ta:"மேலும்: நிலை, இன்றைய சொல், வினாடி வினா, லீக்",te:"మరిన్ని: లెవెల్, నేటి పదం, క్విజ్, లీగ్",kn:"ಇನ್ನಷ್ಟು: ಮಟ್ಟ, ಇಂದಿನ ಪದ, ರಸಪ್ರಶ್ನೆ, ಲೀಗ್",ur:"مزید: لیول، آج کا لفظ، کوئز، لیگ"},
 nv_h:{de:"Hinweis für {0}",en:"Note for {0}",hi:"{0} के लिए सूचना",ml:"{0} ന് ഒരു കുറിപ്പ്",ta:"{0} க்கான குறிப்பு",te:"{0} కోసం సూచన",kn:"{0} ಗಾಗಿ ಸೂಚನೆ",ur:"{0} کے لیے نوٹ"},
 nv_t:{de:"Das hier sind echte Prüfungsaufgaben auf B2-Niveau. Für den Anfang sind sie noch zu schwer. Lerne zuerst im Kurs, hier antippen.",en:"These are real B2 exam tasks. They are still too hard for a beginner. Learn in the course first, tap here.",hi:"ये असली B2 परीक्षा के कार्य हैं। शुरुआत के लिए ये अभी बहुत कठिन हैं। पहले कोर्स में सीखें, यहाँ टैप करें।",ml:"ഇവ യഥാർത്ഥ B2 പരീക്ഷാ ജോലികളാണ്. തുടക്കക്കാർക്ക് ഇപ്പോൾ ഇത് വളരെ ബുദ്ധിമുട്ടാണ്. ആദ്യം കോഴ്സിൽ പഠിക്കൂ, ഇവിടെ ടാപ്പ് ചെയ്യൂ.",ta:"இவை உண்மையான B2 தேர்வுப் பணிகள். தொடக்கத்தில் இவை இன்னும் கடினம். முதலில் பாடநெறியில் கற்கவும், இங்கே தட்டவும்.",te:"ఇవి నిజమైన B2 పరీక్ష పనులు. ప్రారంభంలో ఇవి ఇంకా కష్టం. ముందు కోర్సులో నేర్చుకోండి, ఇక్కడ నొక్కండి.",kn:"ಇವು ನಿಜವಾದ B2 ಪರೀಕ್ಷಾ ಕಾರ್ಯಗಳು. ಆರಂಭದಲ್ಲಿ ಇವು ಇನ್ನೂ ಕಷ್ಟ. ಮೊದಲು ಕೋರ್ಸ್‌ನಲ್ಲಿ ಕಲಿಯಿರಿ, ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",ur:"یہ اصل B2 امتحان کے کام ہیں۔ شروع میں یہ ابھی بہت مشکل ہیں۔ پہلے کورس میں سیکھیں، یہاں ٹیپ کریں۔"},
@@ -4975,7 +4996,7 @@ try{hdrAva()}catch(e){}
   else if(b==='einstellungen'){einstellungen();if(id) setTimeout(()=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},60)}
   else if(b==='runde') runde();
   else if(b==='quiz') quizArena(id);
-  else if(b==='dialog'){const o=id&&kursAlle().find(o=>o.x.id===id);o&&(o.x.dialog||[]).length?dialogUeben(o.x):dialogListe()}
+  else if(b==='dialog'){let sx=id&&/^satz(A1|A2|B1|B2)$/.test(id)?satzSet(id.slice(4)):null;if(sx&&sx.dialog.length<2) sx=null;const o=id&&kursAlle().find(o=>o.x.id===id);sx?dialogUeben(sx):o&&(o.x.dialog||[]).length?dialogUeben(o.x):dialogListe()}
   else if(b==='profil') profil();
   else if(b==='kurs'){const o=id&&kursAlle().find(o=>o.x.id===id);o?lektion(o.x,o.niv):kurs()}
   else if(b==='setup') welcome(2);
