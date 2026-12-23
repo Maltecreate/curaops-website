@@ -3538,7 +3538,7 @@ function nivHinweis(){if(MEINNIV()>=2) return;const w=app.querySelector('.wrap h
 function gramListe(AG){const ich=MEINNIV(),L=AG.slice().sort((a,b)=>NIV.indexOf(gNiv(a))-NIV.indexOf(gNiv(b)));
  const btn=g=>`<button data-go="grammatik-${g.id}"${gOk(g)?'':' class="spaeter"'}><span><span class="tag">${gNiv(g)} · ${esc(t('aufgaben',g.items.length))}</span><br>${esc(g.titel)}</span><span class="small">${scoreInfo(g)}</span></button>`;
  const jetzt=L.filter(gOk).sort((a,b)=>NIV.indexOf(gNiv(b))-NIV.indexOf(gNiv(a))),spaet=L.filter(g=>!gOk(g));
- app.innerHTML=`<div class="wrap"><h2>${t('m_grammatik')}</h2><p>${t('i_grammatik')}</p><h3>${tx('nv_dein').replace('{0}',S.niveau||'A1')}</h3><div class="list">${jetzt.map(btn).join('')}</div>${spaet.length?`<h3>${tx('nv_spaeter')}</h3><p class="small">${tx('nv_spaeter_t')}</p><div class="list">${spaet.map(btn).join('')}</div>`:''}</div>`}
+ app.innerHTML=`<div class="wrap"><h2>${t('m_grammatik')}</h2><p>${t('i_grammatik')}</p><h3>${tx('nv_dein').replace('{0}',S.niveau||'A1')}</h3><div class="list">${jetzt.map(btn).join('')}</div>${spaet.length?`<details class="card sodet" style="margin-top:20px"><summary><b>${tx('nv_spaeter')} (${spaet.length})</b></summary><p class="small">${tx('nv_spaeter_t')}</p><div class="list">${spaet.map(btn).join('')}</div></details>`:''}</div>`}
 
 function gPunkt(n){gInit();const l0=LVL(S.xp),x=n*10;S.xp+=x;S.wx.x+=x;const fr0=OUTFITS.filter(OFREI).length;if(n>=5){xpFlug(x);if(n===5){QZ().ue++;if(GLAST&&GLAST.n===3&&Date.now()-GLAST.t<3000){S.xp+=25;S.wx.x+=25;S.perf=(S.perf||0)+1;setTimeout(()=>toast('💯 '+tx('pf_ok')),500)}}}GLAST=null;questCheck();if(OUTFITS.filter(OFREI).length>fr0) setTimeout(()=>toast('👔 '+tx('o_neu')),1800);const l1=LVL(S.xp);if(l1>l0){const r=RANG(l1),f=()=>gFeier(tx('lv_auf'),`${r[0]} ${tx('lv')} ${l1} · ${tx(r[1])}`);setTimeout(()=>{if(document.querySelector('.gfeier')) GQ.push(f);else f()},700)}setTimeout(hchip,0)}
 function gZiel(){const s=serie();let neu=false;if(s>0&&s%7===0&&S.schild<2){S.schild++;neu=true}save();
@@ -3772,13 +3772,15 @@ function fehlerheft(){
 }
 function einstellungen(){
   app.innerHTML=`<div class="wrap"><h2>⚙︎ ${t('set_h')}</h2>
-   ${instHTML()}<div class="card"><h3>${t('sprache')}</h3><div class="wlgrid set">${LANGS.map(([k,n])=>`<button class="opt${S.lang===k?' sel':''}" data-sl="${k}" lang="${k}">${n}</button>`).join('')}</div></div>
-   <div class="card" style="margin-top:12px"><h3>${t('o_zeit_q')}</h3><div class="opts">${[30,60,120,240].map(m=>`<button class="opt${S.minuten===m?' sel':''}" data-m="${m}">${ZEITTXT(m)}</button>`).join('')}</div><p class="small">${t('o_proTag',ZEITTXT(S.minuten||60),ZIEL)}</p></div>
-   ${erinHTML()}${stimHTML()}${xmasSetHTML()}${tonSetHTML()}${statSetHTML()}
+   <div class="card"><h3>${t('sprache')}</h3><div class="wlgrid set">${LANGS.map(([k,n])=>`<button class="opt${S.lang===k?' sel':''}" data-sl="${k}" lang="${k}">${n}</button>`).join('')}</div></div>
    <div class="card" style="margin-top:12px"><h3>${t('b_dein')}</h3><div class="opts">${['pflege','arzt','ing','it','handwerk','gastro','buero','andere'].map(b=>`<button class="opt${S.bereich===b?' sel':''}" data-ber="${b}">${t('b_'+b)}</button>`).join('')}</div></div>
    <div class="card" style="margin-top:12px"><h3>${t('k_dein')}</h3><div class="opts">${NIV.map(n=>`<button class="opt${S.niveau===n?' sel':''}" data-n="${n}">${n}</button>`).join('')}</div><p><a href="#setup">${t('o_anpassen')}</a></p></div>
+   <div class="card" style="margin-top:12px"><h3>${t('o_zeit_q')}</h3><div class="opts">${[30,60,120,240].map(m=>`<button class="opt${S.minuten===m?' sel':''}" data-m="${m}">${ZEITTXT(m)}</button>`).join('')}</div><p class="small">${t('o_proTag',ZEITTXT(S.minuten||60),ZIEL)}</p></div>
    <div class="card" style="margin-top:12px"><h3>${t('termin')}</h3><input type="date" id="sdate" value="${esc(S.pruefung)}" style="min-height:48px;border-radius:12px;border:1px solid #cfd5ea;padding:8px 12px;font:inherit"> <a href="#probe-anm">${t('a_wo')}</a></div>
-   <div class="card" style="margin-top:12px"><h3>${t('set_hilfe')}</h3>${t('set_hilfe_t').split('|').map(s=>`<p>${s}</p>`).join('')}</div>
+   ${erinHTML()}
+   <details class="card sodet" style="margin-top:12px"><summary><b>${tx('set_mehr')}</b></summary>${stimHTML()}${tonSetHTML()}${xmasSetHTML()}${statSetHTML()}
+   <div class="card" style="margin-top:12px"><h3>${t('set_hilfe')}</h3>${t('set_hilfe_t').split('|').map(s=>`<p>${s}</p>`).join('')}</div></details>
+   ${instHTML()}
    ${fbHTML()}
    <div class="card" style="margin-top:12px"><h3>${t('set_reset')}</h3><p class="small">${t('set_reset_t')}</p><button class="mini" id="reset" style="color:#c62828;border-color:#f1b5b5">${t('set_reset')}</button></div>
   </div>`;
@@ -4088,6 +4090,7 @@ const TX={
 nv_h:{de:"Hinweis für {0}",en:"Note for {0}",hi:"{0} के लिए सूचना",ml:"{0} ന് ഒരു കുറിപ്പ്",ta:"{0} க்கான குறிப்பு",te:"{0} కోసం సూచన",kn:"{0} ಗಾಗಿ ಸೂಚನೆ",ur:"{0} کے لیے نوٹ"},
 nv_t:{de:"Das hier sind echte Prüfungsaufgaben auf B2-Niveau. Für den Anfang sind sie noch zu schwer. Lerne zuerst im Kurs, hier antippen.",en:"These are real B2 exam tasks. They are still too hard for a beginner. Learn in the course first, tap here.",hi:"ये असली B2 परीक्षा के कार्य हैं। शुरुआत के लिए ये अभी बहुत कठिन हैं। पहले कोर्स में सीखें, यहाँ टैप करें।",ml:"ഇവ യഥാർത്ഥ B2 പരീക്ഷാ ജോലികളാണ്. തുടക്കക്കാർക്ക് ഇപ്പോൾ ഇത് വളരെ ബുദ്ധിമുട്ടാണ്. ആദ്യം കോഴ്സിൽ പഠിക്കൂ, ഇവിടെ ടാപ്പ് ചെയ്യൂ.",ta:"இவை உண்மையான B2 தேர்வுப் பணிகள். தொடக்கத்தில் இவை இன்னும் கடினம். முதலில் பாடநெறியில் கற்கவும், இங்கே தட்டவும்.",te:"ఇవి నిజమైన B2 పరీక్ష పనులు. ప్రారంభంలో ఇవి ఇంకా కష్టం. ముందు కోర్సులో నేర్చుకోండి, ఇక్కడ నొక్కండి.",kn:"ಇವು ನಿಜವಾದ B2 ಪರೀಕ್ಷಾ ಕಾರ್ಯಗಳು. ಆರಂಭದಲ್ಲಿ ಇವು ಇನ್ನೂ ಕಷ್ಟ. ಮೊದಲು ಕೋರ್ಸ್‌ನಲ್ಲಿ ಕಲಿಯಿರಿ, ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",ur:"یہ اصل B2 امتحان کے کام ہیں۔ شروع میں یہ ابھی بہت مشکل ہیں۔ پہلے کورس میں سیکھیں، یہاں ٹیپ کریں۔"},
 nv_dein:{de:"Passend für dich ({0} und leichter)",en:"Right for you ({0} and easier)",hi:"आपके लिए सही ({0} और आसान)",ml:"നിങ്ങൾക്ക് അനുയോജ്യം ({0} യും എളുപ്പമുള്ളതും)",ta:"உங்களுக்கு ஏற்றது ({0} மற்றும் எளிதானவை)",te:"మీకు సరైనవి ({0} మరియు సులభమైనవి)",kn:"ನಿಮಗೆ ಸೂಕ್ತ ({0} ಮತ್ತು ಸುಲಭ)",ur:"آپ کے لیے موزوں ({0} اور آسان)"},
+set_mehr:{de:"Mehr Einstellungen",en:"More settings",hi:"और सेटिंग्स",ml:"കൂടുതൽ ക്രമീകരണങ്ങൾ",ta:"மேலும் அமைப்புகள்",te:"మరిన్ని సెట్టింగ్‌లు",kn:"ಇನ್ನಷ್ಟು ಸೆಟ್ಟಿಂಗ್‌ಗಳು",ur:"مزید ترتیبات"},
 nv_spaeter:{de:"Für später",en:"For later",hi:"बाद के लिए",ml:"പിന്നീടത്തേക്ക്",ta:"பின்னர்",te:"తర్వాత కోసం",kn:"ನಂತರಕ್ಕೆ",ur:"بعد کے لیے"},
 nv_spaeter_t:{de:"Schwerere Themen. Du kannst sie schon öffnen, aber sie sind noch nicht dran.",en:"Harder topics. You can open them, but they are not due yet.",hi:"कठिन विषय। आप इन्हें खोल सकते हैं, पर अभी इनकी बारी नहीं है।",ml:"കൂടുതൽ കഠിനമായ വിഷയങ്ങൾ. തുറക്കാം, പക്ഷേ ഇപ്പോൾ ഇവയുടെ സമയമായിട്ടില്ല.",ta:"கடினமான தலைப்புகள். திறக்கலாம், ஆனால் இன்னும் நேரம் வரவில்லை.",te:"కష్టమైన అంశాలు. తెరవవచ్చు, కానీ ఇంకా వీటి సమయం రాలేదు.",kn:"ಕಠಿಣ ವಿಷಯಗಳು. ತೆರೆಯಬಹುದು, ಆದರೆ ಇನ್ನೂ ಸಮಯ ಬಂದಿಲ್ಲ.",ur:"مشکل موضوعات۔ آپ انہیں کھول سکتے ہیں، لیکن ابھی ان کی باری نہیں۔"},
 dl_h:{de:"Sprechtraining",en:"Speaking practice",hi:"बोलने का अभ्यास",ml:"സംസാര പരിശീലനം",ta:"பேச்சுப் பயிற்சி",te:"మాట్లాడే సాధన",kn:"ಮಾತನಾಡುವ ಅಭ್ಯಾಸ",ur:"بولنے کی مشق"},
