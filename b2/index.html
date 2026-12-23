@@ -245,6 +245,20 @@ a.card:hover{transform:translateY(-3px)}
 main p,main h1,main h2,main h3,main li,main b,main span,main label{overflow-wrap:break-word}
 @media(max-width:360px){main h1{font-size:min(2em,9.5vw)}}
 
+
+/* ---- Weihnachtsdesign (nur 18.12.–1.1., abschaltbar) ---- */
+.brand b{position:relative}
+html.xmas header,html.xmas #tabs{background:linear-gradient(90deg,#1b2470,#4a1f5c 60%,#8c1d3a)!important}
+html.xmas .hero{background:radial-gradient(circle at 88% 8%,rgba(255,215,120,.5),transparent 36%),radial-gradient(circle at 5% 95%,rgba(31,174,102,.45),transparent 42%),linear-gradient(170deg,#24339a,#3a2a8f 50%,#7a1f4a)}
+html.xmas .brand b::before{content:"";position:absolute;left:-7px;top:-11px;width:24px;height:15px;background:linear-gradient(#e63946,#b71c2c);clip-path:polygon(0 100%,100% 100%,22% 0);transform:rotate(-18deg);border-radius:2px}
+html.xmas .brand b::after{content:"";position:absolute;left:-9px;top:-13px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:9px 13px 0 -1px #fff,15px 12px 0 -1px #fff}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-12%;color:#fff;font-style:normal;opacity:.75;animation:fall linear infinite;text-shadow:0 0 6px rgba(255,255,255,.6)}
+@keyframes fall{from{top:-12%;transform:translateX(0) rotate(0)}to{top:105%;transform:translateX(18px) rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+.hero{position:relative}.hero>.wrap{position:relative;z-index:1}header>*{position:relative;z-index:1}
+.xgruss{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,215,120,.5);border-radius:16px;padding:10px 14px;margin:6px 0 14px}
+.xgruss b{flex:1 1 100%;color:#ffe3a3}.xg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%}.xg button{flex:none}.xgruss button{min-height:38px;padding:2px 10px;font-size:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:600}
 /* ---- UX v3 (Design-Thread) ---- */
 .list button>span.small{flex:none;white-space:nowrap;text-align:end;padding-inline-start:8px}
 .flash{touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:transform .25s,box-shadow .25s}
@@ -254,7 +268,11 @@ main p,main h1,main h2,main h3,main li,main b,main span,main label{overflow-wrap
 .bstrip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;text-decoration:none;margin-top:10px;padding:12px 16px}
 .bstrip .bico{font-size:26px}.bstrip .bico.no{filter:grayscale(1);opacity:.35}.bstrip .small{margin-inline-start:auto}
 @media(max-width:700px){body.tippen #tabs{display:none}body.tippen{padding-bottom:0}}
-.starsum .big{flex:none}.starsum .small{color:#6b5a3a}
+.starsum .big{flex:none}
+.rbtn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff}
+.tempo{display:inline-flex;gap:4px;align-items:center;margin:0}.tempo button{min-height:40px;padding:0 12px}.tempo .small{margin-inline-end:4px}
+.zeile{cursor:pointer;border-radius:8px;padding:2px 6px;margin-inline:-6px}.zeile:hover{background:color-mix(in srgb,var(--c,#5b6ef5) 12%,transparent)}.zeile.spielt{background:color-mix(in srgb,var(--acc) 30%,transparent)}
+.erin{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.erin input{min-height:44px;border-radius:12px;border:1px solid #cfd5ea;padding:6px 10px;font:inherit}.starsum .small{color:#6b5a3a}
 .row:has(>[data-k]){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -16px;padding:2px 16px}.row:has(>[data-k])::-webkit-scrollbar{display:none}.row:has(>[data-k]) button{flex:none;min-height:40px;padding:6px 14px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .plan{background:#161b44;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.35)}:root:not([data-theme=light]) .plan .small{color:var(--mute)}:root:not([data-theme=light]) .plan a{color:var(--mute)}}
 :root[data-theme=dark] .plan{background:#161b44;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.35)}:root[data-theme=dark] .plan .small{color:var(--mute)}:root[data-theme=dark] .plan a{color:var(--mute)}
@@ -1686,11 +1704,11 @@ function lektion(x,niv){
   app.innerHTML=`<div class="wrap"><p><a href="#kurs">${t('zurueck')}</a></p>
    <span class="tag">${niv} · ${t('k_lekt',idx+1)}</span><h2>${esc(x.titel)}</h2><p class="small">${esc(x.thema)}</p>
    <div class="card ks"><h3>1 · ${t('k_w')}</h3><p class="small">${t('k_tipp')}</p><div class="kw">${x.woerter.map((w,i)=>`<button class="kwb" data-w="${i}"><b lang="de">🔊 ${esc(w[0])}</b><span lang="${lng}">${esc(w[L])}</span></button>`).join('')}</div></div>
-   <div class="card ks"><h3>2 · ${t('k_d')}</h3><button class="mini" id="kplay">🔊 ${t('k_hoeren')}</button><div class="kdia" lang="de">${x.dialog.map(([w,s])=>`<p><b>${esc(w)}:</b> ${esc(s)}</p>`).join('')}</div></div>
+   <div class="card ks"><h3>2 · ${t('k_d')}</h3><div class="row"><button class="mini" id="kplay">🔊 ${t('k_hoeren')}</button>${TEMPOHTML()}</div><div class="kdia">${ZEILEN(x.dialog)}</div></div>
    <div class="card ks"><h3>3 · ${t('k_g')}: ${esc(x.regel)}</h3><div lang="${ul}">${esc(ek).split('\n').map(z=>`<p>${z}</p>`).join('')}</div></div>
    <div class="card ks" id="kue"><h3>4 · ${t('k_u')}</h3><button class="p" id="kstart">${t('k_ustart')}</button></div></div>`;
   app.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>sayDE(x.woerter[+b.dataset.w][0])));
-  $('#kplay').addEventListener('click',()=>speak(x.dialog));
+  DLG=x.dialog;$('#kplay').addEventListener('click',()=>speak(x.dialog));
   $('#kstart').addEventListener('click',()=>kursUebung(x,list,idx));
 }
 function kursUebung(x,list,idx){
@@ -1803,6 +1821,7 @@ function einstellungen(){
   app.innerHTML=`<div class="wrap"><h2>⚙︎ ${t('set_h')}</h2>
    ${instHTML()}<div class="card"><h3>${t('sprache')}</h3><div class="wlgrid set">${LANGS.map(([k,n])=>`<button class="opt${S.lang===k?' sel':''}" data-sl="${k}" lang="${k}">${n}</button>`).join('')}</div></div>
    <div class="card" style="margin-top:12px"><h3>${t('o_zeit_q')}</h3><div class="opts">${[30,60,120,240].map(m=>`<button class="opt${S.minuten===m?' sel':''}" data-m="${m}">${ZEITTXT(m)}</button>`).join('')}</div><p class="small">${t('o_proTag',ZEITTXT(S.minuten||60),ZIEL)}</p></div>
+   ${erinHTML()}${xmasSetHTML()}
    <div class="card" style="margin-top:12px"><h3>${t('b_dein')}</h3><div class="opts">${['pflege','arzt','ing','it','handwerk','gastro','buero','andere'].map(b=>`<button class="opt${S.bereich===b?' sel':''}" data-ber="${b}">${t('b_'+b)}</button>`).join('')}</div></div>
    <div class="card" style="margin-top:12px"><h3>${t('k_dein')}</h3><div class="opts">${NIV.map(n=>`<button class="opt${S.niveau===n?' sel':''}" data-n="${n}">${n}</button>`).join('')}</div><p><a href="#setup">${t('o_anpassen')}</a></p></div>
    <div class="card" style="margin-top:12px"><h3>${t('termin')}</h3><input type="date" id="sdate" value="${esc(S.pruefung)}" style="min-height:48px;border-radius:12px;border:1px solid #cfd5ea;padding:8px 12px;font:inherit"> <a href="#probe-anm">${t('a_wo')}</a></div>
@@ -1810,7 +1829,7 @@ function einstellungen(){
    ${fbHTML()}
    <div class="card" style="margin-top:12px"><h3>${t('set_reset')}</h3><p class="small">${t('set_reset_t')}</p><button class="mini" id="reset" style="color:#c62828;border-color:#f1b5b5">${t('set_reset')}</button></div>
   </div>`;
-  app.querySelectorAll('[data-sl]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.sl)));instWire();fbWire();
+  app.querySelectorAll('[data-sl]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.sl)));instWire();fbWire();erinWire();
   app.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{S.minuten=+b.dataset.m;ZIEL=S.ziel=KMIN[S.minuten];save();einstellungen()}));
   app.querySelectorAll('[data-ber]').forEach(b=>b.addEventListener('click',()=>{S.bereich=b.dataset.ber;save();einstellungen()}));
   app.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{S.niveau=b.dataset.n;save();einstellungen()}));
@@ -1877,9 +1896,9 @@ function start(){
   app.innerHTML=`
   <section class="hero"><div class="wrap herogrid">
    <div>
-    ${S.name?`<p class="hallo">${esc(t('hallo',S.name))}</p>`:''}<h1>Fit für B2.<br>${PFL()?'Fit für die Pflege.':ARZT()?'Fit für die Approbation.':ING()?'Fit für den Ingenieurjob.':'Fit für Deutschland.'}</h1>
+    ${S.name?`<p class="hallo">${esc(t('hallo',S.name))}</p>`:''}${XMAS()?`<div class="xgruss"><b>${tx('x_gruss')}</b><div class="xg">${['Frohe Weihnachten!','Schöne Feiertage!','Guten Rutsch!'].map(g=>`<button type="button" data-sayde="${g}" lang="de">🔊 ${g}</button>`).join('')}</div></div>`:''}<h1>Fit für B2.<br>${PFL()?'Fit für die Pflege.':ARZT()?'Fit für die Approbation.':ING()?'Fit für den Ingenieurjob.':'Fit für Deutschland.'}</h1>
     <p>${t(PFL()?'hero_pf':ARZT()?'hero_arzt':ING()?'hero_ing':'hero')}</p>
-    <div class="row"><button class="a weiter" data-go="${nx.go}">${t('weiter')}<small>${esc(nx.txt)}</small></button></div>
+    <div class="row"><button class="a weiter" data-go="${nx.go}">${t('weiter')}<small>${esc(nx.txt)}</small></button><button class="weiter rbtn" data-go="runde">${tx('r_btn')}<small>${tx('r_sub')}</small></button></div>
    </div>
    ${HEROART}
   </div>
@@ -1927,12 +1946,12 @@ function quiz(x, bereich, probe){
    ${probe?probe.head():`<p><a href="#${bereich}">${t('zurueck')}</a></p>`}
    <span class="tag">${esc(x.typ)}</span><h2>${esc(x.titel)}</h2>
    <p class="small">${hintFor(x,bereich)}</p>
-   ${bereich==='hoeren'?`<div class="row"><button class="a" id="play">${t('anhoeren')}</button><span class="small" id="plays">${t('hoermal',x.mal)}</span></div>`:`<div class="row"><span class="small">${t('zeit',x.zeit)}</span></div>`}
+   ${bereich==='hoeren'?`<div class="row"><button class="a" id="play">${t('anhoeren')}</button><span class="small" id="plays">${t('hoermal',x.mal)}</span>${probe?'':TEMPOHTML()}</div>`:`<div class="row"><span class="small">${t('zeit',x.zeit)}</span></div>`}
    ${textHTML}
    <div id="qs">${x.fragen.map((f,qi)=>`<div class="q"><b>${qi+1}. ${esc(f[0])}</b><div class="opts">${optsFor(f).map((o,oi)=>`<button data-q="${qi}" data-o="${oi}">${esc(o[0])}</button>`).join('')}</div></div>`).join('')}</div>
    <div class="row"><button class="p" id="check">${t('auswerten')}</button><span class="small" id="cnt">${t('beantwortet',0,x.fragen.length)}</span></div>
    <div id="res"></div>
-   ${bereich==='hoeren'?`<details id="trans" hidden><summary>${t('transkript')}</summary><div class="text">${x.dialog.map(d=>`<p><b>${esc(x.namen?.[d[0]]||d[0])}:</b> ${esc(d[1])}</p>`).join('')}</div></details>`:''}
+   ${bereich==='hoeren'?`<details id="trans" hidden><summary>${t('transkript')}</summary><div class="text">${ZEILEN(x.dialog,x.namen)}</div></details>`:''}
   </div>`;
   const ans={};
   app.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{
@@ -1961,7 +1980,7 @@ function quiz(x, bereich, probe){
   });
   delete app.dataset.done;
   if(probe) probe.start(()=>$('#check').click());
-  const play=$('#play');
+  const play=$('#play');DLG=x.dialog||[];
   if(play){let n=0;play.addEventListener('click',()=>{
     if(n>=x.mal) return;
     if(!('speechSynthesis' in window)){$('#plays').textContent=t('keintts');$('#trans').hidden=false;return}
@@ -2101,13 +2120,39 @@ async function aiCheck(btn,out,prompt){
   btn.disabled=false;
 }
 
+const TX={
+x_h:{de:"Weihnachtsdesign",en:"Christmas design",hi:"क्रिसमस डिज़ाइन",ml:"ക്രിസ്മസ് ഡിസൈൻ",ta:"கிறிஸ்துமஸ் வடிவமைப்பு",te:"క్రిస్మస్ డిజైన్",kn:"ಕ್ರಿಸ್ಮಸ್ ವಿನ್ಯಾಸ",ur:"کرسمس ڈیزائن"},
+x_an:{de:"An (bis Neujahr)",en:"On (until New Year)",hi:"चालू (नए साल तक)",ml:"ഓൺ (പുതുവർഷം വരെ)",ta:"இயக்கு (புத்தாண்டு வரை)",te:"ఆన్ (కొత్త సంవత్సరం వరకు)",kn:"ಆನ್ (ಹೊಸ ವರ್ಷದವರೆಗೆ)",ur:"آن (نئے سال تک)"},
+x_aus:{de:"Aus",en:"Off",hi:"बंद",ml:"ഓഫ്",ta:"அணை",te:"ఆఫ్",kn:"ಆಫ್",ur:"بند"},
+x_gruss:{de:"🎄 Frohe Weihnachten und schöne Feiertage!",en:"🎄 Merry Christmas and happy holidays!",hi:"🎄 क्रिसमस और छुट्टियों की शुभकामनाएँ!",ml:"🎄 ക്രിസ്മസ് ആശംസകൾ, സന്തോഷകരമായ അവധിക്കാലം!",ta:"🎄 கிறிஸ்துமஸ் மற்றும் விடுமுறை வாழ்த்துகள்!",te:"🎄 క్రిస్మస్ మరియు సెలవు శుభాకాంక్షలు!",kn:"🎄 ಕ್ರಿಸ್ಮಸ್ ಮತ್ತು ರಜಾದಿನಗಳ ಶುಭಾಶಯಗಳು!",ur:"🎄 کرسمس اور چھٹیوں کی مبارکباد!"},
+r_btn:{de:"⚡ 5-Minuten-Runde",en:"⚡ 5-minute round",hi:"⚡ 5 मिनट का राउंड",ml:"⚡ 5 മിനിറ്റ് റൗണ്ട്",ta:"⚡ 5 நிமிட சுற்று",te:"⚡ 5 నిమిషాల రౌండ్",kn:"⚡ 5 ನಿಮಿಷದ ಸುತ್ತು",ur:"⚡ 5 منٹ کا راؤنڈ"},
+r_sub:{de:"6 Wörter, 4 Sätze. Schnell zwischendurch.",en:"6 words, 4 sentences. Quick practice.",hi:"6 शब्द, 4 वाक्य। झटपट अभ्यास।",ml:"6 വാക്കുകൾ, 4 വാക്യങ്ങൾ. പെട്ടെന്നൊരു പരിശീലനം.",ta:"6 சொற்கள், 4 வாக்கியங்கள். விரைவுப் பயிற்சி.",te:"6 పదాలు, 4 వాక్యాలు. త్వరిత అభ్యాసం.",kn:"6 ಪದಗಳು, 4 ವಾಕ್ಯಗಳು. ತ್ವರಿತ ಅಭ್ಯಾಸ.",ur:"6 الفاظ، 4 جملے۔ جلدی سی مشق۔"},
+r_fertig:{de:"Runde geschafft!",en:"Round complete!",hi:"राउंड पूरा!",ml:"റൗണ്ട് പൂർത്തിയായി!",ta:"சுற்று முடிந்தது!",te:"రౌండ్ పూర్తయింది!",kn:"ಸುತ್ತು ಮುಗಿಯಿತು!",ur:"راؤنڈ مکمل!"},
+r_mehr:{de:"Noch eine Runde",en:"One more round",hi:"एक और राउंड",ml:"ഒരു റൗണ്ട് കൂടി",ta:"இன்னொரு சுற்று",te:"ఇంకో రౌండ్",kn:"ಇನ್ನೊಂದು ಸುತ್ತು",ur:"ایک اور راؤنڈ"},
+h_tipp:{de:"Tippe auf einen Satz, dann hörst du ihn einzeln.",en:"Tap a sentence to hear it on its own.",hi:"किसी वाक्य पर टैप करें, फिर आप उसे अलग से सुनेंगे।",ml:"ഒരു വാക്യത്തിൽ ടാപ്പ് ചെയ്യുക, അത് മാത്രം കേൾക്കാം.",ta:"ஒரு வாக்கியத்தைத் தட்டுங்கள், அதை மட்டும் கேட்கலாம்.",te:"ఒక వాక్యంపై నొక్కండి, దాన్ని విడిగా వింటారు.",kn:"ಒಂದು ವಾಕ್ಯದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ, ಅದನ್ನು ಮಾತ್ರ ಕೇಳಬಹುದು.",ur:"کسی جملے پر ٹیپ کریں، پھر آپ اسے الگ سے سنیں گے۔"},
+h_tempo:{de:"Tempo",en:"Speed",hi:"गति",ml:"വേഗത",ta:"வேகம்",te:"వేగం",kn:"ವೇಗ",ur:"رفتار"},
+e_h:{de:"Lernerinnerung",en:"Study reminder",hi:"सीखने का रिमाइंडर",ml:"പഠന ഓർമ്മപ്പെടുത്തൽ",ta:"படிப்பு நினைவூட்டல்",te:"నేర్చుకునే రిమైండర్",kn:"ಕಲಿಕೆಯ ಜ್ಞಾಪನೆ",ur:"پڑھائی کی یاد دہانی"},
+e_t:{de:"Trag dir eine tägliche Erinnerung in den Kalender ein. Dann vergisst du deine Lernzeit nicht.",en:"Add a daily reminder to your calendar so you never forget your study time.",hi:"अपने कैलेंडर में रोज़ का रिमाइंडर जोड़ें, ताकि आप अपना सीखने का समय न भूलें।",ml:"നിങ്ങളുടെ കലണ്ടറിൽ ദിവസേനയുള്ള ഓർമ്മപ്പെടുത്തൽ ചേർക്കുക, പഠനസമയം മറക്കില്ല.",ta:"உங்கள் நாட்காட்டியில் தினசரி நினைவூட்டலைச் சேர்க்கவும், படிக்கும் நேரத்தை மறக்க மாட்டீர்கள்.",te:"మీ క్యాలెండర్‌లో రోజువారీ రిమైండర్ జోడించండి, మీ నేర్చుకునే సమయాన్ని మర్చిపోరు.",kn:"ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ದೈನಂದಿನ ಜ್ಞಾಪನೆ ಸೇರಿಸಿ, ಕಲಿಕೆಯ ಸಮಯವನ್ನು ಮರೆಯುವುದಿಲ್ಲ.",ur:"اپنے کیلنڈر میں روزانہ کی یاد دہانی شامل کریں، تاکہ آپ اپنا سیکھنے کا وقت نہ بھولیں۔"},
+e_zeit:{de:"Uhrzeit",en:"Time",hi:"समय",ml:"സമയം",ta:"நேரம்",te:"సమయం",kn:"ಸಮಯ",ur:"وقت"},
+e_google:{de:"Google Kalender",en:"Google Calendar",hi:"Google कैलेंडर",ml:"Google കലണ്ടർ",ta:"Google நாட்காட்டி",te:"Google క్యాలెండర్",kn:"Google ಕ್ಯಾಲೆಂಡರ್",ur:"Google کیلنڈر"},
+e_ics:{de:"Anderer Kalender (iPhone)",en:"Other calendar (iPhone)",hi:"दूसरा कैलेंडर (iPhone)",ml:"മറ്റ് കലണ്ടർ (iPhone)",ta:"வேறு நாட்காட்டி (iPhone)",te:"ఇతర క్యాలెండర్ (iPhone)",kn:"ಬೇರೆ ಕ್ಯಾಲೆಂಡರ್ (iPhone)",ur:"دوسرا کیلنڈر (iPhone)"},
+e_titel:{de:"Deutsch lernen mit B2 Startklar",en:"Learn German with B2 Startklar",hi:"B2 Startklar के साथ जर्मन सीखें",ml:"B2 Startklar ഉപയോഗിച്ച് ജർമ്മൻ പഠിക്കുക",ta:"B2 Startklar உடன் ஜெர்மன் கற்றல்",te:"B2 Startklar తో జర్మన్ నేర్చుకోండి",kn:"B2 Startklar ಜೊತೆ ಜರ್ಮನ್ ಕಲಿಯಿರಿ",ur:"B2 Startklar کے ساتھ جرمن سیکھیں"}};
+const tx=k=>(TX[k]&&(TX[k][S.lang]||TX[k].en))||k;
+const TEMPO=()=>{try{return +localStorage.getItem('b2.tempo')||1}catch(e){return 1}};
+const TEMPOHTML=()=>`<span class="tempo seg"><span class="small">${tx('h_tempo')}</span>${[[.75,'🐢 0,75×'],[1,'1×']].map(([v,l])=>`<button type="button" data-tempo="${v}" class="${TEMPO()===v?'on':''}">${l}</button>`).join('')}</span>`;
+let DLG=[];
+const ZEILEN=(d,namen)=>`<p class="small">🔊 ${tx('h_tipp')}</p>${d.map(([w,s],i)=>`<p class="zeile" data-zeile="${i}" lang="de"><b>${esc(namen?.[w]||w)}:</b> ${esc(s)}</p>`).join('')}`;
+document.addEventListener('click',e=>{
+  const tb=e.target.closest('[data-tempo]');if(tb){try{localStorage.setItem('b2.tempo',tb.dataset.tempo)}catch(_){}document.querySelectorAll('[data-tempo]').forEach(b=>b.classList.toggle('on',b.dataset.tempo===tb.dataset.tempo));return}
+  const z=e.target.closest('[data-zeile]');if(z&&DLG[+z.dataset.zeile]){document.querySelectorAll('.zeile.spielt').forEach(x=>x.classList.remove('spielt'));z.classList.add('spielt');setTimeout(()=>z.classList.remove('spielt'),2500);speak([DLG[+z.dataset.zeile]])}
+});
 function speak(dialog){
   if(AI.tts){AI.tts.speak(dialog.map(([w,t])=>({text:t,voice:w==='A'?'airy':w==='C'?'buttery':'rounded',language:'de'}))).catch(()=>{});return}
   try{
     speechSynthesis.cancel();
     const v=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));
     dialog.forEach(([who,t])=>{
-      const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.95;
+      const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.95*TEMPO();
       if(v.length) u.voice=v[Math.min({A:0,B:1,C:2}[who]||0,v.length-1)];
       u.pitch=who==='A'?1:who==='C'?1.15:0.8;speechSynthesis.speak(u);
     });
@@ -2198,7 +2243,7 @@ function sprechen(x){
 function sayDE(text){
   const txt=text.replace(/\(.*?\)/g,'').trim();
   if(AI.tts){AI.tts.speak(txt,{language:'de'}).catch(()=>{});return true}
-  try{if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v) u.voice=v;speechSynthesis.speak(u);return true}}catch(e){}
+  try{if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';u.rate=TEMPO();const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v) u.voice=v;speechSynthesis.speak(u);return true}}catch(e){}
   return false;
 }
 function wortschatz(){
@@ -2529,6 +2574,63 @@ function setLang(l){S.lang=l;save();applyLang();route()}
 $('#lang').addEventListener('change',e=>setLang(e.target.value));
 
 /* ---------- Routing ---------- */
+function runde(){
+  const niv=Math.max(0,NIV.indexOf(S.niveau||'A1'));
+  const vi=VOKABELN.map((v,i)=>i).filter(i=>VSICHT(i));
+  const due=mischen(vi.filter(faellig)).sort((a,b)=>(S.vok[a]||0)-(S.vok[b]||0));
+  const vq=(due.length>=6?due:[...due,...mischen(vi.filter(i=>!faellig(i)))]).slice(0,6);
+  let sp=[];try{sp=kursAlle().filter(o=>NIV.indexOf(o.niv)<=niv).flatMap(o=>o.x.uebung||[])}catch(e){}
+  if(niv>=2||sp.length<4) sp=sp.concat(GRAMMATIK.flatMap(g=>g.items||[]));
+  const Q=mischen([...vq.map(i=>({v:i})),...mischen(sp).slice(0,4).map(g=>({g}))]);
+  let n=0,r=0;
+  const stufe=k=>{const d=new Date();d.setDate(d.getDate()+STUFEN[k]);return heute(d)};
+  const kopf=()=>`<h2>${tx('r_btn')}</h2><div class="steps" aria-hidden="true">${Q.map((_,k)=>`<i class="${k<n?'done':k===n?'now':''}"></i>`).join('')}</div>`;
+  const draw=()=>{
+    if(n>=Q.length){const p=Math.round(r/Math.max(1,Q.length)*100);punkt(5);
+      app.innerHTML=`<div class="wrap">${kopf()}<div class="result">${tx('r_fertig')} ${t('richtig_n',r,Q.length)} (${p} %)</div>
+       <div class="row"><button class="p" data-go="runde">${tx('r_mehr')}</button><button data-go="start">${t('zurueck')}</button></div>
+       <p><a href="#einstellungen-erin">🔔 ${tx('e_h')}</a></p></div>`;return}
+    const q=Q[n];let frage,opts,richtig,lang='de';
+    if(q.v!=null){const i=q.v;frage=VOKABELN[i][1];const f=mischen(VOKABELN.map((v,k)=>k).filter(k=>k!==i&&VSICHT(k)&&VOKABELN[k][0]===VOKABELN[i][0])).slice(0,3);
+      opts=mischen([i,...f]).map(k=>[uebers(k),k===i]);lang=S.lang||'en'}
+    else{frage=q.g[0];opts=mischen(q.g[1].map((o,k)=>[o,k===q.g[2]]))}
+    app.innerHTML=`<div class="wrap">${kopf()}<p class="small">${n+1}/${Q.length}</p>
+     <div class="flash" style="cursor:default" lang="de">${esc(frage)}${q.v!=null?`<small>${esc(t('k_'+VOKABELN[q.v][0]))}</small>`:''}</div>
+     <div class="opts col" style="margin-top:14px">${opts.map((o,k)=>`<button data-ro="${k}" lang="${lang}">${esc(o[0])}</button>`).join('')}</div><div id="fb" class="row"></div></div>`;
+    app.querySelectorAll('[data-ro]').forEach(b=>b.addEventListener('click',()=>{if(app.querySelector('.right')) return;
+      const k=+b.dataset.ro,ok=opts[k][1],rk=opts.findIndex(o=>o[1]);app.querySelector(`[data-ro="${rk}"]`).classList.add('right');if(!ok) b.classList.add('wrong');
+      if(q.v!=null){const i=q.v;if(ok){const s=Math.min(4,(S.vok[i]||0)+1);S.vok[i]=s;S.due[i]=stufe(s);punkt()}else{S.vok[i]=0;S.due[i]=heute();fehlerAdd('wortschatz',t('m_wortschatz'),VOKABELN[i][1],uebers(i))}sayDE(VOKABELN[i][1])}
+      else if(!ok) fehlerAdd('runde',tx('r_btn'),frage,opts[rk][0]);
+      if(ok) r++;save();
+      $('#fb').innerHTML=`<b>${ok?t('g_richtig'):t('g_falsch')}</b><button class="p" id="nx">${t('g_weiter')}</button>`;
+      $('#nx').addEventListener('click',()=>{n++;draw();window.scrollTo(0,0)});$('#nx').focus()}));
+  };draw();
+}
+/* ---------- Lernerinnerung (Kalender) ---------- */
+const ERINZ=()=>{try{return localStorage.getItem('b2.erin')||'19:00'}catch(e){return '19:00'}};
+const erinHTML=()=>`<div class="card" id="erin" style="margin-top:12px"><h3>🔔 ${tx('e_h')}</h3><p class="small">${tx('e_t')}</p>
+  <div class="erin"><label for="erinz">${tx('e_zeit')}</label><input type="time" id="erinz" value="${ERINZ()}"><button class="p" id="erg">${tx('e_google')}</button><button id="eri">${tx('e_ics')}</button></div></div>`;
+function erinWire(){
+  const z=$('#erinz');if(!z) return;
+  const termin=()=>{const [h,m]=(z.value||'19:00').split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);if(d<new Date()) d.setDate(d.getDate()+1);const e=new Date(d.getTime()+Math.min(S.minuten||30,60)*60000);
+    const f=x=>`${x.getFullYear()}${String(x.getMonth()+1).padStart(2,'0')}${String(x.getDate()).padStart(2,'0')}T${String(x.getHours()).padStart(2,'0')}${String(x.getMinutes()).padStart(2,'0')}00`;return [f(d),f(e)]};
+  const url=location.origin+location.pathname;
+  z.addEventListener('change',()=>{try{localStorage.setItem('b2.erin',z.value)}catch(e){}});
+  $('#erg').addEventListener('click',()=>{const [a,b]=termin();let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+    open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tx('e_titel'))+'&details='+encodeURIComponent(url)+'&dates='+a+'/'+b+(tz?'&ctz='+encodeURIComponent(tz):'')+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY'),'_blank','noopener')});
+  $('#eri').addEventListener('click',()=>{const [a,b]=termin();
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//B2 Startklar//DE','BEGIN:VEVENT','UID:b2-erin-'+Date.now()+'@b2startklar','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+a,'DTEND:'+b,'RRULE:FREQ=DAILY','SUMMARY:'+tx('e_titel'),'DESCRIPTION:'+url,'URL:'+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx('e_titel'),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));l.download='b2-startklar-erinnerung.ics';document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove()},1000)});
+}
+/* ---------- Weihnachtsdesign ---------- */
+const XMASZEIT=(d=new Date())=>(d.getMonth()===11&&d.getDate()>=18)||(d.getMonth()===0&&d.getDate()<=1);
+const XMAS=()=>{let a='';try{a=localStorage.getItem('b2.xmas')||''}catch(e){}return a!=='aus'&&XMASZEIT()};
+const schnee=(el,n)=>{if(!el||el.querySelector(':scope>.snow')) return;const s=document.createElement('div');s.className='snow';s.setAttribute('aria-hidden','true');
+  s.innerHTML=Array.from({length:n},(_,k)=>`<i style="left:${(k*97)%100}%;font-size:${8+(k*7)%10}px;animation-duration:${7+(k*5)%9}s;animation-delay:-${(k*3.7)%12}s">❄</i>`).join('');el.prepend(s)};
+const xmasAn=()=>{const on=XMAS();document.documentElement.classList.toggle('xmas',on);document.querySelectorAll('.snow').forEach(s=>s.remove());if(on){schnee(document.querySelector('header'),8);schnee(document.querySelector('.hero'),14)}};
+const xmasSetHTML=()=>XMASZEIT()?`<div class="card" style="margin-top:12px"><h3>🎄 ${tx('x_h')}</h3><div class="opts">${[['',tx('x_an')],['aus',tx('x_aus')]].map(([v,l])=>`<button class="opt${(XMAS()?'':'aus')===v?' sel':''}" data-xmas="${v}">${l}</button>`).join('')}</div></div>`:'';
+document.addEventListener('click',e=>{const x=e.target.closest('[data-xmas]');if(x){try{localStorage.setItem('b2.xmas',x.dataset.xmas)}catch(_){}einstellungen();xmasAn();return}
+  const sd=e.target.closest('[data-sayde]');if(sd) sayDE(sd.dataset.sayde)});
 let CURH=null;const POS={},HIST=[];
 document.addEventListener('focusin',e=>{if(e.target.matches('textarea,input[type=text],input[type=search],input:not([type])'))document.body.classList.add('tippen')});
 document.addEventListener('focusout',()=>document.body.classList.remove('tippen'));
@@ -2557,13 +2659,15 @@ function route(){try{hdrAva()}catch(e){}
   else if(b==='probe'){probe();if(id==='anm') setTimeout(()=>{const a=$('#anmelden');a&&a.scrollIntoView({behavior:'smooth'})},50)}
   else if(b==='ueben') ueben();
   else if(b==='fehler') fehlerheft();
-  else if(b==='einstellungen') einstellungen();
+  else if(b==='einstellungen'){einstellungen();if(id) setTimeout(()=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},60)}
+  else if(b==='runde') runde();
   else if(b==='profil') profil();
   else if(b==='kurs'){const o=id&&kursAlle().find(o=>o.x.id===id);o?lektion(o.x,o.niv):kurs()}
   else if(b==='setup') welcome(2);
   else if(b==='wege') wege();
   else S.ok&&S.minuten&&S.bereich?start():welcome(S.ok?2:1);
   app.style.setProperty('--c',modOf(b));app.classList.toggle('modpage',!!META[b]);
+  try{xmasAn()}catch(e){}
   window.scrollTo(0,zur&&!id?zur:0);
 }
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const t='#'+g.dataset.go;if(location.hash===t)route();else location.hash=t}});
