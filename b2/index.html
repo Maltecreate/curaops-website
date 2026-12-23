@@ -2924,13 +2924,26 @@ function gFeier(titel,zeile){const F=['#f5a524','#ff7a3d','#5b6ef5','#2fbf71','#
  document.body.appendChild(o);try{ton('feier')}catch(e){}const zu=()=>{o.remove();const nx=GQ.shift();if(nx) setTimeout(nx,300)};o.querySelector('button').addEventListener('click',zu);o.addEventListener('click',e=>{if(e.target===o) zu()});setTimeout(()=>{try{o.querySelector('button').focus()}catch(e){}},60)}
 
 const TONAN=()=>{try{return localStorage.getItem('b2.ton')!=='aus'}catch(e){return true}};let ACX=null;
-function ton(a){if(!TONAN()) return;try{if(navigator.vibrate) navigator.vibrate(a==='bad'?70:a==='feier'?[40,60,40]:0)}catch(e){}
- try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();if(ACX.state==='suspended') ACX.resume();const t0=ACX.currentTime;
-  const N=a==='ok'?[[784,0,.09],[1175,.08,.16]]:a==='bad'?[[233,0,.16],[175,.12,.22]]:[[523,0,.12],[659,.1,.12],[784,.2,.12],[1047,.3,.3]];
-  N.forEach(([f,st,d])=>{const o=ACX.createOscillator(),g=ACX.createGain();o.type=a==='bad'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0+st);g.gain.linearRampToValueAtTime(a==='bad'?.18:.22,t0+st+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+st+d);o.connect(g).connect(ACX.destination);o.start(t0+st);o.stop(t0+st+d+.02)})}catch(e){}}
+function tonCtx(){try{if(!ACX){const C=window.AudioContext||window.webkitAudioContext;if(!C) return null;ACX=new C();TONOUT=ACX.createDynamicsCompressor();TONOUT.threshold.value=-10;TONOUT.knee.value=6;TONOUT.ratio.value=4;const g=ACX.createGain();g.gain.value=1;TONOUT.connect(g).connect(ACX.destination)}
+ if(ACX.state!=='running') ACX.resume().catch(()=>{});return ACX}catch(e){return null}}
+let TONOUT=null,TONLAST=0;
+function tonEntsperren(){const c=tonCtx();if(!c) return;try{const bf=c.createBuffer(1,1,22050),sr=c.createBufferSource();sr.buffer=bf;sr.connect(c.destination);sr.start(0)}catch(e){}}
+['pointerdown','touchend','keydown','click'].forEach(ev=>addEventListener(ev,()=>{if(!ACX||ACX.state!=='running') tonEntsperren()},{capture:true,passive:true}));
+function ton(a){if(!TONAN()) return;const jetzt=Date.now();if(a!=='feier'&&jetzt-TONLAST<120) return;TONLAST=jetzt;
+ try{if(navigator.vibrate) navigator.vibrate(a==='bad'?[90,50,90]:a==='feier'?[40,60,40,60,80]:30)}catch(e){}
+ const c=tonCtx();if(!c) return;
+ const spiel=()=>{try{const t0=c.currentTime+.01;
+  const N=a==='ok'?[[880,0,.13],[1318.5,.1,.28]]:a==='bad'?[[220,0,.2],[164.8,.17,.32]]:[[523.3,0,.14],[659.3,.12,.14],[784,.24,.14],[1046.5,.36,.42]];
+  N.forEach(([f,st,d])=>{[[a==='bad'?'sawtooth':'triangle',1,a==='bad'?.32:.55],[a==='bad'?'square':'sine',a==='bad'?1.005:2,a==='bad'?.12:.22]].forEach(([typ,mul,vol])=>{
+   const o=c.createOscillator(),g=c.createGain();o.type=typ;o.frequency.value=f*mul;let n=o;
+   if(a==='bad'){const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1100;o.connect(lp);n=lp}
+   g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(vol,t0+st+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+st+d);
+   n.connect(g).connect(TONOUT);o.start(t0+st);o.stop(t0+st+d+.03)})})}catch(e){}};
+ if(c.state==='running') spiel();else c.resume().then(spiel).catch(()=>{})}
 (()=>{let w=0,r=0,tm=0;try{new MutationObserver(ms=>{for(const m of ms){const el=m.target,old=m.oldValue||'';if(!el.classList) continue;if(el.classList.contains('wrong')&&!/\bwrong\b/.test(old)) w=1;else if(el.classList.contains('right')&&!/\bright\b/.test(old)) r=1}
-  if((w||r)&&!tm) tm=setTimeout(()=>{ton(w?'bad':'ok');w=r=tm=0},40)}).observe(app,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true})}catch(e){}})();
-const tonSetHTML=()=>`<div class="card" style="margin-top:12px"><h3>🔔 ${tx('t_set')}</h3><div class="opts">${[['',tx('t_an')],['aus',tx('t_aus')]].map(([v,l])=>`<button class="opt${(TONAN()?'':'aus')===v?' sel':''}" data-ton="${v}">${l}</button>`).join('')}</div></div>`;
+  if(w||r){ton(w?'bad':'ok');w=r=0}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true})}catch(e){}})();
+const tonSetHTML=()=>`<div class="card" style="margin-top:12px"><h3>🔔 ${tx('t_set')}</h3><div class="opts">${[['',tx('t_an')],['aus',tx('t_aus')]].map(([v,l])=>`<button class="opt${(TONAN()?'':'aus')===v?' sel':''}" data-ton="${v}">${l}</button>`).join('')}</div><div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px"><button class="mini pbtn" type="button" data-tontest="ok">${tx('t_test')} ✅</button><button class="mini pbtn" type="button" data-tontest="bad">${tx('t_test')} ❌</button></div><p class="small" style="margin-top:8px">🔊 ${tx('t_hint')}</p></div>`;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tontest]');if(!b) return;TONLAST=0;const alt=localStorage.getItem('b2.ton');if(alt==='aus'){try{localStorage.removeItem('b2.ton')}catch(x){}}ton(b.dataset.tontest);if(alt==='aus'){try{localStorage.setItem('b2.ton','aus')}catch(x){}}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ton]');if(!b) return;try{localStorage.setItem('b2.ton',b.dataset.ton)}catch(x){}b.parentNode.querySelectorAll('[data-ton]').forEach(x=>x.classList.toggle('sel',x===b));if(b.dataset.ton!=='aus') ton('ok')});
 function introCheck(){if(S.gIntro||!S.ok||!S.bereich||(location.hash&&location.hash!=='#start')||document.querySelector('.gfeier')) return;setTimeout(()=>{if(!S.gIntro&&!document.querySelector('.gfeier')) introZeigen(0)},900)}
 function introZeigen(i){const K=[['in1','in1t',''],['in2','in2t','jubel'],['in3','in3t','']],k=K[i];document.querySelectorAll('.gfeier.gin').forEach(x=>x.remove());
@@ -3562,6 +3575,8 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+t_test:{de:"▶️ Ton testen",en:"▶️ Test sound",hi:"▶️ आवाज़ जाँचें",ml:"▶️ ശബ്ദം പരിശോധിക്കൂ",ta:"▶️ ஒலியைச் சோதி",te:"▶️ శబ్దం పరీక్షించండి",kn:"▶️ ಶಬ್ದ ಪರೀಕ್ಷಿಸಿ",ur:"▶️ آواز جانچیں"},
+t_hint:{de:"Nichts zu hören? Dreh am Handy die Medien-Lautstärke hoch (nicht nur den Klingelton).",en:"Hear nothing? Turn up the media volume on your phone (not just the ringtone).",hi:"कुछ सुनाई नहीं दे रहा? फ़ोन में मीडिया वॉल्यूम बढ़ाएँ (सिर्फ़ रिंगटोन नहीं)।",ml:"ഒന്നും കേൾക്കുന്നില്ലേ? ഫോണിൽ മീഡിയ ശബ്ദം കൂട്ടൂ (റിംഗ്ടോൺ മാത്രമല്ല).",ta:"எதுவும் கேட்கவில்லையா? தொலைபேசியில் மீடியா ஒலியளவை அதிகரிக்கவும் (ரிங்டோன் மட்டும் அல்ல).",te:"ఏమీ వినిపించడం లేదా? ఫోన్‌లో మీడియా వాల్యూమ్ పెంచండి (రింగ్‌టోన్ మాత్రమే కాదు).",kn:"ಏನೂ ಕೇಳುತ್ತಿಲ್ಲವೇ? ಫೋನ್‌ನಲ್ಲಿ ಮೀಡಿಯಾ ವಾಲ್ಯೂಮ್ ಹೆಚ್ಚಿಸಿ (ರಿಂಗ್‌ಟೋನ್ ಮಾತ್ರವಲ್ಲ).",ur:"کچھ سنائی نہیں دے رہا؟ فون میں میڈیا والیوم بڑھائیں (صرف رنگ ٹون نہیں)۔"},
 wdt_h:{de:"Wort des Tages",en:"Word of the day",hi:"आज का शब्द",ml:"ഇന്നത്തെ വാക്ക്",ta:"இன்றைய சொல்",te:"ఈ రోజు పదం",kn:"ಇಂದಿನ ಪದ",ur:"آج کا لفظ"},
 wdt_ok:{de:"Gemerkt · +10 XP",en:"Got it · +10 XP",hi:"याद कर लिया · +10 XP",ml:"ഓർത്തു · +10 XP",ta:"நினைவில் வைத்தேன் · +10 XP",te:"గుర్తుంచుకున్నా · +10 XP",kn:"ನೆನಪಿಟ್ಟೆ · +10 XP",ur:"یاد کر لیا · +10 XP"},
 wdt_done:{de:"Gemerkt! Morgen kommt ein neues Wort.",en:"Got it! A new word comes tomorrow.",hi:"याद हो गया! कल नया शब्द आएगा।",ml:"ഓർത്തു! നാളെ പുതിയ വാക്ക് വരും.",ta:"நினைவில் வைத்தீர்கள்! நாளை புதிய சொல் வரும்.",te:"గుర్తుంది! రేపు కొత్త పదం వస్తుంది.",kn:"ನೆನಪಾಯಿತು! ನಾಳೆ ಹೊಸ ಪದ ಬರುತ್ತದೆ.",ur:"یاد ہو گیا! کل نیا لفظ آئے گا۔"},
@@ -3906,8 +3921,8 @@ function wortschatzKarten(tabs,wire){
     cd.addEventListener('click',()=>{if(zog){zog=false;return}flip()});
     cd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}else if(auf&&e.key==='ArrowRight') $('#yes').click();else if(auf&&e.key==='ArrowLeft') $('#no').click()});
     const plan=n=>{const d=new Date();d.setDate(d.getDate()+STUFEN[n]);return heute(d)};
-    $('#yes').addEventListener('click',()=>{if(!auf){flip();return}const n=Math.min(4,box+1);S.vok[i]=n;S.due[i]=plan(n);punkt();q.shift();auf=false;draw()});
-    $('#no').addEventListener('click',()=>{if(!auf){flip();return}S.vok[i]=0;S.due[i]=heute();punkt();q.push(q.shift());auf=false;draw()});
+    $('#yes').addEventListener('click',()=>{if(!auf){flip();return}const n=Math.min(4,box+1);S.vok[i]=n;S.due[i]=plan(n);try{ton('ok')}catch(e){}punkt();q.shift();auf=false;draw()});
+    $('#no').addEventListener('click',()=>{if(!auf){flip();return}try{ton('bad')}catch(e){}S.vok[i]=0;S.due[i]=heute();punkt();q.push(q.shift());auf=false;draw()});
     $('#say').addEventListener('click',()=>{if(!sayDE(v[1])) $('#sayst').textContent=t('keintts')});
     }
     app.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{kat=b.dataset.k;try{sessionStorage.setItem('b2kat',kat)}catch(e){};q=pool();auf=false;draw()}));
