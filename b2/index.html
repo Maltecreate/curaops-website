@@ -3526,7 +3526,7 @@ const GNIV={g34:'A1',g36:'A1',g37:'A1',g38:'A1',g39:'A1',g48:'A1',g55:'A1',g56:'
 const MEINNIV=()=>Math.max(0,NIV.indexOf(S.niveau||'A1'));
 const gNiv=g=>g&&(g.niveau||GNIV[g.id])||'B1';const gOk=g=>NIV.indexOf(gNiv(g))<=MEINNIV();
 let _wn=null;const WNIV=i=>{if(!_wn){_wn={};try{NIV.forEach(n=>(KURS[n]||[]).forEach(l=>(l.woerter||[]).forEach(w=>{const k=String(Array.isArray(w)?w[0]:w).toLowerCase();if(!(k in _wn)) _wn[k]=n})))}catch(e){}}
- const v=VOKABELN[i];return (v&&_wn[String(v[1]).toLowerCase()])||(v&&KNIV[v[0]])||'B1'};
+ const v=VOKABELN[i];return (v&&NIV.includes(v[9])&&v[9])||(v&&_wn[String(v[1]).toLowerCase()])||(v&&KNIV[v[0]])||'B1'};
 const wOk=i=>NIV.indexOf(WNIV(i))<=MEINNIV();
 const nivPool=(a,ok,min)=>{const b=a.filter(ok);return b.length>=(min||12)?b:a};
 const quizOk=()=>(typeof QUIZ!=='undefined'&&Array.isArray(QUIZ)?QUIZ:[]).filter(q=>!q.niveau||NIV.indexOf(q.niveau)<=MEINNIV());
