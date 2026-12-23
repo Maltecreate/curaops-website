@@ -34,6 +34,7 @@
 @font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/noto-naskh-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 @font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/noto-naskh-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 @font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+.spchk{margin-top:12px}.spl{list-style:none;padding:0;margin:6px 0}.spl li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;margin:4px 0}.spz{padding:8px 10px;border-radius:10px;font-weight:700}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -3882,6 +3883,14 @@ function salatSpiel(){const P=mischen(spPool()).map(i=>{const m=String(VOKABELN[
   male()};
  zeig()}
 
+/* ---------- Sprechen kontrollieren ---------- */
+function spCheck(x,txt){const T=dlTok(txt).map(dlNorm),n=T.length,ziel=x.id==='p1'?80:50;const has=seq=>{if(!seq.length) return false;for(let i=0;i+seq.length<=T.length;i++){let ok=true;for(let j=0;j<seq.length;j++) if(T[i+j]!==seq[j]){ok=false;break}if(ok) return true}return false};
+ const R=(x.redemittel||[]).map(r=>{const k=dlTok(r.split('…')[0]).map(dlNorm).slice(0,3);return {r,ok:has(k)}}),rn=R.filter(o=>o.ok).length;
+ const p=Math.round(Math.min(1,n/ziel)*50+(R.length?Math.min(1,rn/Math.min(3,R.length))*50:50));
+ return {p,html:`<div class="card spchk"><h3>✅ ${tx('sc_h')} · ${p} %</h3><p class="${n>=ziel?'right':'wrong'} spz">${n>=ziel?'✅':'⚠️'} ${tx('sc_len').replace('{0}',n).replace('{1}',ziel)}</p>
+  <p class="small">${tx('sc_rm')}</p><ul class="spl">${R.map((o,k)=>`<li class="${o.ok?'right':''}"><span>${o.ok?'✅':'⬜'}</span> <span lang="de">${esc(o.r)}</span> <button class="mini pbtn" type="button" data-sprm="${k}" aria-label="🔊">🔊</button></li>`).join('')}</ul>
+  <p class="small">${tx('sc_hint')}</p><a class="mini pbtn" href="#dialog">🎙️ ${tx('dl_h')}</a></div>`}}
+
 function gPunkt(n){gInit();const l0=LVL(S.xp),x=n*10;S.xp+=x;S.wx.x+=x;const fr0=OUTFITS.filter(OFREI).length;if(n>=5){xpFlug(x);if(n===5){QZ().ue++;if(GLAST&&GLAST.n===3&&Date.now()-GLAST.t<3000){S.xp+=25;S.wx.x+=25;S.perf=(S.perf||0)+1;setTimeout(()=>toast('💯 '+tx('pf_ok')),500)}}}GLAST=null;questCheck();if(OUTFITS.filter(OFREI).length>fr0) setTimeout(()=>toast('👔 '+tx('o_neu')),1800);const l1=LVL(S.xp);if(l1>l0){const r=RANG(l1),f=()=>gFeier(tx('lv_auf'),`${r[0]} ${tx('lv')} ${l1} · ${tx(r[1])}`);setTimeout(()=>{if(document.querySelector('.gfeier')) GQ.push(f);else f()},700)}setTimeout(hchip,0)}
 function gZiel(){const s=serie();let neu=false;if(s>0&&s%7===0&&S.schild<2){S.schild++;neu=true}save();
  const F=['#f5a524','#ff7a3d','#5b6ef5','#2fbf71','#ff5c8a','#ffd84d'];
@@ -4000,7 +4009,7 @@ function lektion(x,niv){
   app.innerHTML=`<div class="wrap"><p><a href="#kurs">${t('zurueck')}</a></p>
    <span class="tag">${niv} · ${t('k_lekt',idx+1)}</span><h2>${esc(x.titel)}</h2><p class="small">${esc(x.thema)}</p>
    <div class="card ks"><h3>1 · ${t('k_w')}</h3><p class="small">${t('k_tipp')}</p><div class="kw">${x.woerter.map((w,i)=>`<button class="kwb" data-w="${i}"><b lang="de">🔊 ${esc(w[0])}</b><span lang="${lng}">${esc(w[L])}</span></button>`).join('')}</div></div>
-   <div class="card ks"><h3>2 · ${t('k_d')}</h3><div class="row"><button class="mini" id="kplay">🔊 ${t('k_hoeren')}</button>${TEMPOHTML()}</div><div class="kdia">${ZEILEN(x.dialog)}</div></div>
+   <div class="card ks"><h3>2 · ${t('k_d')}</h3><div class="row"><button class="mini" id="kplay">🔊 ${t('k_hoeren')}</button>${TEMPOHTML()}${(x.dialog||[]).length>=2?`<a class="mini pbtn" href="#dialog-${x.id}">🎙️ ${tx('dl_selbst')}</a>`:''}</div><div class="kdia">${ZEILEN(x.dialog)}</div></div>
    <div class="card ks"><h3>3 · ${t('k_g')}: ${esc(x.regel)}</h3><div lang="${ul}">${esc(ek).split('\n').map(z=>`<p>${z}</p>`).join('')}</div></div>
    <div class="card ks" id="kue"><h3>4 · ${t('k_u')}</h3><button class="p" id="kstart">${t('k_ustart')}</button></div></div>`;
   app.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>sayDE(x.woerter[+b.dataset.w][0])));
@@ -4434,6 +4443,13 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+dl_selbst:{de:"Selbst sprechen",en:"Speak yourself",hi:"खुद बोलें",ml:"സ്വയം സംസാരിക്കൂ",ta:"நீங்களே பேசுங்கள்",te:"మీరే మాట్లాడండి",kn:"ನೀವೇ ಮಾತನಾಡಿ",ur:"خود بولیں"},
+sc_btn:{de:"Auswerten",en:"Check",hi:"जाँचें",ml:"വിലയിരുത്തൂ",ta:"மதிப்பிடு",te:"తనిఖీ చేయండి",kn:"ಪರಿಶೀಲಿಸಿ",ur:"جانچیں"},
+sc_h:{de:"Auswertung",en:"Result",hi:"परिणाम",ml:"ഫലം",ta:"முடிவு",te:"ఫలితం",kn:"ಫಲಿತಾಂಶ",ur:"نتیجہ"},
+sc_len:{de:"{0} Wörter gesprochen (Ziel: mindestens {1})",en:"{0} words spoken (goal: at least {1})",hi:"{0} शब्द बोले (लक्ष्य: कम से कम {1})",ml:"{0} വാക്കുകൾ പറഞ്ഞു (ലക്ഷ്യം: കുറഞ്ഞത് {1})",ta:"{0} சொற்கள் பேசினீர்கள் (இலக்கு: குறைந்தது {1})",te:"{0} పదాలు మాట్లాడారు (లక్ష్యం: కనీసం {1})",kn:"{0} ಪದಗಳು ಮಾತನಾಡಿದ್ದೀರಿ (ಗುರಿ: ಕನಿಷ್ಠ {1})",ur:"{0} الفاظ بولے (ہدف: کم از کم {1})"},
+sc_rm:{de:"Diese Redemittel hat die App in deinem Text gefunden:",en:"The app found these phrases in your text:",hi:"ऐप ने आपके पाठ में ये वाक्यांश पाए:",ml:"ആപ്പ് നിങ്ങളുടെ വാചകത്തിൽ ഈ പ്രയോഗങ്ങൾ കണ്ടെത്തി:",ta:"ஆப் உங்கள் உரையில் இந்தச் சொற்றொடர்களைக் கண்டது:",te:"యాప్ మీ పాఠంలో ఈ పదబంధాలు కనుగొంది:",kn:"ಆ್ಯಪ್ ನಿಮ್ಮ ಪಠ್ಯದಲ್ಲಿ ಈ ವಾಕ್ಯಾಂಶಗಳನ್ನು ಕಂಡಿದೆ:",ur:"ایپ کو آپ کے متن میں یہ جملے ملے:"},
+sc_hint:{de:"Freies Sprechen kann die App nur grob prüfen: Länge und Redemittel. Jedes einzelne Wort prüft sie im Sprechtraining (Dialoge und Sätze nachsprechen).",en:"The app can only roughly check free speech: length and phrases. It checks every single word in speaking practice (dialogues and repeating sentences).",hi:"ऐप खुली बातचीत को केवल मोटे तौर पर जाँच सकता है: लंबाई और वाक्यांश। हर एक शब्द वह बोलने के अभ्यास (संवाद और वाक्य दोहराना) में जाँचता है।",ml:"സ്വതന്ത്ര സംസാരം ആപ്പിന് ഏകദേശം മാത്രമേ പരിശോധിക്കാനാകൂ: നീളവും പ്രയോഗങ്ങളും. ഓരോ വാക്കും സംസാര പരിശീലനത്തിൽ (സംഭാഷണങ്ങൾ, വാക്യങ്ങൾ ആവർത്തിക്കൽ) പരിശോധിക്കും.",ta:"சுதந்திரமான பேச்சை ஆப் தோராயமாகவே சரிபார்க்கும்: நீளம் மற்றும் சொற்றொடர்கள். ஒவ்வொரு சொல்லையும் பேச்சுப் பயிற்சியில் (உரையாடல்கள், வாக்கியங்களைத் திரும்பச் சொல்லுதல்) சரிபார்க்கும்.",te:"స్వేచ్ఛగా మాట్లాడటాన్ని యాప్ స్థూలంగా మాత్రమే తనిఖీ చేస్తుంది: పొడవు మరియు పదబంధాలు. ప్రతి పదాన్ని మాట్లాడే సాధనలో (సంభాషణలు, వాక్యాలు మళ్ళీ చెప్పడం) తనిఖీ చేస్తుంది.",kn:"ಮುಕ್ತ ಮಾತನ್ನು ಆ್ಯಪ್ ಸ್ಥೂಲವಾಗಿ ಮಾತ್ರ ಪರಿಶೀಲಿಸುತ್ತದೆ: ಉದ್ದ ಮತ್ತು ವಾಕ್ಯಾಂಶಗಳು. ಪ್ರತಿ ಪದವನ್ನು ಮಾತನಾಡುವ ಅಭ್ಯಾಸದಲ್ಲಿ (ಸಂಭಾಷಣೆಗಳು, ವಾಕ್ಯ ಪುನರಾವರ್ತನೆ) ಪರಿಶೀಲಿಸುತ್ತದೆ.",ur:"ایپ آزاد گفتگو کو صرف موٹے طور پر جانچ سکتی ہے: لمبائی اور جملے۔ ہر ایک لفظ بولنے کی مشق (مکالمے اور جملے دہرانا) میں جانچتی ہے۔"},
+sc_leer:{de:"Sprich oder schreibe zuerst etwas in das Feld.",en:"First speak or type something into the box.",hi:"पहले बॉक्स में कुछ बोलें या लिखें।",ml:"ആദ്യം ബോക്സിൽ എന്തെങ്കിലും പറയൂ അല്ലെങ്കിൽ എഴുതൂ.",ta:"முதலில் பெட்டியில் ஏதாவது பேசுங்கள் அல்லது எழுதுங்கள்.",te:"ముందు బాక్స్‌లో ఏదైనా మాట్లాడండి లేదా రాయండి.",kn:"ಮೊದಲು ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಏನಾದರೂ ಹೇಳಿ ಅಥವಾ ಬರೆಯಿರಿ.",ur:"پہلے باکس میں کچھ بولیں یا لکھیں۔"},
 sh_h:{de:"Was hörst du?",en:"What do you hear?",hi:"आप क्या सुनते हैं?",ml:"നിങ്ങൾ എന്ത് കേൾക്കുന്നു?",ta:"நீங்கள் என்ன கேட்கிறீர்கள்?",te:"మీకు ఏమి వినిపిస్తోంది?",kn:"ನಿಮಗೆ ಏನು ಕೇಳಿಸುತ್ತದೆ?",ur:"آپ کیا سنتے ہیں؟"},
 sh_k:{de:"Hör das Wort und tippe es an.",en:"Listen to the word and tap it.",hi:"शब्द सुनें और उसे टैप करें।",ml:"വാക്ക് കേട്ട് ടാപ്പ് ചെയ്യൂ.",ta:"சொல்லைக் கேட்டுத் தட்டுங்கள்.",te:"పదం విని నొక్కండి.",kn:"ಪದ ಕೇಳಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",ur:"لفظ سنیں اور ٹیپ کریں۔"},
 sh_t:{de:"Welches Wort hast du gehört?",en:"Which word did you hear?",hi:"आपने कौन सा शब्द सुना?",ml:"ഏത് വാക്കാണ് കേട്ടത്?",ta:"எந்தச் சொல்லைக் கேட்டீர்கள்?",te:"మీరు ఏ పదం విన్నారు?",kn:"ನೀವು ಯಾವ ಪದ ಕೇಳಿದಿರಿ?",ur:"آپ نے کون سا لفظ سنا؟"},
@@ -4727,8 +4743,12 @@ function sprechen(x){
    <div class="row" data-ai="sample" hidden><button class="p" id="ki">${t('ki_fb')}</button></div>
    <div id="kiout"></div>
    <p class="small">${t('memo')}</p>
+   <div class="row"><button class="a" id="spchk" type="button">✅ ${tx('sc_btn')}</button></div><div id="spchkout"></div>
    <div class="row"><button class="p" id="fertig">${t('geuebt_btn')}</button><span id="ok" class="small"></span></div>
   </div>`;
+  $('#spchk').addEventListener('click',()=>{const v=$(`#sp-${x.id}`).value.trim();const o=$('#spchkout');if(!v){o.innerHTML=`<p class="small">${tx('sc_leer')}</p>`;return}
+   const c=spCheck(x,v);o.innerHTML=c.html;S.scores[x.id]=Math.max(S.scores[x.id]||0,c.p);save();stern(x.id,sterne(c.p));try{ton(c.p>=70?'ok':'bad')}catch(e){}
+   o.querySelectorAll('[data-sprm]').forEach(b=>b.addEventListener('click',()=>{try{sayDE(x.redemittel[+b.dataset.sprm].replace(/…/g,''))}catch(e){}}))});
   $('#next').addEventListener('click',()=>{ti=(ti+1)%x.themen.length;draw()});
   $('#go').addEventListener('click',()=>timer($('#t'),x.zeit));
   const sp=$(`#sp-${x.id}`);REC.el=sp;
