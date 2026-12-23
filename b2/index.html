@@ -3357,9 +3357,14 @@ function sprechen(x){
   };draw();
 }
 
+let AUDSET=null;try{audIndex().then(s=>{AUDSET=s})}catch(e){}
 function sayDE(text){
   const txt=text.replace(/\(.*?\)/g,'').trim();
   if(AI.tts){AI.tts.speak(txt,{language:'de'}).catch(()=>{});return true}
+  const h=AHASH(txt);
+  if(AUDSET&&AUDSET.has(h)){try{speechSynthesis.cancel()}catch(e){}try{if(AUDEL)AUDEL.pause()}catch(e){}
+    const a=new Audio('audio/'+h+'.mp3');AUDEL=a;a.playbackRate=TEMPO();try{a.preservesPitch=true}catch(e){}
+    a.play().catch(()=>{AUDSET.delete(h);sayDE(text)});return true}
   try{if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';u.rate=TEMPO();const v=stimme(0);if(v) u.voice=v;speechSynthesis.speak(u);return true}}catch(e){}
   return false;
 }
