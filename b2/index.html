@@ -3017,17 +3017,22 @@ const stimHTML=()=>{if(!('speechSynthesis' in window)||KI_MOEGLICH) return '';co
 function stimWire(){const s=$('#stimsel');if(!s) return;
   s.addEventListener('change',()=>{try{localStorage.setItem('b2.stimme',s.value)}catch(e){}speak([['A','Guten Tag! So klinge ich jetzt.']])});
   $('#stimtest').addEventListener('click',()=>speak([['A','Guten Tag! Ich bin Frau Hansen.'],['B','Hallo, ich heiße Anjali. Ich bin neu hier.']]))}
+/* ---------- Fertige Audiodateien (natürliche Stimmen), Rückfall: Handy-Stimme ---------- */
+const AHASH=s=>{let h=0x811c9dc5;for(const b of new TextEncoder().encode(String(s).trim())){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+let AUDIX=null,AUDLAUF=0,AUDEL=null;
+const audIndex=()=>AUDIX||(AUDIX=fetch('audio/index.json?v='+encodeURIComponent(typeof APPVER!=='undefined'?APPVER:'1')).then(r=>r.ok?r.json():[]).then(a=>new Set(a)).catch(()=>new Set()));
+const audStop=()=>{AUDLAUF++;if(AUDEL){try{AUDEL.pause()}catch(e){}AUDEL=null}};
+function audSpiel(h,lauf){return new Promise(res=>{if(lauf!==AUDLAUF) return res(false);const a=new Audio('audio/'+h+'.mp3');AUDEL=a;a.playbackRate=TEMPO();try{a.preservesPitch=true}catch(e){}
+  a.onended=()=>res(true);a.onerror=()=>res(null);a.play().catch(()=>res(null))})}
+function ttsSatz(who,t,n,lauf){return new Promise(res=>{if(lauf!==AUDLAUF) return res(false);try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=TEMPO();const i={A:0,B:1,C:2}[who]||0,v=stimme(i);if(v) u.voice=v;u.pitch=n>i?1:[1,.92,1.08][i];
+  u.onend=()=>res(true);u.onerror=()=>res(true);setTimeout(()=>res(true),3000+t.length*110);speechSynthesis.speak(u)}catch(e){res(true)}})}
 function speak(dialog){
   if(AI.tts){AI.tts.speak(dialog.map(([w,t])=>({text:t,voice:w==='A'?'airy':w==='C'?'buttery':'rounded',language:'de'}))).catch(()=>{});return}
   try{
-    speechSynthesis.cancel();
-    const n=STIMMEN().length;
-    dialog.forEach(([who,t])=>{
-      const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=TEMPO();
-      const i={A:0,B:1,C:2}[who]||0,v=stimme(i);if(v) u.voice=v;
-      /* gleiche Stimme für mehrere Sprecher: nur ganz leicht anders, damit es natürlich bleibt */
-      u.pitch=n>i?1:[1,.92,1.08][i];speechSynthesis.speak(u);
-    });
+    speechSynthesis.cancel();audStop();
+    const n=STIMMEN().length,lauf=AUDLAUF;
+    /* Satz für Satz: fertige Audiodatei, wenn vorhanden, sonst Handy-Stimme (gleiche Stimmen-Logik wie bisher) */
+    audIndex().then(async ix=>{if(lauf!==AUDLAUF) return;if(!dialog.some(l=>ix.has(AHASH(l[1])))){dialog.forEach(([who,t])=>ttsSatz(who,t,n,lauf));return}for(const [who,t] of dialog){if(lauf!==AUDLAUF) return;const h=AHASH(t);let ok=ix.has(h)?await audSpiel(h,lauf):null;if(ok===false) return;if(ok===null) await ttsSatz(who,t,n,lauf)}});
   }catch(e){}
 }
 
@@ -3510,7 +3515,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.opts button');i
 function route(){if(UPD&&updSicher()){updLaden();return}
 try{hdrAva()}catch(e){}
   zweig();applyLang();STERNID=null;
-  clearInterval(tick);clearInterval(probeTick);try{speechSynthesis.cancel()}catch(e){}try{AI.tts&&AI.tts.stop()}catch(e){}try{AI.dict&&AI.dict.stop().catch(()=>{})}catch(e){}
+  clearInterval(tick);clearInterval(probeTick);try{speechSynthesis.cancel()}catch(e){}try{audStop()}catch(e){}try{AI.tts&&AI.tts.stop()}catch(e){}try{AI.dict&&AI.dict.stop().catch(()=>{})}catch(e){}
   const h=(location.hash||'#start').slice(1);
   if(CURH!=null&&CURH!==h) POS[CURH]=scrollY;
   let zur=null;if(CURH!==h){if(HIST.length>1&&HIST[HIST.length-2]===h){HIST.pop();zur=POS[h]}else HIST.push(h)}CURH=h;
