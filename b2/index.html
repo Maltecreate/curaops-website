@@ -36,6 +36,7 @@
 @font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 .gtruhe{width:100%;margin-top:12px;min-height:48px;font-weight:800;animation:gwackel 1.6s ease-in-out infinite}.gtruhe.ok{animation:none;text-align:center}@keyframes gwackel{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-2deg)}90%{transform:rotate(2deg)}95%{transform:rotate(-1deg)}}@media (prefers-reduced-motion:reduce){.gtruhe{animation:none}}
 .sbziel,.sbpool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border-radius:14px;margin:10px 0}.sbziel{border:2px dashed var(--line);background:light-dark(#f6f7fb,#1d2233)}.sbw{min-height:44px;padding:6px 14px;border-radius:12px;font-size:1.05rem}.sbres{font-weight:700;padding:10px;border-radius:12px}
+.memgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.memk{min-height:64px;padding:6px;border-radius:14px;font-size:.95rem;line-height:1.2;overflow-wrap:anywhere}.memk.sel{outline:3px solid #7c5cff;outline-offset:1px}.memk.weg{opacity:.25}.sbig{font-size:1.2rem;min-height:56px;padding:10px 22px}.sshint{font-size:1.1rem;font-weight:700;text-align:center;margin:10px 0}.ssart{align-self:center;font-weight:700;margin-right:6px;opacity:.7}.ssb{min-width:44px;font-weight:800}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -3545,6 +3546,9 @@ function qFrage(rnd,pool,alle,ohneQ){alle=alle||pool;const ART=/^(der|die|das) (
  return {k:tx('q_wort'),f:esc(uebers(i)),de:v[1],o:ix.map(k=>esc(VOKABELN[k][1])),r:ix.indexOf(i),ode:1,idx:i}}
 function quizArena(id){gInit();const z=QZST();
  if(id==='satzbau') return satzbau();
+ if(id==='hoeren') return hoerSpiel();
+ if(id==='memory') return memorySpiel();
+ if(id==='salat') return salatSpiel();
  if(id==='blitz') return qSpiel({modus:'blitz'});
  if(id==='tag') return qSpiel({modus:'tag',seed:QSEED('tag'+heute())});
  if(id==='duell') return qSpiel({modus:'duell',seed:Math.floor(Math.random()*1e9)});
@@ -3552,6 +3556,9 @@ function quizArena(id){gInit();const z=QZST();
  const sw=SCHWACH().length;
  const heuteOk=z.tag===heute();
  app.innerHTML=`<div class="wrap"><h2>🎮 ${tx('qa_h')}</h2><p>${tx('qa_t')}</p><div class="qhub">
+  <a class="card qmode" href="#quiz-hoeren" style="--qc:#0ea5a4"><span class="qic">🎧</span><span class="qmid"><b>${tx('sh_h')}</b><span class="small">${tx('sh_k')}</span></span><span class="qtag">${S.stars.sph?starHTML(S.stars.sph):'›'}</span></a>
+  <a class="card qmode" href="#quiz-memory" style="--qc:#2f6fec"><span class="qic">🃏</span><span class="qmid"><b>${tx('sm_h')}</b><span class="small">${tx('sm_k')}</span></span><span class="qtag">${S.stars.spm?starHTML(S.stars.spm):'›'}</span></a>
+  <a class="card qmode" href="#quiz-salat" style="--qc:#e5484d"><span class="qic">🔤</span><span class="qmid"><b>${tx('ss_h')}</b><span class="small">${tx('ss_k')}</span></span><span class="qtag">${S.stars.sps?starHTML(S.stars.sps):'›'}</span></a>
   <a class="card qmode" href="#quiz-satzbau" style="--qc:#7c5cff"><span class="qic">🧩</span><span class="qmid"><b>${tx('sb_h')}</b><span class="small">${tx('sb_k')}</span></span><span class="qtag">${S.stars.sb?starHTML(S.stars.sb):'›'}</span></a>
   <a class="card qmode" href="#quiz-blitz" style="--qc:#f5a524"><span class="qic">⚡</span><span class="qmid"><b>${tx('qb_h')}</b><span class="small">${tx('qb_t')}</span></span><span class="qtag">🏆 ${z.best||0}</span></a>
   <a class="card qmode" href="#quiz-tag" style="--qc:#2fbf71"><span class="qic">📅</span><span class="qmid"><b>${tx('qt_h')}</b><span class="small">${heuteOk?tx('q_heute'):tx('qt_t')}</span></span><span class="qtag">${heuteOk?'✅ '+z.tagR+'/10':'+50 XP'}</span></a>
@@ -3726,6 +3733,45 @@ function satzbau(){const niv=NIV[MEINNIV()];let pool=[];for(let k=MEINNIV();k>=0
     $('#sbfb').innerHTML=`<p class="${ok?'right':'wrong'} sbres" lang="de">${ok?'✅ ':'❌ '}${esc(satz)}</p>`;const b=$('#sbok');b.textContent=tx('sb_weiter');b.disabled=false;b.onclick=()=>{n++;draw()};b.addEventListener('click',()=>{},{once:true})},{once:true})};
   zeig()};
  draw()}
+
+/* ---------- Runde 7: Hörspiel, Memory, Wortsalat ---------- */
+function spEnde(key,titel,r,n,neu){const p=Math.round(r/Math.max(1,n)*100);stern(key,sterne(p));punkt(5);
+ app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="card qres" style="text-align:center">${KALLE(p>=80?'jubel':'')}<h2>${titel}</h2><p class="dlpct">${r} / ${n}</p>${starHTML(sterne(p))}<div class="dlbar"><button class="mini pbtn" type="button" id="spneu">🔁 ${t('nochmal')}</button><a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
+ $('#spneu').addEventListener('click',neu)}
+const spPool=()=>nivPool(VIDX(),wOk,20);
+const spDe=i=>String(VOKABELN[i][1]).replace(/\(.*?\)/g,'').trim();
+function hoerSpiel(){const P=mischen(spPool()).filter(i=>spDe(i).length<=40),N=Math.min(8,P.length);if(N<4) return quizArena();let n=0,r=0;
+ const zeig=()=>{if(n>=N) return spEnde('sph','🎧 '+tx('sh_h'),r,N,hoerSpiel);const i=P[n],o=mischen([i,...mischen(P.filter(k=>k!==i&&spDe(k)!==spDe(i))).slice(0,3)]);
+  app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><h2>🎧 ${tx('sh_h')} · ${n+1}/${N}</h2><p class="small">${tx('sh_t')}</p>
+   <div class="row" style="justify-content:center;margin:14px 0"><button class="p sbig" type="button" id="shplay">🔊 ${tx('sh_nochmal')}</button></div>
+   <div class="opts col" lang="de">${o.map(k=>`<button data-sh="${k}">${esc(spDe(k))}</button>`).join('')}</div></div>`;
+  const spiel=()=>{try{sayDE(spDe(i))}catch(e){}};$('#shplay').addEventListener('click',spiel);setTimeout(spiel,250);let fertig=false;
+  app.querySelectorAll('[data-sh]').forEach(b=>b.addEventListener('click',()=>{if(fertig) return;fertig=true;const ok=+b.dataset.sh===i;app.querySelector(`[data-sh="${i}"]`).classList.add('right');if(ok) r++;else b.classList.add('wrong');
+   try{ton(ok?'ok':'bad')}catch(e){}if(ok) S.vok[i]=Math.min(4,(S.vok[i]||0)+1);save();setTimeout(()=>{n++;zeig()},ok?800:1600)}))};
+ zeig()}
+function memorySpiel(){const P=mischen(spPool()).filter(i=>spDe(i).length<=24&&!/[\/,…]/.test(spDe(i))&&String(uebers(i)||'').length<=24&&!/[\/,]/.test(String(uebers(i)||'')));const W=[];const de=new Set(),tr=new Set();
+ for(const i of P){const a=spDe(i),b=String(uebers(i));if(de.has(a)||tr.has(b)||a===b) continue;de.add(a);tr.add(b);W.push(i);if(W.length>=6) break}
+ if(W.length<4) return quizArena();const K=mischen([...W.map(i=>({i,s:'d'})),...W.map(i=>({i,s:'t'}))]);let wahl=null,weg=new Set(),fehler=0;
+ const zeig=()=>{app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><h2>🃏 ${tx('sm_h')}</h2><p class="small">${tx('sm_t')}</p><p class="small">❌ ${fehler}</p>
+   <div class="memgrid">${K.map((k,x)=>`<button type="button" class="memk${weg.has(k.i)?' weg':''}${wahl===x?' sel':''}" data-mk="${x}"${weg.has(k.i)?' disabled':''}${k.s==='d'?' lang="de"':''}>${esc(k.s==='d'?spDe(k.i):String(uebers(k.i)))}</button>`).join('')}</div></div>`;
+  app.querySelectorAll('[data-mk]').forEach(b=>b.addEventListener('click',()=>{const x=+b.dataset.mk;if(wahl===null){wahl=x;if(K[x].s==='d'){try{sayDE(spDe(K[x].i))}catch(e){}}return zeig()}
+   if(wahl===x){wahl=null;return zeig()}const a=K[wahl],c=K[x];if(a.s===c.s){wahl=x;return zeig()}
+   if(a.i===c.i){weg.add(a.i);try{ton('ok')}catch(e){}S.vok[a.i]=Math.min(4,(S.vok[a.i]||0)+1);save()}else{fehler++;try{ton('bad')}catch(e){}}wahl=null;
+   if(weg.size>=W.length) return setTimeout(()=>spEnde('spm','🃏 '+tx('sm_h'),Math.max(0,W.length-Math.ceil(fehler/2)),W.length,memorySpiel),500);zeig()}))};
+ zeig()}
+function salatSpiel(){const P=mischen(spPool()).map(i=>{const m=String(VOKABELN[i][1]).match(/^(der|die|das) ([A-ZÄÖÜ][a-zäöüß]{3,9})$/);return m?{i,art:m[1],w:m[2]}:null}).filter(Boolean),N=Math.min(5,P.length);if(N<2) return salatArena();let n=0,r=0;
+ function salatArena(){return quizArena()}
+ const zeig=()=>{if(n>=N) return spEnde('sps','🔤 '+tx('ss_h'),r,N,salatSpiel);const o=P[n];let rest=mischen(o.w.split('').map((c,k)=>({c:k===0?c:c.toLowerCase(),k})));if(rest.map(x=>x.c).join('')===o.w) rest.reverse();let wahl=[],fertig=false;
+  const male=()=>{app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><h2>🔤 ${tx('ss_h')} · ${n+1}/${N}</h2><p class="small">${tx('ss_t')}</p>
+   <p class="sshint">${esc(String(uebers(o.i)))}</p><div class="sbziel" lang="de"><span class="ssart">${o.art}</span>${wahl.map((x,k)=>`<button type="button" class="sbw ssb" data-raus="${k}">${esc(x.c)}</button>`).join('')}</div>
+   <div class="sbpool" lang="de">${rest.map((x,k)=>`<button type="button" class="sbw ssb" data-rein="${k}">${esc(x.c)}</button>`).join('')}</div><div id="sbfb"></div><div class="row"><button class="p" id="sbok"${fertig?'':' hidden'}>${tx('sb_weiter')}</button></div></div>`;
+   app.querySelectorAll('[data-rein]').forEach(b=>b.addEventListener('click',()=>{if(fertig) return;wahl.push(rest.splice(+b.dataset.rein,1)[0]);if(!rest.length) pruef();else male()}));
+   app.querySelectorAll('[data-raus]').forEach(b=>b.addEventListener('click',()=>{if(fertig) return;rest.push(wahl.splice(+b.dataset.raus,1)[0]);male()}));
+   if(fertig){$('#sbfb').innerHTML=fb;$('#sbok').addEventListener('click',()=>{n++;zeig()})}};
+  let fb='';const pruef=()=>{fertig=true;const w=wahl.map(x=>x.c).join(''),ok=w.toLowerCase()===o.w.toLowerCase();if(ok) r++;try{ton(ok?'ok':'bad')}catch(e){}try{sayDE(o.art+' '+o.w)}catch(e){}
+   fb=`<p class="${ok?'right':'wrong'} sbres" lang="de">${ok?'✅':'❌'} ${o.art} ${esc(o.w)}</p>`;male()};
+  male()};
+ zeig()}
 
 function gPunkt(n){gInit();const l0=LVL(S.xp),x=n*10;S.xp+=x;S.wx.x+=x;const fr0=OUTFITS.filter(OFREI).length;if(n>=5){xpFlug(x);if(n===5){QZ().ue++;if(GLAST&&GLAST.n===3&&Date.now()-GLAST.t<3000){S.xp+=25;S.wx.x+=25;S.perf=(S.perf||0)+1;setTimeout(()=>toast('💯 '+tx('pf_ok')),500)}}}GLAST=null;questCheck();if(OUTFITS.filter(OFREI).length>fr0) setTimeout(()=>toast('👔 '+tx('o_neu')),1800);const l1=LVL(S.xp);if(l1>l0){const r=RANG(l1),f=()=>gFeier(tx('lv_auf'),`${r[0]} ${tx('lv')} ${l1} · ${tx(r[1])}`);setTimeout(()=>{if(document.querySelector('.gfeier')) GQ.push(f);else f()},700)}setTimeout(hchip,0)}
 function gZiel(){const s=serie();let neu=false;if(s>0&&s%7===0&&S.schild<2){S.schild++;neu=true}save();
@@ -4279,6 +4325,16 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+sh_h:{de:"Was hörst du?",en:"What do you hear?",hi:"आप क्या सुनते हैं?",ml:"നിങ്ങൾ എന്ത് കേൾക്കുന്നു?",ta:"நீங்கள் என்ன கேட்கிறீர்கள்?",te:"మీకు ఏమి వినిపిస్తోంది?",kn:"ನಿಮಗೆ ಏನು ಕೇಳಿಸುತ್ತದೆ?",ur:"آپ کیا سنتے ہیں؟"},
+sh_k:{de:"Hör das Wort und tippe es an.",en:"Listen to the word and tap it.",hi:"शब्द सुनें और उसे टैप करें।",ml:"വാക്ക് കേട്ട് ടാപ്പ് ചെയ്യൂ.",ta:"சொல்லைக் கேட்டுத் தட்டுங்கள்.",te:"పదం విని నొక్కండి.",kn:"ಪದ ಕೇಳಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",ur:"لفظ سنیں اور ٹیپ کریں۔"},
+sh_t:{de:"Welches Wort hast du gehört?",en:"Which word did you hear?",hi:"आपने कौन सा शब्द सुना?",ml:"ഏത് വാക്കാണ് കേട്ടത്?",ta:"எந்தச் சொல்லைக் கேட்டீர்கள்?",te:"మీరు ఏ పదం విన్నారు?",kn:"ನೀವು ಯಾವ ಪದ ಕೇಳಿದಿರಿ?",ur:"آپ نے کون سا لفظ سنا؟"},
+sh_nochmal:{de:"Anhören",en:"Listen",hi:"सुनें",ml:"കേൾക്കൂ",ta:"கேளுங்கள்",te:"వినండి",kn:"ಕೇಳಿ",ur:"سنیں"},
+sm_h:{de:"Wortpaare",en:"Word pairs",hi:"शब्द जोड़े",ml:"വാക്ക് ജോഡികൾ",ta:"சொல் ஜோடிகள்",te:"పద జంటలు",kn:"ಪದ ಜೋಡಿಗಳು",ur:"الفاظ کے جوڑے"},
+sm_k:{de:"Finde Wort und Übersetzung.",en:"Match word and translation.",hi:"शब्द और अनुवाद मिलाएँ।",ml:"വാക്കും വിവർത്തനവും ചേർക്കൂ.",ta:"சொல்லையும் மொழிபெயர்ப்பையும் இணைக்கவும்.",te:"పదం మరియు అనువాదం జత చేయండి.",kn:"ಪದ ಮತ್ತು ಅನುವಾದ ಜೋಡಿಸಿ.",ur:"لفظ اور ترجمہ ملائیں۔"},
+sm_t:{de:"Tippe ein deutsches Wort und dann die passende Übersetzung.",en:"Tap a German word, then its translation.",hi:"एक जर्मन शब्द टैप करें, फिर उसका अनुवाद।",ml:"ഒരു ജർമ്മൻ വാക്ക് ടാപ്പ് ചെയ്യൂ, പിന്നെ അതിന്റെ വിവർത്തനം.",ta:"ஒரு ஜெர்மன் சொல்லைத் தட்டி, பின் அதன் மொழிபெயர்ப்பைத் தட்டுங்கள்.",te:"ఒక జర్మన్ పదం నొక్కి, తర్వాత దాని అనువాదం నొక్కండి.",kn:"ಒಂದು ಜರ್ಮನ್ ಪದ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ ಅದರ ಅನುವಾದ.",ur:"ایک جرمن لفظ ٹیپ کریں، پھر اس کا ترجمہ۔"},
+ss_h:{de:"Wortsalat",en:"Word scramble",hi:"शब्द पहेली",ml:"വാക്ക് കുഴപ്പം",ta:"சொல் புதிர்",te:"పద గందరగోళం",kn:"ಪದ ಗೊಂದಲ",ur:"الفاظ کی پہیلی"},
+ss_k:{de:"Bring die Buchstaben in Ordnung.",en:"Unscramble the letters.",hi:"अक्षरों को सही क्रम में रखें।",ml:"അക്ഷരങ്ങൾ ശരിയാക്കൂ.",ta:"எழுத்துகளைச் சரியாக அமையுங்கள்.",te:"అక్షరాలను సరిచేయండి.",kn:"ಅಕ್ಷರಗಳನ್ನು ಸರಿಪಡಿಸಿ.",ur:"حروف کو ترتیب دیں۔"},
+ss_t:{de:"Tippe die Buchstaben in der richtigen Reihenfolge.",en:"Tap the letters in the right order.",hi:"अक्षरों को सही क्रम में टैप करें।",ml:"അക്ഷരങ്ങൾ ശരിയായ ക്രമത്തിൽ ടാപ്പ് ചെയ്യൂ.",ta:"எழுத்துகளைச் சரியான வரிசையில் தட்டுங்கள்.",te:"అక్షరాలను సరైన క్రమంలో నొక్కండి.",kn:"ಅಕ್ಷರಗಳನ್ನು ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",ur:"حروف کو صحیح ترتیب میں ٹیپ کریں۔"},
 hd_h:{de:"Prüfungsdialoge",en:"Exam dialogues",hi:"परीक्षा संवाद",ml:"പരീക്ഷാ സംഭാഷണങ്ങൾ",ta:"தேர்வு உரையாடல்கள்",te:"పరీక్ష సంభాషణలు",kn:"ಪರೀಕ್ಷಾ ಸಂಭಾಷಣೆಗಳು",ur:"امتحانی مکالمے"},
 hd_t:{de:"Längere Gespräche aus dem Hörtraining. Sprich eine Rolle selbst.",en:"Longer conversations from listening practice. Speak one role yourself.",hi:"सुनने के अभ्यास से लंबी बातचीत। एक भूमिका खुद बोलें।",ml:"കേൾവി പരിശീലനത്തിൽ നിന്നുള്ള നീണ്ട സംഭാഷണങ്ങൾ. ഒരു വേഷം നിങ്ങൾ പറയൂ.",ta:"கேட்டல் பயிற்சியிலிருந்து நீண்ட உரையாடல்கள். ஒரு பாத்திரத்தை நீங்களே பேசுங்கள்.",te:"వినడం సాధన నుండి పొడవైన సంభాషణలు. ఒక పాత్ర మీరే మాట్లాడండి.",kn:"ಆಲಿಸುವ ಅಭ್ಯಾಸದಿಂದ ಉದ್ದ ಸಂಭಾಷಣೆಗಳು. ಒಂದು ಪಾತ್ರವನ್ನು ನೀವೇ ಮಾತನಾಡಿ.",ur:"سننے کی مشق سے لمبی گفتگو۔ ایک کردار خود بولیں۔"},
 sb_h:{de:"Satzbau",en:"Sentence builder",hi:"वाक्य बनाओ",ml:"വാക്യം നിർമ്മിക്കൂ",ta:"வாக்கியம் அமைத்தல்",te:"వాక్య నిర్మాణం",kn:"ವಾಕ್ಯ ರಚನೆ",ur:"جملہ بنائیں"},
