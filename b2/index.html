@@ -176,6 +176,7 @@ a.card:hover{transform:translateY(-3px)}
 body:has(.welcome) #tabs{display:none!important}
 .modges{margin:-4px 0 10px}.tcard input{margin-top:8px;min-height:44px;border-radius:10px;border:1px solid light-dark(#d5d9e6,#323a6e);padding:6px 10px;width:100%;font:inherit;background:light-dark(#fff,#1b2147);color:inherit}
 .row.kchips.kchips{flex-wrap:wrap!important;overflow:visible;margin:8px 0;padding:0}.kmehr{border-style:dashed!important}
+.qfehl{text-align:start;margin-top:14px}.qfehl h3{margin:0 0 6px}.qfz{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:12px;background:var(--soft);margin-bottom:6px}.qfz b{color:light-dark(#1f8a4c,#7be3a6)}
 .kdet{margin-top:12px}.kdet>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:var(--soft);border:1px solid light-dark(#d5d9e6,#323a6e);cursor:pointer;list-style:none}.kdet>summary::-webkit-details-marker{display:none}.kdn{font-weight:800;font-size:1.25em}.kdet>summary .small::after{content:' ▾'}.kdet[open]>summary .small::after{content:' ▴'}.kdet[open]>summary{margin-bottom:8px}
 .sodet summary{cursor:pointer;font-size:1.1em;list-style-position:inside}.sodet[open] summary{margin-bottom:8px}.sodet summary::after{content:' ▾';opacity:.6}.sodet[open] summary::after{content:' ▴'}.welcome .wrap>svg{max-width:220px;display:block;margin:0 auto 8px}.wlgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;max-width:520px}
 .wl{min-height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:1.1rem;font-weight:600;cursor:pointer}
@@ -3682,14 +3683,14 @@ function quizArena(id){gInit();const z=QZST();
   <a class="card qmode${sw?'':' aus'}" href="#quiz-schwach" style="--qc:#7a5cff"${sw?'':' aria-disabled="true" tabindex="-1"'}><span class="qic">🎯</span><span class="qmid"><b>${tx('sj_h')}</b><span class="small">${sw?tx('sj_t'):tx('sj_leer')}</span></span><span class="qtag">${sw?tx('sj_n').replace('{0}',sw):''}</span></a></div></div>`}
 function qSpiel(cfg){const blitz=cfg.modus==='blitz',rnd=QRNG(blitz?Math.floor(Math.random()*1e9):cfg.seed);
  const schw=cfg.modus==='schwach',alle=nivPool(VIDX(),wOk,20),pool=schw?SCHWACH():alle;if(alle.length<8||!pool.length) return quizArena();
- const N=blitz?999:10,t0=Date.now(),ENDE=60;let n=0,r=0,fertig=false;
+ const N=blitz?999:10,t0=Date.now(),ENDE=60;let n=0,r=0,fertig=false;const QF=[];
  const zeit=()=>Math.round((Date.now()-t0)/1000);
  const top=()=>`<div class="qtop">${blitz?`<b>⏱ <span id="qt">${Math.max(0,ENDE-zeit())}</span> s</b><div class="qbar"><i id="qb" style="width:${Math.max(0,100-zeit()/ENDE*100)}%"></i></div>`:`<b>${n+1}/10</b><div class="qbar"><i style="width:${n*10}%"></i></div><b>⏱ <span id="qt">${zeit()}</span> s</b>`}<b>✅ ${r}</b></div>`;
  clearInterval(tick);tick=setInterval(()=>{const e=document.getElementById('qt');if(!e){clearInterval(tick);return}if(blitz){const rest=Math.max(0,ENDE-zeit());e.textContent=rest;const b=document.getElementById('qb');if(b) b.style.width=(rest/ENDE*100)+'%';if(rest<=0) ende()}else e.textContent=zeit()},250);
  const zeig=()=>{if(fertig) return;const q=qFrage(rnd,pool,alle,schw);
   app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p>${top()}<p class="small">${q.k}</p><div class="flash qfrage" style="cursor:default"${q.lde?' lang="de"':''}>${q.f}</div><div class="opts col">${q.o.map((o,k)=>`<button data-qo="${k}"${q.ode?' lang="de"':''}>${o}</button>`).join('')}</div></div>`;
   app.querySelectorAll('[data-qo]').forEach(b=>b.addEventListener('click',()=>{if(app.querySelector('.right')||fertig) return;const ok=+b.dataset.qo===q.r;
-   app.querySelector(`[data-qo="${q.r}"]`).classList.add('right');if(ok) r++;else b.classList.add('wrong');n++;
+   app.querySelector(`[data-qo="${q.r}"]`).classList.add('right');if(ok) r++;else{b.classList.add('wrong');QF.push([q.f,q.o[q.r],q.ode])}n++;
    if(schw&&q.idx!=null){S.vok[q.idx]=ok?Math.min(4,(+S.vok[q.idx]||0)+1):0;save()}
    if(!ok||q.art) try{sayDE(q.de)}catch(e){}
    setTimeout(()=>{if(n>=N) ende();else zeig()},ok?(blitz?350:650):1300)}))};
@@ -3705,7 +3706,7 @@ function qSpiel(cfg){const blitz=cfg.modus==='blitz',rnd=QRNG(blitz?Math.floor(M
    teilen=`<div class="row" style="justify-content:center">${navigator.share?`<button class="a" id="qshare">${cfg.duell?tx('qd_back'):tx('qd_send')}</button>`:''}<a class="mini pbtn" target="_blank" rel="noopener" href="${waLink(msg)}">WhatsApp</a></div>`;
    setTimeout(()=>{const b=document.getElementById('qshare');b&&b.addEventListener('click',()=>navigator.share({text:msg}).catch(()=>{}))},0)}
   let vs='';if(cfg.duell){const d=cfg.duell,ich=r*1000-sek,er=d.r*1000-d.t;vs=`<div class="qvs"><div><span>${esc(d.a)}</span> <span class="small">${esc(d.n)}</span><b>${d.r}/10</b><span class="small">${d.t} s</span></div><b>vs</b><div><span>${esc(S.ava||'🙂')}</span> <span class="small">${esc(S.name||tx('g_du'))}</span><b>${r}/10</b><span class="small">${sek} s</span></div></div><h3>${ich>er?tx('qd_sieg'):ich<er?tx('qd_nieder').replace('{0}',esc(d.n)):tx('qd_gleich')}</h3>`}
-  app.innerHTML=`<div class="wrap qres"><div class="card">${KALLE(r>=7?'jubel':'')}<h2>${tx('q_ende')}</h2><p class="qbig">${blitz?`✅ ${r}`:r+'/10'}</p>${blitz?'':`<p class="small">⏱ ${sek} s</p>`}${blitz?`<p class="small">🏆 ${tx('q_rek')}: ${z.best}</p>`:''}${extra}${vs}${teilen}
+  app.innerHTML=`<div class="wrap qres"><div class="card">${KALLE(r>=7?'jubel':'')}<h2>${tx('q_ende')}</h2><p class="qbig">${blitz?`✅ ${r}`:r+'/10'}</p>${blitz?'':`<p class="small">⏱ ${sek} s</p>`}${blitz?`<p class="small">🏆 ${tx('q_rek')}: ${z.best}</p>`:''}${extra}${vs}${teilen}${QF.length?`<div class="qfehl"><h3>${t('g_review')}</h3>${QF.slice(0,10).map(([fr,an,de])=>`<div class="qfz"><span class="small">${fr}</span><b${de?' lang="de"':''}>✓ ${an}</b></div>`).join('')}</div>`:''}
    <div class="row" style="justify-content:center;margin-top:12px">${cfg.modus!=='tag'?`<a class="mini pbtn" href="#quiz-${blitz?'blitz':schw?'schwach':'duell'}" id="qnoch">🔁 ${tx('q_noch')}</a>`:''}<a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
   const nb=document.getElementById('qnoch');nb&&nb.addEventListener('click',e=>{if(location.hash===nb.getAttribute('href')){e.preventDefault();route()}});
   if(r>=7||cfg.duell&&r*1000-sek>cfg.duell.r*1000-cfg.duell.t) try{ton('feier')}catch(e){}};
@@ -3857,7 +3858,7 @@ function spEnde(key,titel,r,n,neu){const p=Math.round(r/Math.max(1,n)*100);stern
 const spPool=()=>nivPool(VIDX(),wOk,20);
 const spDe=i=>String(VOKABELN[i][1]).replace(/\(.*?\)/g,'').trim();
 function hoerSpiel(){const P=mischen(spPool()).filter(i=>spDe(i).length<=40),N=Math.min(8,P.length);if(N<4) return quizArena();let n=0,r=0;
- const zeig=()=>{if(n>=N) return spEnde('sph','🎧 '+tx('sh_h'),r,N,hoerSpiel);const i=P[n],o=mischen([i,...mischen(P.filter(k=>k!==i&&spDe(k)!==spDe(i))).slice(0,3)]);
+ const zeig=()=>{if(n>=N) return spEnde('sph','🎧 '+tx('sh_h'),r,N,hoerSpiel);const i=P[n],satz=k=>/[.?!…]$/.test(spDe(k))||spDe(k).split(/\s+/).length>3,gleich=P.filter(k=>k!==i&&spDe(k)!==spDe(i)&&satz(k)===satz(i)),rest=P.filter(k=>k!==i&&spDe(k)!==spDe(i)&&satz(k)!==satz(i)),o=mischen([i,...mischen(gleich).concat(mischen(rest)).slice(0,3)]);
   app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><h2>🎧 ${tx('sh_h')} · ${n+1}/${N}</h2><p class="small">${tx('sh_t')}</p>
    <div class="row" style="justify-content:center;margin:14px 0"><button class="p sbig" type="button" id="shplay">🔊 ${tx('sh_nochmal')}</button></div>
    <div class="opts col" lang="de">${o.map(k=>`<button data-sh="${k}">${esc(spDe(k))}</button>`).join('')}</div></div>`;
