@@ -319,6 +319,27 @@ a.card.kzcard{display:flex;flex-direction:row;margin-bottom:12px;align-items:cen
 @media (prefers-reduced-motion:reduce){.kfisch,.kdreh{animation:none}}
 .kwal{animation:kwal 5s ease-in-out infinite}@keyframes kwal{0%,100%{transform:translateY(8px)}50%{transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){.kwal{animation:none}}
+
+.z5herz{text-align:center;font-size:1.3rem;letter-spacing:2px;margin:6px 0}
+.z5wort{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:flex-end;margin:12px 0 16px}
+.z5bs{display:inline-block;min-width:1.15em;padding:2px 1px;border-bottom:3px solid currentColor;text-align:center;font-size:1.35rem;font-weight:700}
+.z5bs.z5miss{color:#e5484d}
+.z5abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+.z5abc button{min-height:44px;padding:0;font-size:1.05rem;font-weight:700}
+.z5abc .z5ja{background:#2fbf71;color:#fff;opacity:1}.z5abc .z5nein{opacity:.35}
+.z5uhr{width:min(220px,62vw);height:auto;margin:6px auto 14px;display:block}
+.z5sort{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.z5sort button{min-height:72px;font-size:1.05rem;font-weight:700}
+.z5tab{margin:12px auto;border-collapse:collapse}.z5tab td{padding:4px 12px;border-bottom:1px solid rgba(127,127,127,.25)}.z5tab tr.on td{background:rgba(245,165,36,.2)}
+button.qmode{width:100%;text-align:left;font:inherit;cursor:pointer}
+.z5lbl{display:block;font-weight:700;color:#b26b00;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+.z5neu{display:inline-block;font-size:.65rem;padding:1px 6px;border-radius:8px;background:#e5484d;color:#fff;vertical-align:middle;margin-left:4px}
+.z5z{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(127,127,127,.2)}
+.z5zt{flex:1;min-width:0;display:flex;flex-direction:column}.z5zt b{overflow-wrap:anywhere}
+.z5stern{font-size:1.1rem}
+.z5eigen{margin-top:18px}.z5eigen summary{cursor:pointer}
+.z5wbl{margin:6px 0 0}
+.z5inp{min-height:48px;border-radius:12px;border:1px solid #cfd5ea;padding:8px 12px;background:#fff;color:#14183a;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -4517,6 +4538,11 @@ function qFrage(rnd,pool,alle,ohneQ){alle=alle||pool;const ART=/^(der|die|das) (
  if(typ<.45) return {k:t('v_welche'),f:esc(v[1]),de:v[1],o:ix.map(k=>esc(uebers(k))),r:ix.indexOf(i),lde:1,idx:i};
  return {k:tx('q_wort'),f:esc(uebers(i)),de:v[1],o:ix.map(k=>esc(VOKABELN[k][1])),r:ix.indexOf(i),ode:1,idx:i}}
 function quizArena(id){gInit();const z=QZST();
+ if(id==='raten') return rateSpiel();
+ if(id==='uhr') return uhrSpiel();
+ if(id==='sprint') return sprintSpiel();
+ if(id==='sortier') return sortSpiel();
+ if(id==='konj') return konjSpiel();
  if(id==='gegen') return gegenSpiel();
  if(id==='perfekt') return perfSpiel();
  if(id==='wf') return wfBlitz();
@@ -4533,9 +4559,11 @@ function quizArena(id){gInit();const z=QZST();
  const sw=SCHWACH().length;
  const heuteOk=z.tag===heute();
  app.innerHTML=`<div class="wrap"><h2>🎮 ${tx('qa_h')}</h2><p>${tx('qa_t')}</p><div class="qhub">
+  ${z5Arena()}
   <a class="card qmode" href="#simulation" style="--qc:#0ea5a4"><span class="qic">🎭</span><span class="qmid"><b>${tx('si_h')}</b><span class="small">${tx('si_k')}</span></span><span class="qtag">›</span></a>
   <a class="card qmode" href="#challenge" style="--qc:#7c3aed"><span class="qic">🏆</span><span class="qmid"><b>${tx('wc_h')}</b><span class="small">${WC().xp}/${WC().zx} XP · ${WC().tg}/${WC().zt} ${tx('wc_tage')}</span></span><span class="qtag">${S.wc&&S.wc.w===WOCHE()?'✅':'›'}</span></a>
   ${FTRAIN().length?`<a class="card qmode" href="#fehler-training" style="--qc:#e5484d"><span class="qic">🎯</span><span class="qmid"><b>${tx('ft_h')}</b><span class="small">${tx('ft_k').replace('{0}',FTRAIN().length)}</span></span><span class="qtag">›</span></a>`:''}
+  ${z5Karten()}
   <a class="card qmode" href="#quiz-wf" style="--qc:#2fbf71"><span class="qic">✅</span><span class="qmid"><b>${tx('wf_h')}</b><span class="small">${tx('wf_k')}</span></span><span class="qtag">${S.stars.spw?starHTML(S.stars.spw):'›'}</span></a>
   <a class="card qmode" href="#quiz-gegen" style="--qc:#ff5c8a"><span class="qic">🔄</span><span class="qmid"><b>${tx('gg_h')}</b><span class="small">${tx('gg_k')}</span></span><span class="qtag">${S.stars.spg?starHTML(S.stars.spg):'›'}</span></a>
   <a class="card qmode" href="#quiz-perfekt" style="--qc:#7c5cff"><span class="qic">⏪</span><span class="qmid"><b>${tx('pf_h')}</b><span class="small">${tx('pf_k')}</span></span><span class="qtag">${S.stars.spp?starHTML(S.stars.spp):'›'}</span></a>
@@ -4549,7 +4577,7 @@ function quizArena(id){gInit();const z=QZST();
   <a class="card qmode" href="#quiz-tag" style="--qc:#2fbf71"><span class="qic">📅</span><span class="qmid"><b>${tx('qt_h')}</b><span class="small">${heuteOk?tx('q_heute'):tx('qt_t')}</span></span><span class="qtag">${heuteOk?'✅ '+z.tagR+'/10':'+50 XP'}</span></a>
   <a class="card qmode" href="#partner" style="--qc:#2f6fec"><span class="qic">🤝</span><span class="qmid"><b>${tx('lp_h')}</b><span class="small">${tx('lp_k')}</span></span><span class="qtag">${ON()&&ONDU?(n=>n?'⚔️ '+n:'›')(ONDU.filter(d=>d.an===ON().c&&d.an_r==null).length):'›'}</span></a>
   <a class="card qmode" href="#quiz-duell" style="--qc:#ff5c8a"><span class="qic">⚔️</span><span class="qmid"><b>${tx('qd_h')}</b><span class="small">${tx('qd_t')}</span></span><span class="qtag">›</span></a>
-  <a class="card qmode${sw?'':' aus'}" href="#quiz-schwach" style="--qc:#7a5cff"${sw?'':' aria-disabled="true" tabindex="-1"'}><span class="qic">🎯</span><span class="qmid"><b>${tx('sj_h')}</b><span class="small">${sw?tx('sj_t'):tx('sj_leer')}</span></span><span class="qtag">${sw?tx('sj_n').replace('{0}',sw):''}</span></a></div></div>`}
+  <a class="card qmode${sw?'':' aus'}" href="#quiz-schwach" style="--qc:#7a5cff"${sw?'':' aria-disabled="true" tabindex="-1"'}><span class="qic">🎯</span><span class="qmid"><b>${tx('sj_h')}</b><span class="small">${sw?tx('sj_t'):tx('sj_leer')}</span></span><span class="qtag">${sw?tx('sj_n').replace('{0}',sw):''}</span></a></div></div>`;z5Wire()}
 function qSpiel(cfg){const blitz=cfg.modus==='blitz',rnd=QRNG(blitz?Math.floor(Math.random()*1e9):cfg.seed);
  const schw=cfg.modus==='schwach',alle=nivPool(VIDX(),wOk,20),pool=schw?SCHWACH():alle;if(alle.length<8||!pool.length) return quizArena();
  const N=blitz?999:10,t0=Date.now(),ENDE=60;let n=0,r=0,fertig=false;const QF=[];
@@ -4879,8 +4907,114 @@ function satzbau(){const niv=NIV[MEINNIV()];let pool=[];for(let k=MEINNIV();k>=0
   zeig()};
  draw()}
 
+/* ---------- Runde 8: Buchstaben-Raten, Uhrzeit, Schreib-Sprint, Sortieren, Verb-Trainer, Spiel des Tages, Wörterbuch ---------- */
+const z5Kopf=(ic,h,n,N,tt)=>`<p><a href="#quiz">${t('zurueck')}</a></p><h2>${ic} ${tx(h)}${N?` · ${n+1}/${N}`:''}</h2>${tt?`<p class="small">${tx(tt)}</p>`:''}`;
+const z5Norm=s=>String(s).toLowerCase().replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/\(.*?\)/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function rateSpiel(){const P=mischen(spPool()).map(i=>{const m=String(VOKABELN[i][1]).match(/^(der|die|das) ([A-ZÄÖÜ][a-zäöüß]{3,10})$/);return m?{i,art:m[1],w:m[2]}:null}).filter(Boolean),N=Math.min(5,P.length);if(N<2) return quizArena();let n=0,r=0;
+ const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß'.split(''),LEBEN=6;
+ const zeig=()=>{if(n>=N) return spEnde('spr','🔡 '+tx('z5_ra_h'),r,N,rateSpiel);const o=P[n],key=c=>c==='ß'?'ß':c.toUpperCase(),drin=c=>o.w.split('').some(ch=>key(ch)===c);const geraten=new Set();let fehl=0,fertig=false;
+  const offen=()=>o.w.split('').filter(c=>!geraten.has(key(c)));
+  const male=()=>{const los=!offen().length,tot=fehl>=LEBEN;if((los||tot)&&!fertig){fertig=true;if(los) r++;try{ton(los?'ok':'bad')}catch(e){}try{sayDE(o.art+' '+o.w)}catch(e){}}
+   app.innerHTML=`<div class="wrap">${z5Kopf('🔡','z5_ra_h',n,N,'z5_ra_t')}<p class="sshint">${esc(String(uebers(o.i)))}</p>
+    <p class="z5herz" aria-label="${LEBEN-fehl}/${LEBEN}">${'❤️'.repeat(LEBEN-fehl)}${'🤍'.repeat(fehl)}</p>
+    <div class="z5wort" lang="de"><span class="ssart">${o.art}</span>${o.w.split('').map(c=>{const z=key(c),sicht=geraten.has(z)||fertig;return `<span class="z5bs${sicht&&!geraten.has(z)?' z5miss':''}">${sicht?esc(c):'&nbsp;'}</span>`}).join('')}</div>
+    ${fertig?`<p class="${fehl<LEBEN?'right':'wrong'} sbres" lang="de">${fehl<LEBEN?'✅':'❌'} ${o.art} ${esc(o.w)}</p><div class="row"><button class="p" id="z5w">${tx('sb_weiter')}</button></div>`
+     :`<div class="z5abc" lang="de">${ABC.map(c=>`<button type="button" data-bs="${c}"${geraten.has(c)?' disabled class="'+(drin(c)?'z5ja':'z5nein')+'"':''}>${c}</button>`).join('')}</div>`}</div>`;
+   if(fertig){$('#z5w').addEventListener('click',()=>{n++;zeig()});return}
+   app.querySelectorAll('[data-bs]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.bs;if(geraten.has(c)) return;geraten.add(c);if(!drin(c)){fehl++;try{ton('bad')}catch(e){}}male()}))};
+  male()};
+ zeig()}
+const Z5ZAHL=['zwölf','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'];
+const z5Uhr=(h,m)=>{const a=Z5ZAHL[h%12],b=Z5ZAHL[(h+1)%12];const s=m===0?(h%12===1?'ein':a)+' Uhr':m===5?'fünf nach '+a:m===10?'zehn nach '+a:m===15?'Viertel nach '+a:m===20?'zwanzig nach '+a:m===25?'fünf vor halb '+b:m===30?'halb '+b:m===35?'fünf nach halb '+b:m===40?'zwanzig vor '+b:m===45?'Viertel vor '+b:m===50?'zehn vor '+b:'fünf vor '+b;return s[0].toUpperCase()+s.slice(1)};
+const z5Svg=(h,m)=>{const wm=m*6,wh=(h%12)*30+m/2,str=(w,l,c,d)=>`<line x1="50" y1="50" x2="${(50+l*Math.sin(w*Math.PI/180)).toFixed(1)}" y2="${(50-l*Math.cos(w*Math.PI/180)).toFixed(1)}" stroke="${c}" stroke-width="${d}" stroke-linecap="round"/>`;
+ return `<svg class="z5uhr" viewBox="0 0 100 100" role="img" aria-label="${h}:${String(m).padStart(2,'0')}"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#1b2470" stroke-width="4"/>${Array.from({length:12},(_,k)=>{const w=k*30*Math.PI/180;return `<text x="${(50+36*Math.sin(w)).toFixed(1)}" y="${(50-36*Math.cos(w)+4).toFixed(1)}" text-anchor="middle" font-size="10" fill="#1b2470" font-family="sans-serif">${k||12}</text>`}).join('')}${str(wh,22,'#1b2470',5)}${str(wm,34,'#e5484d',3)}<circle cx="50" cy="50" r="3.5" fill="#1b2470"/></svg>`};
+function uhrSpiel(){const N=8;let n=0,r=0;const MIN=[0,5,10,15,20,25,30,35,40,45,50,55];
+ const zeig=()=>{if(n>=N) return spEnde('spu','🕒 '+tx('z5_uh_h'),r,N,uhrSpiel);const h=1+Math.floor(Math.random()*12),m=MIN[Math.floor(Math.random()*12)],ok=z5Uhr(h,m);
+  const kand=[z5Uhr(h%12+1,m),z5Uhr((h+10)%12+1,m),z5Uhr(h,(m+30)%60),z5Uhr(h,60-m===60?0:60-m),z5Uhr(h,(m+15)%60),z5Uhr(h%12+1,(m+30)%60)];
+  const o=mischen([ok,...mischen([...new Set(kand)].filter(s=>s!==ok)).slice(0,3)]);let fertig=false;
+  app.innerHTML=`<div class="wrap">${z5Kopf('🕒','z5_uh_h',n,N,'z5_uh_t')}<div style="text-align:center">${z5Svg(h,m)}</div><div class="opts col" lang="de">${o.map((s,k)=>`<button data-uh="${k}">${esc(s)}</button>`).join('')}</div><div id="z5fb"></div></div>`;
+  app.querySelectorAll('[data-uh]').forEach(b=>b.addEventListener('click',()=>{if(fertig) return;fertig=true;const k=o.indexOf(ok),g=+b.dataset.uh===k;app.querySelector(`[data-uh="${k}"]`).classList.add('right');if(g) r++;else b.classList.add('wrong');try{ton(g?'ok':'bad')}catch(e){}try{sayDE(ok)}catch(e){}
+   const d=`${h}:${String(m).padStart(2,'0')} · ${h===12?0:h+12}:${String(m).padStart(2,'0')}`;$('#z5fb').innerHTML=`<p class="small" style="text-align:center">🕒 ${d}</p><div class="row"><button class="p" id="z5w">${tx('sb_weiter')}</button></div>`;$('#z5w').addEventListener('click',()=>{n++;zeig()})}))};
+ zeig()}
+function sprintSpiel(){const P=mischen(spPool()).filter(i=>{const d=spDe(i);return d.length>=3&&d.length<=22&&!/[\/,….?!]/.test(d)&&d.split(' ').length<=2&&String(uebers(i)||'').length});if(P.length<5) return quizArena();
+ const ENDE=60,t0=Date.now();let k=0,r=0,n=0,fertig=false;const QF=[];
+ const rest=()=>Math.max(0,ENDE-Math.round((Date.now()-t0)/1000));
+ const ende=()=>{if(fertig) return;fertig=true;clearInterval(tick);const neu=r>(+S.z5spB||0);if(neu){S.z5spB=r;save()}spEnde('spt','⌨️ '+tx('z5_sp_h'),r,Math.max(n,1),sprintSpiel);if(neu&&r) toast('🏆 '+tx('z5_rekord')+': '+r);
+  if(QF.length){const c=document.querySelector('.qres');if(c) c.insertAdjacentHTML('beforeend',`<div class="qfehl" lang="de">${QF.slice(0,8).map(([a,b])=>`<p class="small">${esc(a)} → <b>${esc(b)}</b></p>`).join('')}</div>`)}};
+ const frage=()=>{const i=P[k%P.length],d=spDe(i),m=d.match(/^(der|die|das) (.+)$/);
+  app.innerHTML=`<div class="wrap">${z5Kopf('⌨️','z5_sp_h',0,0,'z5_sp_t')}<div class="qtop"><b>⏱ <span id="qt">${rest()}</span> s</b><div class="qbar"><i id="qb" style="width:${rest()/ENDE*100}%"></i></div><b>✅ ${r}</b></div>
+   <div class="flash" style="cursor:default">${esc(String(uebers(i)))}<small lang="de">${m?m[1]+' ':''}${esc((m?m[2]:d)[0])}… (${(m?m[2]:d).length})</small></div>
+   <form id="z5f" class="row" autocomplete="off"><input id="z5in" class="z5inp" lang="de" autocapitalize="off" autocorrect="off" spellcheck="false" style="flex:1;min-width:0" aria-label="${tx('z5_sp_h')}"><button class="p">✓</button><button type="button" id="z5skip">⏭</button></form><div id="z5fb"></div></div>`;
+  const inp=$('#z5in');inp.focus();
+  const weiter=g=>{n++;if(g) r++;else QF.push([String(uebers(i)),d]);try{ton(g?'ok':'bad')}catch(e){}k++;if(rest()<=0) return ende();frage();if(!g) $('#z5fb').innerHTML=`<p class="wrong small" lang="de">❌ ${esc(d)}</p>`};
+  $('#z5f').addEventListener('submit',e=>{e.preventDefault();if(fertig) return;const v=z5Norm(inp.value);if(!v) return;const soll=z5Norm(d),ohne=m?z5Norm(m[2]):soll;weiter(v===soll||v===ohne)});
+  $('#z5skip').addEventListener('click',()=>{if(!fertig) weiter(false)})};
+ clearInterval(tick);tick=setInterval(()=>{const e=document.getElementById('qt');if(!e){clearInterval(tick);return}const s=rest();e.textContent=s;const b=document.getElementById('qb');if(b) b.style.width=(s/ENDE*100)+'%';if(s<=0) ende()},250);
+ frage()}
+const Z5KAT=['Essen','Tiere','Kleidung','Körper','Wetter','Verkehr','Familie','Farben','Hobbys','Haushalt','Berufe','Finanzen','Feste'];
+function sortSpiel(){const ok=c=>VOKABELN.map((v,i)=>i).filter(i=>VSICHT(i)&&VOKABELN[i][0]===c&&spDe(i).length<=30);
+ const K=mischen(Z5KAT.filter(c=>ok(c).length>=5));if(K.length<2) return quizArena();const [a,b]=K;const seen=new Set();
+ const Q=mischen([...mischen(ok(a)).slice(0,5),...mischen(ok(b)).slice(0,5)]).filter(i=>{const d=spDe(i);if(seen.has(d)) return false;seen.add(d);return true}),N=Q.length;let n=0,r=0;
+ const zeig=()=>{if(n>=N) return spEnde('spk','🗂️ '+tx('z5_so_h'),r,N,sortSpiel);const i=Q[n];let fertig=false;
+  app.innerHTML=`<div class="wrap">${z5Kopf('🗂️','z5_so_h',n,N,'z5_so_t')}<div class="flash" style="cursor:default" lang="de">${esc(spDe(i))}<small>${esc(String(uebers(i)))}</small></div>
+   <div class="z5sort">${[a,b].map(c=>`<button type="button" data-so="${esc(c)}">${esc(t('k_'+c))}</button>`).join('')}</div></div>`;
+  try{sayDE(spDe(i))}catch(e){}
+  app.querySelectorAll('[data-so]').forEach(x=>x.addEventListener('click',()=>{if(fertig) return;fertig=true;const g=x.dataset.so===VOKABELN[i][0];if(g) r++;x.classList.add(g?'right':'wrong');if(!g) app.querySelector(`[data-so="${esc(VOKABELN[i][0])}"]`).classList.add('right');try{ton(g?'ok':'bad')}catch(e){}setTimeout(()=>{n++;zeig()},g?650:1400)}))};
+ zeig()}
+const Z5PRON=['ich','du','er','wir','ihr','sie'],Z5PRONL=['ich','du','er / sie / es','wir','ihr','sie / Sie'];
+const KONJ=[["sein","bin","bist","ist","sind","seid","sind"],["haben","habe","hast","hat","haben","habt","haben"],["werden","werde","wirst","wird","werden","werdet","werden"],["können","kann","kannst","kann","können","könnt","können"],["müssen","muss","musst","muss","müssen","müsst","müssen"],["wollen","will","willst","will","wollen","wollt","wollen"],["dürfen","darf","darfst","darf","dürfen","dürft","dürfen"],["sollen","soll","sollst","soll","sollen","sollt","sollen"],["mögen","mag","magst","mag","mögen","mögt","mögen"],["wissen","weiß","weißt","weiß","wissen","wisst","wissen"],["gehen","gehe","gehst","geht","gehen","geht","gehen"],["kommen","komme","kommst","kommt","kommen","kommt","kommen"],["machen","mache","machst","macht","machen","macht","machen"],["arbeiten","arbeite","arbeitest","arbeitet","arbeiten","arbeitet","arbeiten"],["lernen","lerne","lernst","lernt","lernen","lernt","lernen"],["wohnen","wohne","wohnst","wohnt","wohnen","wohnt","wohnen"],["brauchen","brauche","brauchst","braucht","brauchen","braucht","brauchen"],["heißen","heiße","heißt","heißt","heißen","heißt","heißen"],["sprechen","spreche","sprichst","spricht","sprechen","sprecht","sprechen"],["essen","esse","isst","isst","essen","esst","essen"],["geben","gebe","gibst","gibt","geben","gebt","geben"],["nehmen","nehme","nimmst","nimmt","nehmen","nehmt","nehmen"],["sehen","sehe","siehst","sieht","sehen","seht","sehen"],["lesen","lese","liest","liest","lesen","lest","lesen"],["helfen","helfe","hilfst","hilft","helfen","helft","helfen"],["fahren","fahre","fährst","fährt","fahren","fahrt","fahren"],["schlafen","schlafe","schläfst","schläft","schlafen","schlaft","schlafen"],["laufen","laufe","läufst","läuft","laufen","lauft","laufen"],["tragen","trage","trägst","trägt","tragen","tragt","tragen"],["waschen","wasche","wäschst","wäscht","waschen","wascht","waschen"],["finden","finde","findest","findet","finden","findet","finden"],["warten","warte","wartest","wartet","warten","wartet","warten"]];
+const Z5FALSCH={sprechen:'sprechst',geben:'gebst',nehmen:'nehmst',sehen:'sehst',lesen:'lesst',helfen:'helfst',fahren:'fahrst',schlafen:'schlafst',laufen:'laufst',tragen:'tragst',waschen:'waschst',arbeiten:'arbeitst',finden:'findst',warten:'wartst',können:'könnst',dürfen:'dürfst'};
+function konjSpiel(){const N=10;let n=0,r=0;const Q=mischen(KONJ).slice(0,N);
+ const zeig=()=>{if(n>=N) return spEnde('spv','🔁 '+tx('z5_ko_h'),r,N,konjSpiel);const v=Q[n],p=Math.floor(Math.random()*6),ok=v[p+1];
+  let o=[...new Set(v.slice(1))].filter(s=>s!==ok);const fz=Z5FALSCH[v[0]];if(fz&&fz!==ok&&!v.includes(fz)&&(p===1||p===2)) o.unshift(fz);o=mischen([ok,...o.slice(0,3)]);let fertig=false;
+  app.innerHTML=`<div class="wrap">${z5Kopf('🔁','z5_ko_h',n,N,'z5_ko_t')}<div class="flash" style="cursor:default" lang="de">${esc(Z5PRONL[p])} <u>&nbsp;?&nbsp;</u><small>${esc(v[0])}</small></div><div class="opts col" lang="de">${o.map((s,k)=>`<button data-ko="${k}">${esc(s)}</button>`).join('')}</div><div id="z5fb"></div></div>`;
+  app.querySelectorAll('[data-ko]').forEach(b=>b.addEventListener('click',()=>{if(fertig) return;fertig=true;const k=o.indexOf(ok),g=+b.dataset.ko===k;app.querySelector(`[data-ko="${k}"]`).classList.add('right');if(g) r++;else b.classList.add('wrong');try{ton(g?'ok':'bad')}catch(e){}try{sayDE(Z5PRON[p]+' '+ok)}catch(e){}
+   $('#z5fb').innerHTML=`<table class="z5tab" lang="de">${Z5PRONL.map((pr,j)=>`<tr${j===p?' class="on"':''}><td>${esc(pr)}</td><td><b>${esc(v[j+1])}</b></td></tr>`).join('')}</table><div class="row"><button class="p" id="z5w">${tx('sb_weiter')}</button></div>`;$('#z5w').addEventListener('click',()=>{n++;zeig()})}))};
+ zeig()}
+/* Spiel des Tages + Zufall */
+const Z5SPIELE=[['raten','spr','🔡','z5_ra_h'],['uhr','spu','🕒','z5_uh_h'],['sprint','spt','⌨️','z5_sp_h'],['sortier','spk','🗂️','z5_so_h'],['konj','spv','🔁','z5_ko_h'],['hoeren','sph','🎧','sh_h'],['memory','spm','🃏','sm_h'],['salat','sps','🔤','ss_h'],['gegen','spg','🔄','gg_h'],['perfekt','spp','⏪','pf_h'],['diktat','spd','✍️','dk_h']];
+const Z5SDT=()=>Z5SPIELE[QSEED('sdt'+heute())%Z5SPIELE.length];
+function z5Bonus(key){const g=Z5SDT();if(g[1]!==key||S.z5sdt===heute()) return;S.z5sdt=heute();save();punkt(5);toast('🌟 '+tx('z5_sdt_h')+' · +'+tx('z5_bonus'))}
+const z5Arena=()=>{const g=Z5SDT(),fertig=S.z5sdt===heute();
+ return `<a class="card qmode z5sdt" href="#quiz-${g[0]}" style="--qc:#f5a524"><span class="qic">${g[2]}</span><span class="qmid"><small class="z5lbl">🌟 ${tx('z5_sdt_h')}</small><b>${tx(g[3])}</b><span class="small">${fertig?tx('q_heute'):tx('z5_sdt_t')}</span></span><span class="qtag">${fertig?'✅':'⭐'}</span></a>
+  <button type="button" class="card qmode z5zuf" id="z5zuf" style="--qc:#2f6fec"><span class="qic">🎲</span><span class="qmid"><b>${tx('z5_zuf')}</b><span class="small">${tx('z5_zuf_t')}</span></span><span class="qtag">›</span></button>`};
+const z5Karten=()=>[['raten','🔡','z5_ra_h','z5_ra_k','spr','#e5484d'],['uhr','🕒','z5_uh_h','z5_uh_k','spu','#0ea5a4'],['sprint','⌨️','z5_sp_h','z5_sp_k','spt','#f5a524'],['sortier','🗂️','z5_so_h','z5_so_k','spk','#2fbf71'],['konj','🔁','z5_ko_h','z5_ko_k','spv','#7c5cff']].map(([id,ic,h,k,st,c])=>`<a class="card qmode" href="#quiz-${id}" style="--qc:${c}"><span class="qic">${ic}</span><span class="qmid"><b>${tx(h)} <span class="z5neu">${tx('z5_neu')}</span></b><span class="small">${tx(k)}${id==='sprint'&&S.z5spB?' · 🏆 '+S.z5spB:''}</span></span><span class="qtag">${S.stars[st]?starHTML(S.stars[st]):'›'}</span></a>`).join('');
+function z5Wire(){const b=document.getElementById('z5zuf');if(b) b.addEventListener('click',()=>{const g=Z5SPIELE[Math.floor(Math.random()*Z5SPIELE.length)];location.hash='#quiz-'+g[0]})}
+/* Wörterbuch + Merkliste + eigene Wörter */
+const Z5M=()=>{if(!Array.isArray(S.merk)) S.merk=[];return S.merk};
+const Z5E=()=>{if(!Array.isArray(S.eigen)) S.eigen=[];return S.eigen};
+const z5Merkt=i=>Z5M().includes(i);
+function z5Merk(i){const m=Z5M(),k=m.indexOf(i);if(k>=0) m.splice(k,1);else m.unshift(i);save();return k<0}
+let Z5Q='';
+function woerterbuch(id){if(id==='ueben') return z5Ueben();
+ const m=Z5M().filter(i=>VOKABELN[i]),e=Z5E();
+ app.innerHTML=`<div class="wrap"><p><a href="#wortschatz">${t('zurueck')}</a></p><h2>📖 ${tx('z5_wb_h')}</h2><p class="small">${tx('z5_wb_t')}</p>
+  <input id="z5such" class="z5inp" type="search" lang="de" placeholder="${esc(tx('z5_such'))}" value="${esc(Z5Q)}" style="width:100%" autocomplete="off"><div id="z5erg"></div>
+  <h3>⭐ ${tx('z5_merk_h')} (${m.length+e.length})</h3>${m.length+e.length?`<div class="row"><a class="mini pbtn" href="#woerterbuch-ueben">🃏 ${tx('z5_ueben')}</a></div>`:`<p class="small">${tx('z5_merk_leer')}</p>`}
+  <div id="z5ml">${m.map(i=>z5Zeile(VOKABELN[i][1],uebers(i),`data-mk="${i}"`)).join('')}${e.map((w,k)=>z5Zeile(w.d,w.t,`data-ed="${k}"`)).join('')}</div>
+  <details class="card z5eigen"><summary><b>➕ ${tx('z5_eig_h')}</b></summary><p class="small">${tx('z5_eig_t')}</p>
+   <form id="z5ef" autocomplete="off"><input id="z5ed" class="z5inp" lang="de" placeholder="${esc(tx('z5_eig_de'))}" maxlength="80" style="width:100%"><input id="z5et" class="z5inp" placeholder="${esc(tx('z5_eig_tr'))}" maxlength="80" style="width:100%;margin-top:8px"><div class="row"><button class="p">${tx('z5_eig_ok')}</button></div></form></details></div>`;
+ const erg=()=>{const q=z5Norm(Z5Q),el=$('#z5erg');if(q.length<2){el.innerHTML='';return}const R=[];
+  for(let i=0;i<VOKABELN.length&&R.length<30;i++){if(!VSICHT(i)) continue;const a=z5Norm(VOKABELN[i][1]),b=String(uebers(i)||'').toLowerCase();if(a.includes(q)||b.includes(Z5Q.toLowerCase().trim())) R.push(i)}
+  el.innerHTML=R.length?R.map(i=>z5Zeile(VOKABELN[i][1],uebers(i),`data-st="${i}"`,z5Merkt(i))).join(''):`<p class="small">${tx('z5_nix')}</p>`;z5Knoepfe(el)};
+ $('#z5such').addEventListener('input',e=>{Z5Q=e.target.value;erg()});erg();z5Knoepfe($('#z5ml'));
+ $('#z5ef').addEventListener('submit',ev=>{ev.preventDefault();const d=$('#z5ed').value.trim(),tr=$('#z5et').value.trim();if(!d) return;Z5E().unshift({d,t:tr});save();try{ton('ok')}catch(e){}toast('⭐ '+esc(d));woerterbuch()})}
+const z5Zeile=(de,tr,attr,an)=>`<div class="z5z"><span class="z5zt"><b lang="de">${esc(de)}</b><span class="small">${esc(String(tr||''))}</span></span><button type="button" class="mini" data-say="${esc(de)}" aria-label="🔊">🔊</button><button type="button" class="mini z5stern" ${attr} aria-pressed="${an!==false}">${attr.startsWith('data-ed')?'🗑':an===false?'☆':'★'}</button></div>`;
+function z5Knoepfe(el){el.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{try{sayDE(b.dataset.say)}catch(e){}}));
+ el.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{z5Merk(+b.dataset.st);woerterbuch()}));
+ el.querySelectorAll('[data-mk]').forEach(b=>b.addEventListener('click',()=>{z5Merk(+b.dataset.mk);woerterbuch()}));
+ el.querySelectorAll('[data-ed]').forEach(b=>b.addEventListener('click',()=>{Z5E().splice(+b.dataset.ed,1);save();woerterbuch()}))}
+function z5Ueben(){const K=mischen([...Z5M().filter(i=>VOKABELN[i]).map(i=>({d:VOKABELN[i][1],t:uebers(i)})),...Z5E()]);if(!K.length){location.hash='#woerterbuch';return}let n=0,auf=false,ok=0;
+ const zeig=()=>{if(n>=K.length){punkt(5);app.innerHTML=`<div class="wrap"><p><a href="#woerterbuch">${t('zurueck')}</a></p><div class="card qres" style="text-align:center">${KALLE(ok>=K.length*.8?'jubel':'')}<h2>⭐ ${tx('z5_merk_h')}</h2><p class="dlpct">${ok} / ${K.length}</p><div class="dlbar"><button class="mini pbtn" type="button" id="spneu">🔁 ${t('nochmal')}</button><a class="mini pbtn" href="#woerterbuch">📖 ${tx('z5_wb_h')}</a></div></div></div>`;try{ton('feier')}catch(e){}$('#spneu').addEventListener('click',z5Ueben);return}
+  const k=K[n],v=S.richtung==='en'?k.t||k.d:k.d,h=S.richtung==='en'?k.d:k.t||'';
+  app.innerHTML=`<div class="wrap"><p><a href="#woerterbuch">${t('zurueck')}</a></p><h2>⭐ ${tx('z5_merk_h')} · ${n+1}/${K.length}</h2><div class="flash" id="card" role="button" tabindex="0">${esc(auf?h:v)}<small>${auf?esc(v):'&nbsp;'}</small></div>
+   <div class="fbtns${auf?'':' zu'}"><button id="no"${auf?'':' disabled'}>✗ ${t('nochmal')}</button><button class="p" id="yes"${auf?'':' disabled'}>✓ ${t('gewusst')}</button></div><div class="row"><button id="say">${t('aussprache')}</button></div></div>`;
+  const flip=()=>{auf=!auf;zeig()};$('#card').addEventListener('click',flip);$('#card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+  $('#say').addEventListener('click',()=>{try{sayDE(k.d)}catch(e){}});
+  $('#yes').addEventListener('click',()=>{ok++;n++;auf=false;try{ton('ok')}catch(e){}punkt();zeig()});$('#no').addEventListener('click',()=>{K.push(k);n++;auf=false;try{ton('bad')}catch(e){}zeig()})};
+ zeig()}
 /* ---------- Runde 7: Hörspiel, Memory, Wortsalat ---------- */
-function spEnde(key,titel,r,n,neu){const p=Math.round(r/Math.max(1,n)*100);stern(key,sterne(p));punkt(5);
+function spEnde(key,titel,r,n,neu){const p=Math.round(r/Math.max(1,n)*100);stern(key,sterne(p));punkt(5);try{z5Bonus(key)}catch(e){}
  app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="card qres" style="text-align:center">${KALLE(p>=80?'jubel':'')}<h2>${titel}</h2><p class="dlpct">${r} / ${n}</p>${starHTML(sterne(p))}<div class="dlbar"><button class="mini pbtn" type="button" id="spneu">🔁 ${t('nochmal')}</button><a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
  $('#spneu').addEventListener('click',neu)}
 const spPool=()=>nivPool(VIDX(),wOk,20);
@@ -5792,6 +5926,41 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+z5_ra_h:{de:"Buchstaben-Raten",en:"Letter guessing",hi:"अक्षर पहचानो",ml:"അക്ഷരം ഊഹിക്കൂ",ta:"எழுத்து ஊகம்",te:"అక్షరం ఊహించండి",kn:"ಅಕ್ಷರ ಊಹೆ",ur:"حروف کا اندازہ"},
+z5_ra_t:{de:"Tippe Buchstaben. Bei 6 Fehlern ist das Wort weg.",en:"Tap letters. After 6 mistakes the word is lost.",hi:"अक्षर दबाएँ। 6 गलतियों के बाद शब्द चला जाता है।",ml:"അക്ഷരങ്ങൾ തൊടൂ. 6 തെറ്റിന് ശേഷം വാക്ക് പോകും.",ta:"எழுத்துகளைத் தட்டுங்கள். 6 தவறுகளுக்குப் பிறகு சொல் போய்விடும்.",te:"అక్షరాలు నొక్కండి. 6 తప్పుల తర్వాత పదం పోతుంది.",kn:"ಅಕ್ಷರಗಳನ್ನು ಒತ್ತಿ. 6 ತಪ್ಪುಗಳ ನಂತರ ಪದ ಹೋಗುತ್ತದೆ.",ur:"حروف دبائیں۔ 6 غلطیوں کے بعد لفظ ختم۔"},
+z5_ra_k:{de:"Errate das Wort Buchstabe für Buchstabe",en:"Guess the word letter by letter",hi:"शब्द को अक्षर-अक्षर करके पहचानो",ml:"വാക്ക് അക്ഷരം അക്ഷരമായി ഊഹിക്കൂ",ta:"சொல்லை எழுத்து எழுத்தாக ஊகியுங்கள்",te:"పదాన్ని అక్షరం అక్షరంగా ఊహించండి",kn:"ಪದವನ್ನು ಅಕ್ಷರ ಅಕ್ಷರವಾಗಿ ಊಹಿಸಿ",ur:"لفظ کو حرف بہ حرف پہچانیں"},
+z5_uh_h:{de:"Wie spät ist es?",en:"What time is it?",hi:"कितने बजे हैं?",ml:"സമയം എത്രയായി?",ta:"மணி என்ன?",te:"సమయం ఎంత?",kn:"ಸಮಯ ಎಷ್ಟು?",ur:"کیا وقت ہوا ہے؟"},
+z5_uh_t:{de:"Lies die Uhr und wähle die Uhrzeit, wie man sie im Alltag sagt.",en:"Read the clock and pick the time as people say it in everyday life.",hi:"घड़ी पढ़ें और वह समय चुनें जैसा रोज़ बोला जाता है।",ml:"ക്ലോക്ക് വായിച്ച് ദിവസേന പറയുന്ന പോലെ സമയം തിരഞ്ഞെടുക്കൂ.",ta:"கடிகாரத்தைப் படித்து அன்றாடம் சொல்வது போல் நேரத்தைத் தேர்ந்தெடுங்கள்.",te:"గడియారం చదివి రోజూ చెప్పే విధంగా సమయాన్ని ఎంచుకోండి.",kn:"ಗಡಿಯಾರ ಓದಿ, ದಿನನಿತ್ಯ ಹೇಳುವಂತೆ ಸಮಯ ಆರಿಸಿ.",ur:"گھڑی پڑھیں اور روزمرہ کے انداز میں وقت چنیں۔"},
+z5_uh_k:{de:"Uhr lesen: Viertel nach, halb, Viertel vor",en:"Read the clock: quarter past, half, quarter to",hi:"घड़ी पढ़ना: सवा, साढ़े, पौने",ml:"ക്ലോക്ക് വായന: കാൽ, അര, മുക്കാൽ",ta:"கடிகாரம்: கால், அரை, முக்கால்",te:"గడియారం: పావు, అర, ముప్పావు",kn:"ಗಡಿಯಾರ: ಕಾಲು, ಅರ್ಧ, ಮುಕ್ಕಾಲು",ur:"گھڑی: سوا، ساڑھے، پونے"},
+z5_sp_h:{de:"Schreib-Sprint",en:"Typing sprint",hi:"लिखो-दौड़",ml:"എഴുത്ത് സ്പ്രിന്റ്",ta:"எழுத்து ஓட்டம்",te:"రాత స్ప్రింట్",kn:"ಬರಹ ಓಟ",ur:"لکھائی دوڑ"},
+z5_sp_t:{de:"Schreib das deutsche Wort. Artikel darfst du weglassen. 60 Sekunden!",en:"Type the German word. You may leave out the article. 60 seconds!",hi:"जर्मन शब्द लिखें। आर्टिकल छोड़ सकते हैं। 60 सेकंड!",ml:"ജർമ്മൻ വാക്ക് എഴുതൂ. ആർട്ടിക്കിൾ വിടാം. 60 സെക്കൻഡ്!",ta:"ஜெர்மன் சொல்லை எழுதுங்கள். ஆர்ட்டிகிளை விடலாம். 60 விநாடிகள்!",te:"జర్మన్ పదం రాయండి. ఆర్టికల్ వదిలేయవచ్చు. 60 సెకన్లు!",kn:"ಜರ್ಮನ್ ಪದ ಬರೆಯಿರಿ. ಆರ್ಟಿಕಲ್ ಬಿಡಬಹುದು. 60 ಸೆಕೆಂಡು!",ur:"جرمن لفظ لکھیں۔ آرٹیکل چھوڑ سکتے ہیں۔ 60 سیکنڈ!"},
+z5_sp_k:{de:"60 Sekunden: Wörter tippen, so viele du schaffst",en:"60 seconds: type as many words as you can",hi:"60 सेकंड: जितने हो सकें शब्द लिखें",ml:"60 സെക്കൻഡ്: കഴിയുന്നത്ര വാക്കുകൾ ടൈപ്പ് ചെയ്യൂ",ta:"60 விநாடி: முடிந்தவரை சொற்களை தட்டச்சு செய்யுங்கள்",te:"60 సెకన్లు: వీలైనన్ని పదాలు టైప్ చేయండి",kn:"60 ಸೆಕೆಂಡು: ಸಾಧ್ಯವಾದಷ್ಟು ಪದ ಟೈಪ್ ಮಾಡಿ",ur:"60 سیکنڈ: جتنے ہو سکیں الفاظ لکھیں"},
+z5_so_h:{de:"Sortieren",en:"Sorting",hi:"छाँटो",ml:"തരംതിരിക്കൂ",ta:"வரிசைப்படுத்து",te:"వర్గీకరించండి",kn:"ವಿಂಗಡಿಸಿ",ur:"ترتیب دیں"},
+z5_so_t:{de:"Zu welchem Thema gehört das Wort?",en:"Which topic does the word belong to?",hi:"यह शब्द किस विषय का है?",ml:"ഈ വാക്ക് ഏത് വിഷയത്തിലാണ്?",ta:"இந்தச் சொல் எந்தத் தலைப்பைச் சேர்ந்தது?",te:"ఈ పదం ఏ అంశానికి చెందుతుంది?",kn:"ಈ ಪದ ಯಾವ ವಿಷಯಕ್ಕೆ ಸೇರಿದೆ?",ur:"یہ لفظ کس موضوع کا ہے؟"},
+z5_so_k:{de:"Wörter in zwei Themen sortieren",en:"Sort words into two topics",hi:"शब्दों को दो विषयों में बाँटो",ml:"വാക്കുകൾ രണ്ട് വിഷയങ്ങളായി തിരിക്കൂ",ta:"சொற்களை இரண்டு தலைப்புகளாகப் பிரியுங்கள்",te:"పదాలను రెండు అంశాలుగా విభజించండి",kn:"ಪದಗಳನ್ನು ಎರಡು ವಿಷಯಗಳಾಗಿ ವಿಂಗಡಿಸಿ",ur:"الفاظ کو دو موضوعات میں بانٹیں"},
+z5_ko_h:{de:"Verb-Trainer",en:"Verb trainer",hi:"क्रिया ट्रेनर",ml:"ക്രിയ ട്രെയിനർ",ta:"வினை பயிற்சி",te:"క్రియ ట్రైనర్",kn:"ಕ್ರಿಯಾಪದ ತರಬೇತಿ",ur:"فعل ٹرینر"},
+z5_ko_t:{de:"Welche Form passt zum Pronomen?",en:"Which form fits the pronoun?",hi:"सर्वनाम के साथ कौन-सा रूप सही है?",ml:"സർവ്വനാമത്തിന് ഏത് രൂപമാണ് ചേരുന്നത്?",ta:"பிரதிப்பெயருக்கு எந்த வடிவம் பொருந்தும்?",te:"సర్వనామానికి ఏ రూపం సరిపోతుంది?",kn:"ಸರ್ವನಾಮಕ್ಕೆ ಯಾವ ರೂಪ ಸರಿ?",ur:"ضمیر کے ساتھ کون سی شکل درست ہے؟"},
+z5_ko_k:{de:"ich bin, du bist … wichtige Verben im Präsens",en:"ich bin, du bist … key verbs in the present tense",hi:"ich bin, du bist … वर्तमान काल की ज़रूरी क्रियाएँ",ml:"ich bin, du bist … വർത്തമാനകാലത്തിലെ പ്രധാന ക്രിയകൾ",ta:"ich bin, du bist … நிகழ்காலத்தின் முக்கிய வினைகள்",te:"ich bin, du bist … వర్తమాన కాలంలో ముఖ్య క్రియలు",kn:"ich bin, du bist … ವರ್ತಮಾನ ಕಾಲದ ಮುಖ್ಯ ಕ್ರಿಯಾಪದಗಳು",ur:"ich bin, du bist … حال کے اہم افعال"},
+z5_rekord:{de:"Neuer Rekord",en:"New record",hi:"नया रिकॉर्ड",ml:"പുതിയ റെക്കോർഡ്",ta:"புதிய சாதனை",te:"కొత్త రికార్డు",kn:"ಹೊಸ ದಾಖಲೆ",ur:"نیا ریکارڈ"},
+z5_sdt_h:{de:"Spiel des Tages",en:"Game of the day",hi:"आज का खेल",ml:"ഇന്നത്തെ കളി",ta:"இன்றைய விளையாட்டு",te:"ఈ రోజు ఆట",kn:"ಇಂದಿನ ಆಟ",ur:"آج کا کھیل"},
+z5_sdt_t:{de:"Heute mit Bonus: +50 XP beim ersten Spiel",en:"Bonus today: +50 XP on your first game",hi:"आज बोनस: पहले खेल पर +50 XP",ml:"ഇന്ന് ബോണസ്: ആദ്യ കളിക്ക് +50 XP",ta:"இன்று போனஸ்: முதல் ஆட்டத்திற்கு +50 XP",te:"ఈ రోజు బోనస్: మొదటి ఆటకు +50 XP",kn:"ಇಂದು ಬೋನಸ್: ಮೊದಲ ಆಟಕ್ಕೆ +50 XP",ur:"آج بونس: پہلے کھیل پر +50 XP"},
+z5_bonus:{de:"50 XP Bonus",en:"50 XP bonus",hi:"50 XP बोनस",ml:"50 XP ബോണസ്",ta:"50 XP போனஸ்",te:"50 XP బోనస్",kn:"50 XP ಬೋನಸ್",ur:"50 XP بونس"},
+z5_zuf:{de:"Zufallsspiel",en:"Random game",hi:"कोई भी खेल",ml:"ഏതെങ്കിലും കളി",ta:"சீரற்ற விளையாட்டு",te:"యాదృచ్ఛిక ఆట",kn:"ಯಾದೃಚ್ಛಿಕ ಆಟ",ur:"کوئی بھی کھیل"},
+z5_zuf_t:{de:"Lass dich überraschen",en:"Let yourself be surprised",hi:"सरप्राइज़ के लिए तैयार रहो",ml:"ഒരു സർപ്രൈസ് കാത്തിരിക്കൂ",ta:"ஆச்சரியத்திற்குத் தயாராகுங்கள்",te:"ఆశ్చర్యానికి సిద్ధంగా ఉండండి",kn:"ಅಚ್ಚರಿಗೆ ಸಿದ್ಧರಾಗಿ",ur:"سرپرائز کے لیے تیار رہیں"},
+z5_neu:{de:"NEU",en:"NEW",hi:"नया",ml:"പുതിയത്",ta:"புதிது",te:"కొత్తది",kn:"ಹೊಸದು",ur:"نیا"},
+z5_wb_h:{de:"Wörterbuch & Merkliste",en:"Dictionary & saved words",hi:"शब्दकोश और सेव किए शब्द",ml:"നിഘണ്ടുവും സേവ് ചെയ്ത വാക്കുകളും",ta:"அகராதி & சேமித்த சொற்கள்",te:"నిఘంటువు & సేవ్ చేసిన పదాలు",kn:"ನಿಘಂಟು & ಉಳಿಸಿದ ಪದಗಳು",ur:"لغت اور محفوظ الفاظ"},
+z5_wb_t:{de:"Suche in allen Wörtern der App, merk dir schwere Wörter mit ☆ und füge eigene Wörter hinzu. Alles bleibt auf deinem Gerät.",en:"Search all words in the app, save hard words with ☆ and add your own words. Everything stays on your device.",hi:"ऐप के सभी शब्दों में खोजें, कठिन शब्द ☆ से सेव करें और अपने शब्द जोड़ें। सब कुछ आपके डिवाइस पर रहता है।",ml:"ആപ്പിലെ എല്ലാ വാക്കുകളിലും തിരയൂ, കഠിന വാക്കുകൾ ☆ കൊണ്ട് സേവ് ചെയ്യൂ, സ്വന്തം വാക്കുകൾ ചേർക്കൂ. എല്ലാം നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ.",ta:"செயலியின் எல்லாச் சொற்களிலும் தேடுங்கள், கடினமான சொற்களை ☆ மூலம் சேமியுங்கள், உங்கள் சொற்களைச் சேருங்கள். எல்லாம் உங்கள் சாதனத்திலேயே இருக்கும்.",te:"యాప్‌లోని అన్ని పదాలలో వెతకండి, కష్టమైన పదాలను ☆ తో సేవ్ చేయండి, మీ పదాలు జోడించండి. అన్నీ మీ పరికరంలోనే ఉంటాయి.",kn:"ಆ್ಯಪ್‌ನ ಎಲ್ಲಾ ಪದಗಳಲ್ಲಿ ಹುಡುಕಿ, ಕಷ್ಟದ ಪದಗಳನ್ನು ☆ ಮೂಲಕ ಉಳಿಸಿ, ನಿಮ್ಮ ಪದಗಳನ್ನು ಸೇರಿಸಿ. ಎಲ್ಲವೂ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.",ur:"ایپ کے تمام الفاظ میں تلاش کریں، مشکل الفاظ ☆ سے محفوظ کریں اور اپنے الفاظ شامل کریں۔ سب کچھ آپ کے آلے پر رہتا ہے۔"},
+z5_such:{de:"Wort suchen (Deutsch oder deine Sprache)",en:"Search a word (German or your language)",hi:"शब्द खोजें (जर्मन या आपकी भाषा)",ml:"വാക്ക് തിരയൂ (ജർമ്മൻ അല്ലെങ്കിൽ നിങ്ങളുടെ ഭാഷ)",ta:"சொல் தேடு (ஜெர்மன் அல்லது உங்கள் மொழி)",te:"పదం వెతకండి (జర్మన్ లేదా మీ భాష)",kn:"ಪದ ಹುಡುಕಿ (ಜರ್ಮನ್ ಅಥವಾ ನಿಮ್ಮ ಭಾಷೆ)",ur:"لفظ تلاش کریں (جرمن یا آپ کی زبان)"},
+z5_merk_h:{de:"Meine Merkliste",en:"My saved words",hi:"मेरे सेव किए शब्द",ml:"എന്റെ സേവ് ചെയ്ത വാക്കുകൾ",ta:"என் சேமித்த சொற்கள்",te:"నా సేవ్ చేసిన పదాలు",kn:"ನನ್ನ ಉಳಿಸಿದ ಪದಗಳು",ur:"میرے محفوظ الفاظ"},
+z5_merk_leer:{de:"Noch leer. Tippe bei einem Wort auf ☆, dann landet es hier.",en:"Still empty. Tap ☆ next to a word and it lands here.",hi:"अभी खाली है। किसी शब्द के पास ☆ दबाएँ, वह यहाँ आ जाएगा।",ml:"ഇപ്പോൾ ശൂന്യം. ഒരു വാക്കിനടുത്ത് ☆ തൊട്ടാൽ അത് ഇവിടെ വരും.",ta:"இன்னும் காலியாக உள்ளது. ஒரு சொல்லின் அருகில் ☆ தட்டினால் இங்கே வரும்.",te:"ఇంకా ఖాళీ. ఏదైనా పదం పక్కన ☆ నొక్కితే అది ఇక్కడికి వస్తుంది.",kn:"ಇನ್ನೂ ಖಾಲಿ. ಪದದ ಪಕ್ಕ ☆ ಒತ್ತಿದರೆ ಇಲ್ಲಿ ಬರುತ್ತದೆ.",ur:"ابھی خالی ہے۔ کسی لفظ کے ساتھ ☆ دبائیں، وہ یہاں آ جائے گا۔"},
+z5_ueben:{de:"Merkliste üben",en:"Practise saved words",hi:"सेव किए शब्दों का अभ्यास",ml:"സേവ് ചെയ്ത വാക്കുകൾ പരിശീലിക്കൂ",ta:"சேமித்த சொற்களைப் பயிற்சி செய்",te:"సేవ్ చేసిన పదాలు అభ్యాసం చేయండి",kn:"ಉಳಿಸಿದ ಪದಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ",ur:"محفوظ الفاظ کی مشق"},
+z5_eig_h:{de:"Eigenes Wort hinzufügen",en:"Add your own word",hi:"अपना शब्द जोड़ें",ml:"സ്വന്തം വാക്ക് ചേർക്കൂ",ta:"உங்கள் சொல்லைச் சேர்க்கவும்",te:"మీ పదం జోడించండి",kn:"ನಿಮ್ಮ ಪದ ಸೇರಿಸಿ",ur:"اپنا لفظ شامل کریں"},
+z5_eig_t:{de:"Ein Wort von der Arbeit oder aus dem Alltag, das noch fehlt? Trag es hier ein.",en:"A word from work or daily life that is missing? Add it here.",hi:"काम या रोज़मर्रा का कोई शब्द जो यहाँ नहीं है? यहाँ लिखें।",ml:"ജോലിയിലോ ദിനചര്യയിലോ ഉള്ള, ഇവിടെ ഇല്ലാത്ത വാക്ക്? ഇവിടെ ചേർക്കൂ.",ta:"வேலை அல்லது அன்றாட வாழ்வில் இல்லாத சொல்? இங்கே சேர்க்கவும்.",te:"పనిలో లేదా రోజువారీ జీవితంలో లేని పదం? ఇక్కడ జోడించండి.",kn:"ಕೆಲಸ ಅಥವಾ ದಿನನಿತ್ಯದ ಯಾವುದಾದರೂ ಪದ ಇಲ್ಲವೇ? ಇಲ್ಲಿ ಸೇರಿಸಿ.",ur:"کام یا روزمرہ کا کوئی لفظ جو موجود نہیں؟ یہاں لکھیں۔"},
+z5_eig_de:{de:"Deutsch, z. B. die Spritze",en:"German, e.g. die Spritze",hi:"जर्मन, जैसे die Spritze",ml:"ജർമ്മൻ, ഉദാ. die Spritze",ta:"ஜெர்மன், எ.கா. die Spritze",te:"జర్మన్, ఉదా. die Spritze",kn:"ಜರ್ಮನ್, ಉದಾ. die Spritze",ur:"جرمن، مثلاً die Spritze"},
+z5_eig_tr:{de:"Übersetzung (optional)",en:"Translation (optional)",hi:"अनुवाद (वैकल्पिक)",ml:"വിവർത്തനം (ഐച്ഛികം)",ta:"மொழிபெயர்ப்பு (விருப்பம்)",te:"అనువాదం (ఐచ్ఛికం)",kn:"ಅನುವಾದ (ಐಚ್ಛಿಕ)",ur:"ترجمہ (اختیاری)"},
+z5_eig_ok:{de:"Speichern",en:"Save",hi:"सेव करें",ml:"സേവ് ചെയ്യൂ",ta:"சேமி",te:"సేవ్ చేయండి",kn:"ಉಳಿಸಿ",ur:"محفوظ کریں"},
+z5_nix:{de:"Nichts gefunden.",en:"Nothing found.",hi:"कुछ नहीं मिला।",ml:"ഒന്നും കണ്ടെത്തിയില്ല.",ta:"எதுவும் கிடைக்கவில்லை.",te:"ఏమీ దొరకలేదు.",kn:"ಏನೂ ಸಿಗಲಿಲ್ಲ.",ur:"کچھ نہیں ملا۔"},
+z5_merk:{de:"Merken",en:"Save",hi:"सेव करें",ml:"സേവ് ചെയ്യൂ",ta:"சேமி",te:"సేవ్ చేయండి",kn:"ಉಳಿಸಿ",ur:"محفوظ کریں"},
 lp_finden:{de:"Lernpartner finden",en:"Find study partners",hi:"लर्निंग पार्टनर खोजें",ml:"പഠന പങ്കാളികളെ കണ്ടെത്തൂ",ta:"கற்றல் கூட்டாளிகளைக் கண்டறியுங்கள்",te:"లెర్నింగ్ పార్టనర్లను కనుగొనండి",kn:"ಕಲಿಕೆ ಸಂಗಾತಿಗಳನ್ನು ಹುಡುಕಿ",ur:"لرننگ پارٹنر تلاش کریں"},
 lp_sichtbar:{de:"Für andere sichtbar sein",en:"Be visible to others",hi:"दूसरों को दिखें",ml:"മറ്റുള്ളവർക്ക് കാണാവുന്നതാക്കൂ",ta:"மற்றவர்களுக்குத் தெரியும்படி இருங்கள்",te:"ఇతరులకు కనిపించండి",kn:"ಇತರರಿಗೆ ಕಾಣಿಸಿಕೊಳ್ಳಿ",ur:"دوسروں کو نظر آئیں"},
 lp_sichtbar_t:{de:"Dann sehen andere Lernende deinen Spitznamen, dein Bild, Niveau und Beruf und können dir eine Anfrage schicken. Du kannst das jederzeit wieder ausschalten.",en:"Other learners then see your nickname, picture, level and field and can send you a request. You can turn this off at any time.",hi:"तब दूसरे सीखने वाले आपका उपनाम, चित्र, स्तर और पेशा देखते हैं और आपको अनुरोध भेज सकते हैं। आप इसे कभी भी बंद कर सकते हैं।",ml:"അപ്പോൾ മറ്റ് പഠിതാക്കൾക്ക് നിങ്ങളുടെ വിളിപ്പേര്, ചിത്രം, ലെവൽ, തൊഴിൽ എന്നിവ കാണാം, അഭ്യർത്ഥന അയക്കാം. എപ്പോൾ വേണമെങ്കിലും ഇത് ഓഫാക്കാം.",ta:"அப்போது மற்ற கற்பவர்கள் உங்கள் புனைபெயர், படம், நிலை, தொழில் ஆகியவற்றைப் பார்த்து கோரிக்கை அனுப்பலாம். எப்போது வேண்டுமானாலும் இதை அணைக்கலாம்.",te:"అప్పుడు ఇతర అభ్యాసకులు మీ మారుపేరు, చిత్రం, స్థాయి, వృత్తి చూసి అభ్యర్థన పంపవచ్చు. ఎప్పుడైనా దీన్ని ఆఫ్ చేయవచ్చు.",kn:"ಆಗ ಇತರ ಕಲಿಯುವವರು ನಿಮ್ಮ ಅಡ್ಡಹೆಸರು, ಚಿತ್ರ, ಮಟ್ಟ, ವೃತ್ತಿ ನೋಡಿ ವಿನಂತಿ ಕಳುಹಿಸಬಹುದು. ಯಾವಾಗ ಬೇಕಾದರೂ ಇದನ್ನು ಆಫ್ ಮಾಡಬಹುದು.",ur:"پھر دوسرے سیکھنے والے آپ کا عرفی نام، تصویر، لیول اور پیشہ دیکھ کر آپ کو درخواست بھیج سکتے ہیں۔ آپ اسے کبھی بھی بند کر سکتے ہیں۔"},
@@ -6316,7 +6485,7 @@ function sayDE(text){
 }
 function wortschatz(){
   const modus=sessionStorage.getItem('b2vm')||'karten';
-  const tabs=`<div class="seg" role="tablist">${['karten','quiz','artikel'].map(k=>`<button role="tab" aria-selected="${modus===k}" class="${modus===k?'on':''}" data-vm="${k}">${t('v_'+k)}</button>`).join('')}</div>`;
+  const tabs=`<div class="seg" role="tablist">${['karten','quiz','artikel'].map(k=>`<button role="tab" aria-selected="${modus===k}" class="${modus===k?'on':''}" data-vm="${k}">${t('v_'+k)}</button>`).join('')}</div><p class="z5wbl small"><a href="#woerterbuch">📖 ${tx('z5_wb_h')}</a>${Z5M().length+Z5E().length?' · ⭐ '+(Z5M().length+Z5E().length):''}</p>`;
   const wire=()=>app.querySelectorAll('[data-vm]').forEach(b=>b.addEventListener('click',()=>{try{sessionStorage.setItem('b2vm',b.dataset.vm)}catch(e){}wortschatz()}));
   if(modus==='quiz') return vokQuiz(tabs,wire);
   if(modus==='artikel') return artikelQuiz(tabs,wire);
@@ -6385,7 +6554,7 @@ function wortschatzKarten(tabs,wire){
      <p class="small">${tx('vk_karte').replace('{0}',Math.min(N,N-q.length+1)).replace('{1}',N)}${N-q.length===0&&!fehl.size?' · '+tx('vk_tipp'):''}</p><div class="qbar" style="height:8px;margin:2px 0 10px"><i style="display:block;height:8px;width:${Math.round((N-q.length)/Math.max(1,N)*100)}%"></i></div>
      <div class="flash" id="card" role="button" tabindex="0" aria-label="${t('kartenu')}">${esc(auf?hinten:vorne)}<small>${auf?esc(vorne):esc(t('k_'+v[0]))+' · '+t('stufe')+' '+box+'/4'}</small></div>
      <div class="fbtns${auf?'':' zu'}"><button id="no"${auf?'':' disabled'}>✗ ${t('nochmal')}</button><button class="p" id="yes"${auf?'':' disabled'}>✓ ${t('gewusst')}</button></div>
-     <div class="row" style="margin-top:4px"><button id="say">${t('aussprache')}</button><span class="small" id="sayst"></span></div>
+     <div class="row" style="margin-top:4px"><button id="say">${t('aussprache')}</button><button id="z5mk" aria-pressed="${z5Merkt(i)}">${z5Merkt(i)?'★':'☆'} ${tx('z5_merk')}</button><span class="small" id="sayst"></span></div>
      ${auf?'':`<p class="small">${t('erstum')}</p>`}${foot}</div>`;
     const flip=()=>{auf=!auf;draw()};
     const cd=$('#card');let x0=null,dx=0,zog=false;
@@ -6399,6 +6568,7 @@ function wortschatzKarten(tabs,wire){
     $('#yes').addEventListener('click',()=>{if(!auf){flip();return}const n=Math.min(4,box+1);S.vok[i]=n;S.due[i]=plan(n);try{ton('ok')}catch(e){}punkt();if(!fehl.has(i)) ok1++;q.shift();if(!q.length) fertig=true;auf=false;draw()});
     $('#no').addEventListener('click',()=>{if(!auf){flip();return}try{ton('bad')}catch(e){}S.vok[i]=0;S.due[i]=heute();punkt();fehl.add(i);q.push(q.shift());auf=false;draw()});
     $('#say').addEventListener('click',()=>{if(!sayDE(v[1])) $('#sayst').textContent=t('keintts')});
+    $('#z5mk').addEventListener('click',e=>{e.stopPropagation();const an=z5Merk(i);const b=$('#z5mk');b.textContent=(an?'★ ':'☆ ')+tx('z5_merk');b.setAttribute('aria-pressed',an);try{ton('ok')}catch(_){}});
     }
     app.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{kat=b.dataset.k;try{sessionStorage.setItem('b2kat',kat)}catch(e){};nivPruef();q=runde();auf=false;draw()}));
     app.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{S.richtung=b.dataset.r;save();auf=false;draw()}));wire();
@@ -6796,6 +6966,7 @@ try{hdrAva()}catch(e){}
   else if(b==='einstellungen'){einstellungen();if(id) setTimeout(()=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},60)}
   else if(b==='runde') runde();
   else if(b==='quiz') quizArena(id);
+  else if(b==='woerterbuch') woerterbuch(id);
   else if(b==='dialog'){let sx=id&&/^satz(A1|A2|B1|B2)$/.test(id)?satzSet(id.slice(4)):id==='zahlen'?zahlSet():null;if(sx&&sx.dialog.length<2) sx=null;const o=id&&kursAlle().find(o=>o.x.id===id),hx=id&&!o&&HDLG().find(h=>h.id===id);sx?dialogUeben(sx):hx?dialogUeben(hx):o&&(o.x.dialog||[]).length?dialogUeben(o.x):dialogListe()}
   else if(b==='profil') profil();
   else if(b==='zuhause') zuhause();
