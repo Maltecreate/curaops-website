@@ -54,6 +54,9 @@ a.card.kzcard{display:flex;flex-direction:row;margin-bottom:12px;align-items:cen
 .bhint{font-size:.78em;line-height:1.3;opacity:.8}.bbar{display:block;width:90%;height:6px;border-radius:9px;background:light-dark(#e6e8f2,#2a3160);overflow:hidden}.bbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#ff7a3d);border-radius:9px}.bnum{font-size:.75em;font-weight:700;opacity:.75}
 .badge.geheim{border-style:dashed}
 @media (prefers-reduced-motion:reduce){.kherz,.kwack .kalle,.kwack .kzsvg,.kmoewe{animation:none}}
+.kfisch{position:absolute;left:8%;top:30%;font-size:30px;pointer-events:none;animation:kfisch 1s ease-in forwards}@keyframes kfisch{0%{transform:translate(0,0) rotate(0)}60%{transform:translate(120px,-40px) rotate(200deg)}100%{transform:translate(150px,10px) rotate(360deg) scale(.3);opacity:0}}
+.kdreh{animation:kdreh 4s linear infinite}@keyframes kdreh{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.kfisch,.kdreh{animation:none}}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -4033,6 +4036,10 @@ const KL=[['hut','k',3,KO('hut')],['brille','g',5,KO('brille')],['medaille','h',
  ['suedwester','k',{p:70},'<path d="M38 23 Q42 2 60 2 Q78 2 82 23Z" fill="#ffd21f"/><path d="M27 22 Q60 28 93 22 L88 28 Q60 33 32 28Z" fill="#ffc400"/><path d="M40 18 Q60 23 80 18" stroke="#e0a800" stroke-width="1.5" fill="none"/>','der Südwester'],
  ['kopfhoerer','k',{p:60},'<path d="M34 38 Q32 8 60 8 Q88 8 86 38" stroke="#2a2f4a" stroke-width="4" fill="none"/><rect x="27" y="30" width="11" height="17" rx="5" fill="#5b6ef5"/><rect x="82" y="30" width="11" height="17" rx="5" fill="#5b6ef5"/>','die Kopfhörer'],
  ['rettungsring','b',{p:90},'<circle cx="60" cy="84" r="19" fill="none" stroke="#fff" stroke-width="8"/><circle cx="60" cy="84" r="19" fill="none" stroke="#e5484d" stroke-width="8" stroke-dasharray="14.9 14.9"/>','der Rettungsring'],
+ ['friesennerz','b',{p:80},'<path d="M21 95 Q18 68 38 61 Q60 70 82 61 Q102 68 99 95 Q60 105 21 95Z" fill="#ffc400"/><path d="M60 70 v32" stroke="#e0a800" stroke-width="2"/><circle cx="56" cy="78" r="1.8" fill="#b37f00"/><circle cx="56" cy="88" r="1.8" fill="#b37f00"/><path d="M38 61 Q48 72 60 70 Q72 72 82 61" stroke="#e0a800" stroke-width="3" fill="none"/>','der Friesennerz'],
+ ['ringelshirt','b',{p:50},'<clipPath id="kring"><path d="M21 95 Q18 68 38 62 Q60 71 82 62 Q102 68 99 95 Q60 105 21 95Z"/></clipPath><g clip-path="url(#kring)"><rect x="15" y="58" width="90" height="50" fill="#fff"/><path d="M15 70 h90 M15 80 h90 M15 90 h90 M15 100 h90" stroke="#2b6cb0" stroke-width="5"/></g>','das Ringelshirt'],
+ ['pudelmuetze','k',{p:35},'<path d="M35 24 Q36 2 60 2 Q84 2 85 24Z" fill="#5b6ef5"/><rect x="33" y="19" width="54" height="8" rx="4" fill="#3b4bd0"/><path d="M42 12 h36 M39 18 h42" stroke="#fff" stroke-width="2" opacity=".5"/><circle cx="60" cy="1" r="6" fill="#fff"/>','die Pudelmütze'],
+ ['taucherbrille','g',{p:40},'<rect x="37" y="26" width="46" height="19" rx="9" fill="rgba(140,220,255,.45)" stroke="#ff7a3d" stroke-width="3"/><path d="M60 26 v19" stroke="#ff7a3d" stroke-width="2"/><path d="M37 35 h-6 M83 35 h6" stroke="#2a2f4a" stroke-width="3"/>','die Taucherbrille'],
  ['kasack','b','b1','<path d="M21 95 Q18 68 38 61 L60 75 L82 61 Q102 68 99 95 Q60 105 21 95Z" fill="#26a69a"/><path d="M38 61 L60 75 L82 61" stroke="#1d8278" stroke-width="2" fill="none"/><rect x="69" y="80" width="13" height="9" rx="2" fill="#1d8278"/><path d="M73 77 v6" stroke="#fff" stroke-width="1.8"/>','der Kasack'],
  ['kittel','b','b1','<path d="M21 95 Q18 68 38 61 L60 80 L82 61 Q102 68 99 95 Q60 105 21 95Z" fill="#fbfdff" stroke="#c9d3e0" stroke-width="1.5"/><path d="M38 61 L52 86 M82 61 L68 86" stroke="#c9d3e0" stroke-width="2"/><circle cx="60" cy="88" r="1.6" fill="#9aa8bb"/><circle cx="60" cy="95" r="1.6" fill="#9aa8bb"/>','der Arztkittel'],
  ['bauhelm','k','b1','<path d="M34 24 Q34 4 60 4 Q86 4 86 24Z" fill="#ffc400"/><rect x="28" y="22" width="64" height="6" rx="3" fill="#e0a800"/><path d="M60 5 v17" stroke="#e0a800" stroke-width="3"/>','der Bauhelm'],
@@ -4045,8 +4052,21 @@ const KDEKO=[['moewen',{p:30},60,20,'<path d="M0 8 Q7 0 14 8 Q21 0 28 8" stroke=
  ['schneemann',{p:60},28,48,'<circle cx="14" cy="35" r="12" fill="#fff" stroke="#cfe0ee"/><circle cx="14" cy="16" r="8.5" fill="#fff" stroke="#cfe0ee"/><circle cx="11" cy="14" r="1.3" fill="#222"/><circle cx="17" cy="14" r="1.3" fill="#222"/><path d="M14 17 l7 2 l-7 1Z" fill="#ff7a3d"/><path d="M5 9 h18 v-3 h-3 v-7 h-12 v7 h-3Z" fill="#222"/>','der Schneemann'],
  ['strandkorb',{p:80},48,52,'<path d="M2 52 L2 16 Q24 -2 46 16 L46 52Z" fill="#f2e2b8" stroke="#c9a96a" stroke-width="2"/><path d="M7 22 Q24 10 41 22 L41 38 L7 38Z" fill="#2b6cb0"/><path d="M7 27 h34 M7 32 h34" stroke="#fff" stroke-width="2"/><rect x="0" y="38" width="48" height="14" fill="#e8d3a0" stroke="#c9a96a" stroke-width="2"/>','der Strandkorb'],
  ['leuchtturm',{p:120},60,96,'<path d="M0 96 Q12 78 28 80 Q46 76 60 96Z" fill="#6b7a8c"/><path d="M20 82 L24 22 L38 22 L42 82Z" fill="#fff"/><path d="M22 58 L40 58 L41 68 L21 68Z M23 36 L39 36 L39.5 46 L22.5 46Z" fill="#e5484d"/><rect x="22" y="10" width="18" height="12" fill="#ffd21f"/><path d="M19 10 L31 0 L43 10Z" fill="#e5484d"/>','der Leuchtturm'],
+ ['krabbe',{p:20},26,16,'<ellipse cx="13" cy="10" rx="8" ry="5.5" fill="#e5484d"/><path d="M5 9 l-4 -5 M21 9 l4 -5 M7 14 l-3 3 M19 14 l3 3" stroke="#c9343a" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="5" r="1.6" fill="#222"/><circle cx="16" cy="5" r="1.6" fill="#222"/>','die Krabbe'],
+ ['sandburg',{p:35},34,26,'<path d="M2 26 L2 12 L8 12 L8 8 L12 8 L12 12 L22 12 L22 8 L26 8 L26 12 L32 12 L32 26Z" fill="#e8c77a"/><path d="M12 12 L12 2 L22 2 L22 12" fill="#dcb35f"/><path d="M17 2 v-6" stroke="#555" stroke-width="1.5"/><path d="M17 -6 l7 2 l-7 2Z" fill="#e5484d"/><path d="M14 26 v-7 q3 -3 6 0 v7" fill="#b9934a"/>','die Sandburg'],
+ ['laterne',{p:45},16,44,'<path d="M8 44 v-24" stroke="#444" stroke-width="2.5"/><rect x="1" y="8" width="14" height="14" rx="2" fill="#ffe680" stroke="#444" stroke-width="2"/><path d="M0 8 L8 1 L16 8Z" fill="#444"/>','die Laterne'],
+ ['boot',{p:70},58,30,'<path d="M2 16 L56 16 L48 28 L10 28Z" fill="#c0392b"/><path d="M28 16 V0" stroke="#5a3d1e" stroke-width="2"/><path d="M29 1 L45 14 L29 14Z" fill="#fff"/><path d="M6 20 h46" stroke="#fff" stroke-width="1.5" opacity=".6"/>','das Fischerboot'],
+ ['windrad',{p:90},40,86,'<path d="M18 86 L20 20 L22 86Z" fill="#fff" stroke="#cfd8e3"/><g class="kdreh" style="transform-origin:20px 20px"><path d="M20 20 L18 -4 L22 -4Z M20 20 L41 32 L39 35Z M20 20 L-1 32 L1 35Z" fill="#fff" stroke="#cfd8e3"/></g><circle cx="20" cy="20" r="2.6" fill="#9aa8bb"/>','das Windrad'],
+ ['wal',{p:150},56,26,'<path d="M2 26 Q6 8 28 8 Q48 8 54 26Z" fill="#2c4a7a"/><circle cx="18" cy="17" r="1.8" fill="#fff"/><path d="M30 8 q-2 -6 -6 -8 M30 8 q2 -6 6 -8 M30 8 v-7" stroke="#bfe6ff" stroke-width="2" fill="none" stroke-linecap="round"/>','der Wal'],
+ ['regenbogen',{p:100},120,62,'<path d="M6 62 A54 54 0 0 1 114 62" stroke="#ff5c5c" stroke-width="6" fill="none" opacity=".75"/><path d="M12 62 A48 48 0 0 1 108 62" stroke="#ffd21f" stroke-width="6" fill="none" opacity=".75"/><path d="M18 62 A42 42 0 0 1 102 62" stroke="#2fbf71" stroke-width="6" fill="none" opacity=".75"/><path d="M24 62 A36 36 0 0 1 96 62" stroke="#5b6ef5" stroke-width="6" fill="none" opacity=".75"/>','der Regenbogen'],
+ ['schatz',{s:7},30,24,'<rect x="1" y="9" width="28" height="15" rx="2" fill="#8b5a2b"/><path d="M1 10 Q15 -2 29 10Z" fill="#a0692f"/><rect x="1" y="9" width="28" height="3" fill="#ffc14d"/><rect x="12" y="11" width="6" height="7" rx="1" fill="#ffc14d"/><circle cx="8" cy="5" r="1.5" fill="#fff8d6"/><circle cx="22" cy="4" r="1.2" fill="#fff8d6"/>','die Schatzkiste'],
+ ['tannenbaum','x',36,60,'<path d="M18 0 L34 26 L26 26 L36 44 L0 44 L10 26 L2 26Z" fill="#1f8a4c"/><rect x="14" y="44" width="8" height="14" fill="#7a4b1e"/><circle cx="12" cy="34" r="2.2" fill="#e5484d"/><circle cx="24" cy="22" r="2.2" fill="#ffd21f"/><circle cx="20" cy="38" r="2.2" fill="#5b6ef5"/><path d="M18 -6 l2 4 4 .5 -3 3 .8 4 -3.8 -2 -3.8 2 .8 -4 -3 -3 4 -.5Z" fill="#ffd21f"/>','der Weihnachtsbaum'],
+ ['lotte',10,64,60,'LOTTE','die Robbe Lotte'],
  ['iglu',6,68,36,'<path d="M0 36 Q0 0 34 0 Q68 0 68 36Z" fill="#f4fbff" stroke="#bcd6ea" stroke-width="2"/><path d="M24 36 Q24 21 34 21 Q44 21 44 36Z" fill="#7fa6c4"/><path d="M8 18 h52 M3 28 h62 M20 9 h28" stroke="#bcd6ea" stroke-width="1.5"/>','das Iglu']];
 const KNAME=it=>it[4]||tx('o_'+it[0]);
+const LOTTE=()=>KALLE('jubel','').replace('<svg class="kalle" viewBox="0 0 120 112" aria-hidden="true">','<svg width="64" height="60" viewBox="0 0 120 112">').split('#9db0c4').join('#c6b6d8').split('#8296ab').join('#ad9bc4').replace('</svg>','<path d="M70 18 L82 10 L82 26Z M70 18 L58 10 L58 26Z" fill="#ff5c8a"/><circle cx="70" cy="18" r="3.5" fill="#e0457a"/></svg>');
+const DSVG=it=>it[4]==='LOTTE'?LOTTE():it[4];
+function KDFREI(it){const c=it[1];if(typeof c==='number') return LVL(S.xp||0)>=c;if(c==='x') return XMAS();if(c&&c.s) return (S.maxserie||0)>=c.s;return S.kb.includes(it[0])}
 function KINIT(){gInit();if(!S.kw||typeof S.kw!=='object'||Array.isArray(S.kw)){S.kw={k:'',g:'',h:'',b:''};const o=KL.find(x=>x[0]===S.outfit);if(o) S.kw[o[1]]=o[0]}
  if(!Array.isArray(S.kb)) S.kb=[];if(!Array.isArray(S.kd)) S.kd=[];if(typeof S.kst!=='number'||!isFinite(S.kst)) S.kst=0;if(typeof S.kpetN!=='number') S.kpetN=0}
 const KSTERNE=()=>{KINIT();return Math.max(0,Math.floor((S.xp||0)/10)-S.kst)};
@@ -4072,17 +4092,17 @@ function kReakt(a){if(a==='ok'){KFEHL=0;const h=new Date().getHours();if((h>=22|
  if(a!=='bad') return;KFEHL++;const j=Date.now();if(KFEHL>=2&&j-KTL>40000){KTL=j;KFEHL=0;try{toast(`<span class="ktoast">${KALLE('')}<span>${tx('kt_'+(1+Math.floor(j/1000)%3))}</span></span>`)}catch(e){}}}
 const KFW=()=>Math.min(175,120+LVL(S.xp||0)*5);
 function kSzene(teilen){KINIT();const KM=teilen&&KMOOD()==='traurig'?'jubel':KMOOD();const h=new Date().getHours(),nacht=h>=20||h<6,FW=KFW(),ry=Math.round(FW*.22),cx=180,cy=184,hat=k=>S.kd.includes(k)&&(KDEKO.find(x=>x[0]===k));
- const d=(k,x,y)=>{const it=hat(k);return it?`<g transform="translate(${Math.round(x)} ${Math.round(y)})">${it[4]}</g>`:''};
+ const d=(k,x,y)=>{const it=hat(k);return it&&KDFREI(it)?`<g transform="translate(${Math.round(x)} ${Math.round(y)})">${DSVG(it)}</g>`:''};
  const st=nacht?[[30,20],[80,44],[120,16],[200,30],[250,12],[330,36],[160,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join(''):'';
  return `<svg ${teilen?'xmlns="http://www.w3.org/2000/svg" width="720" height="480" ':'class="kzsvg" '}viewBox="0 0 360 240" role="img" aria-label="Kalle"><defs><linearGradient id="kzh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${nacht?'#1b2470':'#8fd3ff'}"/><stop offset="1" stop-color="${nacht?'#4152b8':'#e6f6ff'}"/></linearGradient></defs>
   <rect width="360" height="125" fill="url(#kzh)"/>${st}<circle cx="52" cy="40" r="16" fill="${nacht?'#f4f1c9':'#ffd21f'}"/>${nacht?'<circle cx="59" cy="35" r="14" fill="#2a3a9a"/>':''}
   ${hat('moewen')&&!nacht?`<g class="kmoewe">${d('moewen',110,40)}</g>`:''}
-  <rect y="120" width="360" height="120" fill="${nacht?'#1f5f96':'#3aa0d8'}"/><path d="M0 140 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 M0 215 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>
+  ${d('regenbogen',150,60)}<rect y="120" width="360" height="120" fill="${nacht?'#1f5f96':'#3aa0d8'}"/>${d('boot',14,96)}${d('wal',84,104)}${d('windrad',226,36)}<path d="M0 140 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 M0 215 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>
   ${d('leuchtturm',268,52)}${hat('leuchtturm')&&nacht?'<path d="M308 68 L360 52 L360 86Z" fill="#ffe680" opacity=".45"/>':''}
   <ellipse cx="${cx}" cy="${cy+7}" rx="${FW}" ry="${ry}" fill="#9cc9e4"/><ellipse cx="${cx}" cy="${cy}" rx="${FW}" ry="${ry}" fill="#f4fbff"/>
-  ${d('iglu',cx-FW*.78,cy-ry*.55-34)}${d('fahne',cx-FW*.42,cy-ry*.5-48)}${d('strandkorb',cx-FW*.9,cy-50)}${d('schneemann',cx+FW*.6,cy-ry*.3-46)}
+  ${d('iglu',cx-FW*.78,cy-ry*.55-34)}${d('tannenbaum',cx-FW*.97,cy-ry*.75-58)}${d('fahne',cx-FW*.42,cy-ry*.5-48)}${d('laterne',cx+FW*.4,cy-ry*.6-42)}${d('strandkorb',cx-FW*.9,cy-50)}${d('schneemann',cx+FW*.6,cy-ry*.3-46)}
   ${KALLE(KM).replace('<svg class="kalle"',`<svg x="${cx-55}" y="${cy-96}" width="110" height="103"`)}
-  ${d('fischeimer',cx+48,cy-16)}</svg>`}
+  ${d('lotte',cx+FW*.48,cy-50)}${d('fischeimer',cx+48,cy-16)}${d('sandburg',cx-FW*.62,cy-20+ry*.1)}${d('krabbe',cx-FW*.28,cy+ry*.45-12)}${d('schatz',cx-80,cy+ry*.35-14)}${hat('laterne')&&nacht?`<circle cx="${Math.round(cx+FW*.4+8)}" cy="${Math.round(cy-ry*.6-27)}" r="16" fill="#ffe680" opacity=".35"/>`:''}</svg>`}
 function kTeilen(){const svg=kSzene(true),img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1080;const g=c.getContext('2d');
   const gr=g.createLinearGradient(0,0,0,1080);gr.addColorStop(0,'#1b2470');gr.addColorStop(1,'#5b6ef5');g.fillStyle=gr;g.fillRect(0,0,1080,1080);
   g.fillStyle='#fff';g.textAlign='center';g.font='bold 64px sans-serif';g.fillText((S.name?S.name+' & ':'')+'Kalle',540,120);
@@ -4094,30 +4114,35 @@ function kTeilen(){const svg=kSzene(true),img=new Image();img.onload=()=>{const 
    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kalle.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('📥 kalle.png')},'image/png')};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 function kKauf(id,deko){KINIT();const L=deko?KDEKO:KL,it=L.find(x=>x[0]===id);if(!it) return;const c=deko?it[1]:it[2],name=deko?it[5]:KNAME(it);try{sayDE(name)}catch(e){}
- if(c&&typeof c==='object'&&!S.kb.includes(id)){const st=KSTERNE();if(st<c.p){toast(tx('kz_fehlt').replace('{0}',c.p-st));return}
+ if(c&&typeof c==='object'&&!c.s&&!S.kb.includes(id)){const st=KSTERNE();if(st<c.p){toast(tx('kz_fehlt').replace('{0}',c.p-st));return}
   if(!confirm(tx('kz_kauf').replace('{0}',name).replace('{1}',c.p))) return;S.kst+=c.p;S.kb.push(id);try{ton('feier')}catch(e){}if(deko) S.kd.push(id);else S.kw[it[1]]=id;save();try{badgeCheck()}catch(e){}return zuhause()}
- const frei=deko?(typeof c==='number'?LVL(S.xp||0)>=c:S.kb.includes(id)):KFREI(it);
- if(!frei){toast('🔒 '+(c==='b1'?tx('kz_b1'):c==='b2'?tx('kz_b2'):c==='p10'?tx('o_perf').replace('{0}',(S.perf||0)+'/10'):tx('lv')+' '+c));return}
+ const frei=deko?KDFREI(it):KFREI(it);
+ if(!frei){toast('🔒 '+(c&&c.s?'🔥 '+(S.maxserie||0)+'/'+c.s:c==='b1'?tx('kz_b1'):c==='b2'?tx('kz_b2'):c==='p10'?tx('o_perf').replace('{0}',(S.perf||0)+'/10'):tx('lv')+' '+c));return}
  if(deko){S.kd=S.kd.includes(id)?S.kd.filter(x=>x!==id):[...S.kd,id]}else{S.kw[it[1]]=S.kw[it[1]]===id?'':id;S.outfit=S.kw.k||S.kw.g||S.kw.h||''}
  save();zuhause()}
 function zuhause(){KINIT();const y=scrollY,st=KSTERNE(),Lv=LVL(S.xp||0);
  const kb=(it)=>{const c=it[2],f=KFREI(it),an=Object.values(S.kw).includes(it[0]);if(c==='x'&&!f) return '';const preis=c&&typeof c==='object'&&!f;
   return `<button type="button" class="obtn${an?' sel':''}" data-kk="${it[0]}"${!f&&!preis?' aria-disabled="true"':''}>${KALLE('',it[0])}<span lang="${it[4]?'de':''}">${esc(KNAME(it))}</span><span class="small">${an?'✓':preis?'⭐ '+c.p:f?'':'🔒 '+(c==='b1'?tx('kz_b1'):c==='b2'?tx('kz_b2'):c==='p10'?(S.perf||0)+'/10 ★★★':tx('lv')+' '+c)}</span></button>`};
- const db=it=>{const c=it[1],f=typeof c==='number'?Lv>=c:S.kb.includes(it[0]),an=S.kd.includes(it[0]);
-  return `<button type="button" class="obtn${an?' sel':''}" data-kd="${it[0]}"><svg class="kdprev" viewBox="-6 -6 ${it[2]+12} ${it[3]+12}" aria-hidden="true"><rect x="-6" y="-6" width="${it[2]+12}" height="${it[3]+12}" rx="8" fill="#3aa0d8"/>${it[4]}</svg><span lang="de">${esc(it[5])}</span><span class="small">${an?'✓':f?'':typeof c==='number'?'🔒 '+tx('lv')+' '+c:'⭐ '+c.p}</span></button>`};
+ const db=it=>{const c=it[1],f=KDFREI(it),an=S.kd.includes(it[0]);if(c==='x'&&!f) return '';
+  return `<button type="button" class="obtn${an?' sel':''}" data-kd="${it[0]}"><svg class="kdprev" viewBox="-6 -6 ${it[2]+12} ${it[3]+12}" aria-hidden="true"><rect x="-6" y="-6" width="${it[2]+12}" height="${it[3]+12}" rx="8" fill="#3aa0d8"/>${DSVG(it)}</svg><span lang="de">${esc(it[5])}</span><span class="small">${an?'✓':f?'':typeof c==='number'?'🔒 '+tx('lv')+' '+c:c&&c.s?'🔒 🔥 '+(S.maxserie||0)+'/'+c.s:'⭐ '+c.p}</span></button>`};
  const beruf=KL.filter(x=>x[2]==='b1'||x[2]==='b2'),rest=KL.filter(x=>!beruf.includes(x));
  app.innerHTML=`<div class="wrap"><p><a href="#profil">${t('zurueck')}</a></p><h2>🏠 ${tx('kz_h')}</h2>
   <div class="card kzbox"><div class="kzst" title="${esc(tx('kz_st_t'))}">⭐ <b>${st}</b> ${tx('kz_st')}</div>
    <button type="button" class="kzpet" data-kpet aria-label="${tx('kz_pet')}">${kSzene()}</button>
    <div class="kzbub">${KBUB((S.days||{})[heute()]||0)}</div>
-   <div class="dlbar"><button type="button" class="mini pbtn" data-kpet2>💛 ${tx('kz_pet')}</button><button type="button" class="mini pbtn" id="kzteil">📤 ${tx('kz_teilen')}</button></div>
+   <div class="dlbar"><button type="button" class="mini pbtn" data-kpet2>💛 ${tx('kz_pet')}</button><button type="button" class="mini pbtn" id="kzfisch">🐟 ${tx('kf_btn')} · 3 ⭐</button><button type="button" class="mini pbtn" id="kzteil">📤 ${tx('kz_teilen')}</button></div>
    <p class="small">${tx('kz_scholle').replace('{0}',Lv)} ${tx('kz_st_t')}</p></div>
   <div class="card" style="margin-top:12px"><h3>👔 ${tx('kz_schrank')}</h3><div class="oscr">${rest.map(kb).join('')}</div></div>
   <div class="card" style="margin-top:12px"><h3>🩺 ${tx('kz_beruf')}</h3><p class="small">${tx('kz_beruf_t')}</p><div class="oscr">${beruf.map(kb).join('')}</div></div>
   <div class="card" style="margin-top:12px"><h3>🏝️ ${tx('kz_deko')}</h3><div class="oscr">${KDEKO.map(db).join('')}</div></div></div>`;
  app.querySelectorAll('[data-kk]').forEach(b=>b.addEventListener('click',()=>kKauf(b.dataset.kk,false)));
  app.querySelectorAll('[data-kd]').forEach(b=>b.addEventListener('click',()=>kKauf(b.dataset.kd,true)));
- $('[data-kpet2]').addEventListener('click',()=>kStreicheln(app.querySelector('.kzpet')));$('#kzteil').addEventListener('click',kTeilen);scrollTo(0,y)}
+ $('[data-kpet2]').addEventListener('click',()=>kStreicheln(app.querySelector('.kzpet')));$('#kzteil').addEventListener('click',kTeilen);$('#kzfisch').addEventListener('click',kFuettern);scrollTo(0,y)}
+function kFuettern(){KINIT();if(!S.kfd||S.kfd.d!==heute()) S.kfd={d:heute(),n:0};if(S.kfd.n>=3){toast('😴 '+tx('kf_satt'));return}
+ const st=KSTERNE();if(st<3){toast(tx('kz_fehlt').replace('{0}',3-st));return}
+ S.kst+=3;S.kfd.n++;S.kfN=(S.kfN||0)+1;save();const b=app.querySelector('.kzpet');
+ const fi=document.createElement('span');fi.className='kfisch';fi.textContent='🐟';b.appendChild(fi);setTimeout(()=>fi.remove(),1000);
+ setTimeout(()=>{kStreicheln(b);const bub=app.querySelector('.kzbub');if(bub) bub.textContent=tx('kf_ok');const c=app.querySelector('.kzst b');if(c) c.textContent=KSTERNE()},700)}
 BADGES.push(...[["b16", "🦉", {"de": ["Nachteule", "Lerne nach 22 Uhr."], "en": ["Night owl", "Learn after 10 pm."], "hi": ["रात का उल्लू", "रात 10 बजे के बाद सीखें।"], "ml": ["രാത്രി മൂങ്ങ", "രാത്രി 10 മണിക്ക് ശേഷം പഠിക്കൂ."], "ta": ["இரவு ஆந்தை", "இரவு 10 மணிக்குப் பிறகு கற்றுக்கொள்ளுங்கள்."], "te": ["రాత్రి గుడ్లగూబ", "రాత్రి 10 తర్వాత నేర్చుకోండి."], "kn": ["ರಾತ್ರಿ ಗೂಬೆ", "ರಾತ್ರಿ 10 ರ ನಂತರ ಕಲಿಯಿರಿ."], "ur": ["رات کا الو", "رات 10 بجے کے بعد سیکھیں۔"]}], ["b17", "🌅", {"de": ["Frühaufsteher", "Lerne vor 7 Uhr morgens."], "en": ["Early bird", "Learn before 7 am."], "hi": ["जल्दी उठने वाले", "सुबह 7 बजे से पहले सीखें।"], "ml": ["നേരത്തെ എഴുന്നേൽക്കുന്നവർ", "രാവിലെ 7 മണിക്ക് മുമ്പ് പഠിക്കൂ."], "ta": ["அதிகாலை எழுபவர்", "காலை 7 மணிக்கு முன் கற்றுக்கொள்ளுங்கள்."], "te": ["తొందరగా లేచేవారు", "ఉదయం 7 కి ముందు నేర్చుకోండి."], "kn": ["ಬೇಗ ಏಳುವವರು", "ಬೆಳಿಗ್ಗೆ 7 ರ ಮೊದಲು ಕಲಿಯಿರಿ."], "ur": ["جلدی اٹھنے والے", "صبح 7 بجے سے پہلے سیکھیں۔"]}], ["b18", "💛", {"de": ["Robbenfreund", "Streichle Kalle 10 Mal."], "en": ["Seal friend", "Pet Kalle 10 times."], "hi": ["सील का दोस्त", "काले को 10 बार सहलाएँ।"], "ml": ["സീലിന്റെ കൂട്ടുകാരൻ", "കാലെയെ 10 തവണ തലോടൂ."], "ta": ["சீலின் நண்பர்", "காலேவை 10 முறை தடவுங்கள்."], "te": ["సీల్ స్నేహితులు", "కాలేని 10 సార్లు నిమరండి."], "kn": ["ಸೀಲ್ ಸ್ನೇಹಿತ", "ಕಾಲೆಯನ್ನು 10 ಬಾರಿ ಸವರಿ."], "ur": ["سیل کا دوست", "کالے کو 10 بار سہلائیں۔"]}], ["b19", "👗", {"de": ["Modeprofi", "Kaufe 3 Sachen für Kalle."], "en": ["Fashion pro", "Buy 3 things for Kalle."], "hi": ["फ़ैशन प्रो", "काले के लिए 3 चीज़ें खरीदें।"], "ml": ["ഫാഷൻ പ്രോ", "കാലെയ്ക്ക് 3 സാധനങ്ങൾ വാങ്ങൂ."], "ta": ["ஃபேஷன் நிபுணர்", "காலேவுக்கு 3 பொருட்கள் வாங்குங்கள்."], "te": ["ఫ్యాషన్ ప్రో", "కాలే కోసం 3 వస్తువులు కొనండి."], "kn": ["ಫ್ಯಾಷನ್ ಪ್ರೊ", "ಕಾಲೆಗೆ 3 ವಸ್ತುಗಳನ್ನು ಖರೀದಿಸಿ."], "ur": ["فیشن پرو", "کالے کے لیے 3 چیزیں خریدیں۔"]}]]);
 const KGEHEIM=['b16','b17','b18','b19'];
 const _badgeHat1=badgeHat;badgeHat=function(id){const x={b16:!!S.eule,b17:!!S.frueh,b18:(S.kpetN||0)>=10,b19:Array.isArray(S.kb)&&S.kb.length>=3};return id in x?x[id]:_badgeHat1(id)};
@@ -4680,6 +4705,9 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+kf_btn:{de:"Fisch geben",en:"Give a fish",hi:"मछली दें",ml:"മീൻ കൊടുക്കൂ",ta:"மீன் கொடுங்கள்",te:"చేప ఇవ్వండి",kn:"ಮೀನು ಕೊಡಿ",ur:"مچھلی دیں"},
+kf_ok:{de:"Mmmh, lecker! Danke!",en:"Mmm, yummy! Thank you!",hi:"म्म्म, स्वादिष्ट! धन्यवाद!",ml:"ംം, രുചിയുണ്ട്! നന്ദി!",ta:"ம்ம்ம், சுவையாக இருக்கிறது! நன்றி!",te:"మ్మ్, రుచిగా ఉంది! ధన్యవాదాలు!",kn:"ಮ್ಮ್, ರುಚಿಯಾಗಿದೆ! ಧನ್ಯವಾದ!",ur:"مم، مزیدار! شکریہ!"},
+kf_satt:{de:"Kalle ist satt. Morgen gern wieder!",en:"Kalle is full. Again tomorrow!",hi:"काले का पेट भर गया। कल फिर!",ml:"കാലെയുടെ വയർ നിറഞ്ഞു. നാളെ വീണ്ടും!",ta:"காலேவுக்கு வயிறு நிறைந்தது. நாளை மீண்டும்!",te:"కాలే కడుపు నిండింది. రేపు మళ్ళీ!",kn:"ಕಾಲೆಯ ಹೊಟ್ಟೆ ತುಂಬಿದೆ. ನಾಳೆ ಮತ್ತೆ!",ur:"کالے کا پیٹ بھر گیا۔ کل پھر!"},
 kz_h:{de:"Kalles Zuhause",en:"Kalle's home",hi:"काले का घर",ml:"കാലെയുടെ വീട്",ta:"காலேவின் வீடு",te:"కాలే ఇల్లు",kn:"ಕಾಲೆಯ ಮನೆ",ur:"کالے کا گھر"},
 kz_pk:{de:"Streicheln, einkleiden, Deko kaufen",en:"Pet, dress up, buy decorations",hi:"सहलाएँ, कपड़े पहनाएँ, सजावट खरीदें",ml:"തലോടൂ, വസ്ത്രം ധരിപ്പിക്കൂ, അലങ്കാരം വാങ്ങൂ",ta:"தடவுங்கள், உடை அணிவியுங்கள், அலங்காரம் வாங்குங்கள்",te:"నిమరండి, బట్టలు వేయండి, అలంకరణ కొనండి",kn:"ಸವರಿ, ಬಟ್ಟೆ ತೊಡಿಸಿ, ಅಲಂಕಾರ ಖರೀದಿಸಿ",ur:"سہلائیں، کپڑے پہنائیں، سجاوٹ خریدیں"},
 kz_pet:{de:"Kalle streicheln",en:"Pet Kalle",hi:"काले को सहलाएँ",ml:"കാലെയെ തലോടൂ",ta:"காலேவைத் தடவுங்கள்",te:"కాలేని నిమరండి",kn:"ಕಾಲೆಯನ್ನು ಸವರಿ",ur:"کالے کو سہلائیں"},
