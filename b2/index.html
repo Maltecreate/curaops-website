@@ -65,7 +65,7 @@ nav a.on{background:var(--acc);color:#14183a}
 #tabs{display:none}
 @media(max-width:700px){
  #nav{display:none}
- #tabs{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--main);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ #tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--main);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
  #tabs a{color:var(--on);text-decoration:none;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:48px;border-radius:10px}
  #tabs a svg{width:22px;height:22px}
  #tabs a span{font-size:11.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
@@ -354,22 +354,31 @@ button.qmode{width:100%;text-align:left;font:inherit;cursor:pointer}
 @media (max-width:599px){.hchip{display:flex;min-height:40px;padding:0 8px;font-size:13px;gap:4px}.brand .lang{max-width:96px;padding:4px 4px}.brand{gap:6px;padding-left:12px;padding-right:12px}}
 @media (max-width:389px){.logo{font-size:0;gap:0}.logo b{font-size:20px}.hchip .hcs{display:none}}
 .hchip{flex:none}.hchip span{white-space:nowrap}
+.burger{border:0;cursor:pointer;font:inherit;font-size:22px;flex:none}.hgear{flex:none}
+@media (max-width:599px){.brand .lang,.hgear{display:none}.hchip{margin-left:auto}}
+#mdim{position:fixed;inset:0;background:rgba(5,8,30,.55);z-index:30}#menu{position:fixed;top:0;bottom:0;left:0;width:min(320px,86vw);z-index:31;background:var(--card,#fff);color:var(--ink);overflow-y:auto;padding:12px 12px calc(16px + env(safe-area-inset-bottom));box-shadow:8px 0 30px rgba(0,0,0,.35);animation:mIn .18s ease-out}
+@keyframes mIn{from{transform:translateX(-100%)}to{transform:none}}#menu[hidden],#mdim[hidden]{display:none}
+.mhead{display:flex;align-items:center;justify-content:space-between;font-size:18px;padding:4px 4px 10px}.mhead .gear{background:rgba(127,127,160,.18);color:inherit;border:0;font-size:18px;cursor:pointer}
+#mlist a{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:12px;color:inherit;text-decoration:none;font-weight:600;min-height:44px}#mlist a .mi{width:26px;text-align:center;font-size:20px;flex:none}#mlist a.on{background:var(--gacc,#f5a524);color:#14183a}
+#mlist a:hover{background:rgba(127,127,160,.14)}#mlist hr{border:0;border-top:1px solid rgba(127,127,160,.3);margin:6px 4px}#mlist .mlang{display:flex;align-items:center;gap:10px;padding:10px}#mlist .mlang select{flex:1;min-height:40px;border-radius:10px;font:inherit}#mlist .mfoot{padding:8px 10px;font-size:13px;opacity:.8}#mlist .mfoot a{display:inline;padding:0;min-height:0;font-weight:400;text-decoration:underline}
+:root:not([data-theme=light]) #menu{background:#161c4a;color:#eef}
+.utiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0 6px}.utile{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;text-decoration:none;color:inherit;background:var(--card,#fff);box-shadow:0 2px 10px rgba(20,24,58,.08);border:1px solid rgba(127,127,160,.2);min-height:84px}.utile b{font-size:16px}.utile .ui{font-size:28px;line-height:1}.utile small{opacity:.75;font-size:12.5px}
+:root:not([data-theme=light]) .utile{background:#1c2358;border-color:#2e3778}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><a href="#start" class="logo" aria-label="B2 Startklar · Start"><b>B2</b> Startklar</a><select class="lang" id="lang" aria-label="Sprache / Language"></select><a href="#rangliste" class="hchip" id="hchip" aria-label="XP · Rangliste"></a><a href="#profil" class="gear hava" id="hava" aria-label="Profil / Profile">🙂</a><a href="#einstellungen" class="gear" aria-label="Einstellungen / Settings">⚙︎</a></div>
+  <div class="brand"><button type="button" class="gear burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu">☰</button><a href="#start" class="logo" aria-label="B2 Startklar · Start"><b>B2</b> Startklar</a><select class="lang" id="lang" aria-label="Sprache / Language"></select><a href="#rangliste" class="hchip" id="hchip" aria-label="XP · Rangliste"></a><a href="#profil" class="gear hava" id="hava" aria-label="Profil / Profile">🙂</a><a href="#einstellungen" class="gear hgear" aria-label="Einstellungen / Settings">⚙︎</a></div>
   <nav id="nav">
-    <a href="#start" data-l="nav_start">Start</a><a href="#kurs" data-l="nav_kurs">Kurs</a><a href="#wege" data-l="nav_wege">Dein Weg</a><a href="#lesen" data-l="m_lesen">Lesen</a><a href="#hoeren" data-l="m_hoeren">Hören</a><a href="#schreiben" data-l="m_schreiben">Schreiben</a><a href="#sprechen" data-l="m_sprechen">Sprechen</a><a href="#wortschatz" data-l="m_wortschatz">Wortschatz</a><a href="#grammatik" data-l="m_grammatik">Grammatik</a><a href="#probe" data-l="m_probe">Probeprüfung</a>
+    <a href="#start" data-l="nav_start">Start</a><a href="#kurs" data-l="nav_kurs">Kurs</a><a href="#partner" data-x="lp_h">Lernpartner</a><a href="#wege" data-l="nav_wege">Dein Weg</a><a href="#lesen" data-l="m_lesen">Lesen</a><a href="#hoeren" data-l="m_hoeren">Hören</a><a href="#schreiben" data-l="m_schreiben">Schreiben</a><a href="#sprechen" data-l="m_sprechen">Sprechen</a><a href="#wortschatz" data-l="m_wortschatz">Wortschatz</a><a href="#grammatik" data-l="m_grammatik">Grammatik</a><a href="#probe" data-l="m_probe">Probeprüfung</a>
   </nav>
 </header>
+<div id="mdim" hidden></div><aside id="menu" hidden aria-label="Menü"><div class="mhead"><b>☰ <span data-x="menu">Menü</span></b><button type="button" class="gear" id="mzu" aria-label="✕">✕</button></div><div id="mlist"></div></aside>
 <nav id="tabs" aria-label="Hauptmenü">
  <a href="#start" data-t="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-l="nav_start">Start</span></a>
  <a href="#kurs" data-t="kurs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg><span data-l="nav_kurs">Kurs</span></a>
  <a href="#ueben" data-t="ueben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><span data-l="nav_ueben">Üben</span></a>
- <a href="#wortschatz" data-t="wortschatz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/></svg><span data-l="nav_woerter">Wörter</span></a>
- <a href="#grammatik" data-t="grammatik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l6-16 6 16M6.5 14h7M17 9l2 2 3-4"/></svg><span data-l="nav_gram">Grammatik</span></a>
- <a href="#probe" data-t="probe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span data-l="nav_pruef">Prüfung</span></a>
+ <a href="#partner" data-t="partner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.8.2 4.6 2 5 4.9"/></svg><span data-x="nav_partner">Partner</span></a>
 </nav>
 <main id="app"><div class="wrap"><p>Lädt …</p></div></main>
 <footer><div class="wrap small"><span data-l="footer">Eigene Übungen, kein offizielles Goethe-Material. Fortschritt nur auf diesem Gerät.</span> · <a href="/impressum.html" style="color:inherit">Impressum</a> · <a href="/datenschutz.html#app" style="color:inherit">Datenschutz</a></div></footer>
@@ -5664,10 +5673,13 @@ function einstellungen(){
 }
 function ueben(){
   const m=[['lesen',t('m_lesen'),t('min',65),pct(LESEN),LESEN.length],['hoeren',t('m_hoeren'),t('min',40),pct(HOEREN),HOEREN.length],['schreiben',t('m_schreiben'),t('min',75),schreibPct(),SCHREIBEN.length],['sprechen',t('m_sprechen'),t('min',15),sprechPct(),SPRECHEN.length+ROLLEN.length]];
-  app.innerHTML=`<div class="wrap"><h2>${t('nav_ueben')}</h2><p>${t('ueben_t')}</p>
+  const ut=[['🎮','#quiz',tx('qa_h')],['🃏','#wortschatz',t('m_wortschatz'),vokPct()+' %'],['✍️','#grammatik',t('m_grammatik'),gramPct()+' %'],['🎯','#fehler-training',tx('ft_h')],['🗣️','#dialog',tx('dl_h')],['📖','#woerterbuch',tx('z5_wb_h')]];
+  app.innerHTML=`<div class="wrap"><h2>${t('nav_ueben')}</h2>
+   <div class="utiles">${ut.map(x=>`<a class="utile" href="${x[1]}"><span class="ui">${x[0]}</span><b>${esc(x[2])}</b>${x[3]?`<small>${x[3]}</small>`:''}</a>`).join('')}</div>
+   <h3 style="margin-top:22px">📝 ${t('m_probe')}</h3><p class="small">${t('ueben_t')}</p>
    <div class="grid">${m.map(x=>modCard(x[0],x[1],t('ueben_sub',x[2],x[4]),x[3])).join('')}</div>
+   <a class="card probe" href="#probe" style="margin-top:12px"><h3>${t('probe_start')}</h3><div>${t('probe_desc')} ${S.probe.length?t('letztes',S.probe[S.probe.length-1].p):''}</div></a>
    <a class="card fhlink" href="#simulation" style="margin-top:12px"><h3>🎭 ${tx('si_h')}</h3><div>${tx('si_k')}</div></a>
-   <a class="card fhlink" href="#kurs" style="margin-top:12px"><h3>🎓 ${t('k_h')}</h3><div>${t('k_t')}</div></a>
    <a class="card fhlink" href="#fehler" style="margin-top:12px"><h3>📕 ${t('f_h')}</h3><div>${S.fehler.length?t('f_n',S.fehler.length):t('f_t')}</div></a></div>`;
 }
 
@@ -5732,23 +5744,10 @@ function start(){
   </div>
   <div class="wrap">${planHTML()}${gameHTML()}</div></section>
   <div class="wrap">
-    <h2>${t('deinemod')}</h2>
-    <p class="small modges">${t('gesamt',gesamt)} · ${t('allemod')}</p>
-    <div class="grid">${mods.map(m=>modCard(m[0],m[1],m[2],m[3])).join('')}</div>
-    <a class="card fhlink" href="#wege" style="margin-top:12px"><h3>🧭 ${t('wg_h')}</h3><div>${t('wg_start')}</div></a>
-    <a class="card fhlink" href="#kurs" style="margin-top:12px"><h3>🎓 ${t('k_h')}</h3><div>${t('k_t')}</div></a>
-    <a class="card fhlink" href="#community" style="margin-top:12px"><h3>💬 ${tx('cm_h')}</h3><div>${tx('cm_kurz')}</div></a>
-    <a class="card probe" href="#probe" style="margin-top:12px"><h3>${t('probe_start')}</h3><div>${t('probe_desc')} ${S.probe.length?t('letztes',S.probe[S.probe.length-1].p):''}</div></a>
-    <div class="card tcard" style="margin-top:12px"><label for="pdate"><b>📅 ${t('termin')}</b></label><div class="small">${tage||t('termin_leer')} · <a href="#probe-anm">${t('a_wo')}</a></div><input type="date" id="pdate" value="${esc(S.pruefung)}"></div>
+    <div class="utiles"><a class="utile" href="#quiz"><span class="ui">🎮</span><b>${esc(tx('qa_h'))}</b></a><a class="utile" href="#partner"><span class="ui">🤝</span><b>${esc(tx('lp_h'))}</b></a></div>
     ${instHTML()}
-    <h2 style="margin-top:28px">${t('b_h')}</h2>
-    <div class="starsum"><span class="big">★ ${sternSumme()}</span><div><b>${t('st_n',sternSumme())}</b><div class="small">${t('st_t')}</div></div></div>
-    <a class="card bstrip" href="#profil">${BADGES.map(b=>`<span class="bico${S.badges[b[0]]?'':' no'}" title="${esc(BLANG(b)[0])}">${b[1]}</span>`).join('')}<span class="small">${t('b_n',BADGES.filter(b=>S.badges[b[0]]).length,BADGES.length)} ›</span></a>
-    <details class="card sodet" style="margin-top:28px"><summary><b>${t('solaeuft')}</b></summary>
-    <p class="small">${t('solaeuft_t')}</p>
-    <div class="list">${[[t('m_lesen'),65],[t('m_hoeren'),40],[t('m_schreiben'),75],[t('m_sprechen'),15]].map(([n,m])=>`<div><b>${n}</b> <span class="small">${t('min',m)}</span><div class="bar"><i style="width:${m/75*100}%"></i></div></div>`).join('')}</div></details>
   </div>`;
-  $('#pdate').addEventListener('change',e=>{S.pruefung=e.target.value;save();start()});instWire();
+  instWire();
 }
 
 function liste(titel,intro,list,hash,info){
@@ -6549,6 +6548,8 @@ q_heute:{de:"Heute schon gespielt. Morgen gibt es neue Fragen.",en:"Already play
 q_erg:{de:"{0}/10 in {1} s",en:"{0}/10 in {1} s",hi:"{0}/10, {1} सेकंड में",ml:"{0}/10, {1} സെക്കൻഡിൽ",ta:"{0}/10, {1} வினாடிகளில்",te:"{0}/10, {1} సెకన్లలో",kn:"{0}/10, {1} ಸೆಕೆಂಡ್‌ನಲ್ಲಿ",ur:"{0}/10، {1} سیکنڈ میں"},
 qd_send:{de:"Herausforderung senden",en:"Send challenge",hi:"चुनौती भेजें",ml:"വെല്ലുവിളി അയയ്ക്കുക",ta:"சவால் அனுப்பு",te:"సవాలు పంపండి",kn:"ಸವಾಲು ಕಳುಹಿಸಿ",ur:"چیلنج بھیجیں"},
 qd_msg2:{de:"{0} hat dein B2-Quiz-Duell gespielt: {1}. Öffne den Link für das Ergebnis.",en:"{0} played your B2 quiz duel: {1}. Open the link to see who won.",hi:"{0} ने तुम्हारा B2 क्विज़ मुकाबला खेला: {1}. नतीजा देखने के लिए लिंक खोलो.",ml:"{0} നിന്റെ B2 ക്വിസ് മത്സരം കളിച്ചു: {1}. ഫലം കാണാൻ ലിങ്ക് തുറക്കൂ.",ta:"{0} உன் B2 வினாடி வினா போட்டியை விளையாடினார்: {1}. முடிவைப் பார்க்க இணைப்பைத் திற.",te:"{0} నీ B2 క్విజ్ పోటీ ఆడారు: {1}. ఫలితం చూడటానికి లింక్ తెరువు.",kn:"{0} ನಿನ್ನ B2 ಕ್ವಿಜ್ ಪಂದ್ಯ ಆಡಿದರು: {1}. ಫಲಿತಾಂಶ ನೋಡಲು ಲಿಂಕ್ ತೆರೆ.",ur:"{0} نے تمہارا B2 کوئز مقابلہ کھیلا: {1}۔ نتیجہ دیکھنے کے لیے لنک کھولو۔"},
+nav_partner:{de:"Partner",en:"Partners",hi:"साथी",ml:"പങ്കാളി",ta:"கூட்டாளி",te:"భాగస్వామి",kn:"ಪಾಲುದಾರ",ur:"ساتھی"},
+menu:{de:"Menü",en:"Menu",hi:"मेन्यू",ml:"മെനു",ta:"மெனு",te:"మెనూ",kn:"ಮೆನು",ur:"مینو"},
 qd_rev:{de:"Revanche (neue Fragen)",en:"Rematch (new questions)",hi:"दोबारा मुकाबला (नए सवाल)",ml:"വീണ്ടും മത്സരം (പുതിയ ചോദ്യങ്ങൾ)",ta:"மறு போட்டி (புதிய கேள்விகள்)",te:"మళ్ళీ పోటీ (కొత్త ప్రశ్నలు)",kn:"ಮರುಪಂದ್ಯ (ಹೊಸ ಪ್ರಶ್ನೆಗಳು)",ur:"دوبارہ مقابلہ (نئے سوال)"},
 qd_schon:{de:"Dieses Duell hast du schon gespielt.",en:"You have already played this duel.",hi:"यह मुकाबला तुम पहले ही खेल चुके हो.",ml:"ഈ മത്സരം നീ ഇതിനകം കളിച്ചു.",ta:"இந்தப் போட்டியை நீ ஏற்கனவே விளையாடிவிட்டாய்.",te:"ఈ పోటీ నువ్వు ఇప్పటికే ఆడావు.",kn:"ಈ ಪಂದ್ಯವನ್ನು ನೀನು ಈಗಾಗಲೇ ಆಡಿದ್ದೀಯ.",ur:"یہ مقابلہ تم پہلے ہی کھیل چکے ہو۔"},
 qd_back:{de:"Ergebnis zurückschicken",en:"Send your result back",hi:"अपना नतीजा वापस भेजें",ml:"ഫലം തിരിച്ചയയ്ക്കുക",ta:"முடிவைத் திருப்பி அனுப்பு",te:"ఫలితాన్ని తిరిగి పంపండి",kn:"ಫಲಿತಾಂಶ ಹಿಂದೆ ಕಳುಹಿಸಿ",ur:"نتیجہ واپس بھیجیں"},
@@ -7190,9 +7191,21 @@ Antworte NUR mit JSON: {"items":[{"satz":"… ___ …","optionen":["…","…","
 }
 
 /* ---------- Sprache umschalten ---------- */
+const MENU=()=>[['🎮','#quiz',tx('qa_h')],['🃏','#wortschatz',t('m_wortschatz')],['✍️','#grammatik',t('m_grammatik')],['📖','#woerterbuch',tx('z5_wb_h')],['🎯','#fehler-training',tx('ft_h')],['🗣️','#dialog',tx('dl_h')],['🎭','#simulation',tx('si_h')],0,
+ ['📝','#probe',t('m_probe')],['🧪','#einstufung',tx('es_h')],['🎓','#zertifikat',tx('zt_h')],['🧭','#wege',t('wg_h')],0,
+ ['🤝','#partner',tx('lp_h')],['🏆','#rangliste',tx('rl_h')],['🔥','#challenge',tx('wc_h')],['💬','#community',tx('cm_h')],0,
+ ['👤','#profil',t('pr_h')],['🏠','#zuhause',tx('kz_h')],['☁️','#sicherung',tx('cl_h')],['⚙︎','#einstellungen',t('set_h')]];
+function menuAuf(){const m=document.getElementById('menu'),l=document.getElementById('mlist');if(!m||!l) return;const h=location.hash||'#start';
+ l.innerHTML=MENU().map(x=>x?`<a href="${x[1]}"${h===x[1]||h.startsWith(x[1]+'-')?' class="on"':''}><span class="mi">${x[0]}</span><span>${esc(x[2])}</span></a>`:'<hr>').join('')
+  +`<hr><label class="mlang"><span class="mi">🌐</span><select id="mlang" aria-label="Sprache / Language">${LANGS.map(([k,n])=>`<option value="${k}"${k===S.lang?' selected':''}>${n}</option>`).join('')}</select></label><div class="mfoot"><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html#app">Datenschutz</a></div>`;
+ l.querySelector('#mlang').addEventListener('change',e=>{menuZu();setLang(e.target.value)});l.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href')===location.hash){menuZu();route()}}));
+ m.hidden=false;document.getElementById('mdim').hidden=false;const b=document.getElementById('burger');b&&b.setAttribute('aria-expanded','true');const e=l.querySelector('a.on')||l.querySelector('a');e&&e.focus({preventScroll:true})}
+function menuZu(){const m=document.getElementById('menu');if(!m||m.hidden) return;m.hidden=true;document.getElementById('mdim').hidden=true;const b=document.getElementById('burger');b&&b.setAttribute('aria-expanded','false')}
+try{document.getElementById('burger').addEventListener('click',()=>{const m=document.getElementById('menu');m&&m.hidden?menuAuf():menuZu()});document.getElementById('mzu').addEventListener('click',menuZu);document.getElementById('mdim').addEventListener('click',menuZu);addEventListener('keydown',e=>{if(e.key==='Escape') menuZu()})}catch(e){}
 function applyLang(){
   document.documentElement.lang=S.lang;
   document.querySelectorAll('[data-l]').forEach(e=>{e.textContent=t(e.dataset.l)});
+  document.querySelectorAll('[data-x]').forEach(e=>{try{e.textContent=tx(e.dataset.x)}catch(_){}});
   const sel=$('#lang');if(sel&&!sel.options.length) sel.innerHTML=LANGS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
   if(sel) sel.value=S.lang;
 }
@@ -7280,7 +7293,7 @@ let CURH=null;const POS={},HIST=[];
 document.addEventListener('focusin',e=>{if(e.target.matches('textarea,input[type=text],input[type=search],input:not([type])'))document.body.classList.add('tippen')});
 document.addEventListener('focusout',()=>document.body.classList.remove('tippen'));
 document.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b||!navigator.vibrate) return;setTimeout(()=>{try{if(b.classList.contains('wrong')) navigator.vibrate([40,60,40]);else if(b.classList.contains('right')) navigator.vibrate(15)}catch(_){}},0)});
-function route(){if(UPD&&updSicher()){updLaden();return}try{schutzCheck();hchip();introCheck()}catch(e){}
+function route(){try{menuZu()}catch(e){}if(UPD&&updSicher()){updLaden();return}try{schutzCheck();hchip();introCheck()}catch(e){}
 try{hdrAva()}catch(e){}
   zweig();applyLang();STERNID=null;
   clearInterval(tick);clearInterval(probeTick);try{dlStopAlles()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{plZu()}catch(e){}try{audStop()}catch(e){}try{AI.tts&&AI.tts.stop()}catch(e){}try{AI.dict&&AI.dict.stop().catch(()=>{})}catch(e){}
@@ -7294,7 +7307,7 @@ try{hdrAva()}catch(e){}
   if(S.ok&&S.minuten&&S.bereich){let dd=null;try{dd=sessionStorage.getItem('b2duell');dd&&sessionStorage.removeItem('b2duell')}catch(e){}if(dd){location.hash=dd;return}}
   const [b,id]=h.split('-');CURB=b;
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+b));
-  const tab=['lesen','hoeren','schreiben','sprechen','ueben','fehler'].includes(b)?'ueben':b||'start';
+  const tab=['lesen','hoeren','schreiben','sprechen','ueben','fehler','wortschatz','grammatik','quiz','woerterbuch','dialog','simulation','probe','einstufung','abschluss','runde'].includes(b)?'ueben':['partner','rangliste','community','challenge','duell','freund'].includes(b)?'partner':b||'start';
   document.querySelectorAll('#tabs a').forEach(a=>{const on=a.dataset.t===tab;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   const an=document.querySelector('#nav a.on');if(an) an.scrollIntoView({block:'nearest',inline:'nearest'});
   const find=(l)=>l.find(x=>x.id===id);
