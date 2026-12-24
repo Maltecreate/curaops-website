@@ -37,6 +37,7 @@
 .spchk{margin-top:12px}.spl{list-style:none;padding:0;margin:6px 0}.spl li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;margin:4px 0}.spz{padding:8px 10px;border-radius:10px;font-weight:700}
 .kregen{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999}.kregen i{position:absolute;top:-20px;border-radius:2px;animation:kregenfall linear forwards}@keyframes kregenfall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
 .abrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.abb{min-height:64px;font-size:1.35rem;font-weight:800;border-radius:16px}.ab-der{--ac:#2f6fec}.ab-die{--ac:#e5484d}.ab-das{--ac:#2fbf71}.abb{border:3px solid var(--ac)}
+.wfrow{grid-template-columns:1fr 1fr}.wf-ja{--ac:#2fbf71}.wf-nein{--ac:#e5484d}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -3658,6 +3659,9 @@ function qFrage(rnd,pool,alle,ohneQ){alle=alle||pool;const ART=/^(der|die|das) (
  if(typ<.45) return {k:t('v_welche'),f:esc(v[1]),de:v[1],o:ix.map(k=>esc(uebers(k))),r:ix.indexOf(i),lde:1,idx:i};
  return {k:tx('q_wort'),f:esc(uebers(i)),de:v[1],o:ix.map(k=>esc(VOKABELN[k][1])),r:ix.indexOf(i),ode:1,idx:i}}
 function quizArena(id){gInit();const z=QZST();
+ if(id==='gegen') return gegenSpiel();
+ if(id==='perfekt') return perfSpiel();
+ if(id==='wf') return wfBlitz();
  if(id==='artikel') return artikelBlitz();
  if(id==='diktat') return diktatSpiel();
  if(id==='satzbau') return satzbau();
@@ -3671,6 +3675,9 @@ function quizArena(id){gInit();const z=QZST();
  const sw=SCHWACH().length;
  const heuteOk=z.tag===heute();
  app.innerHTML=`<div class="wrap"><h2>🎮 ${tx('qa_h')}</h2><p>${tx('qa_t')}</p><div class="qhub">
+  <a class="card qmode" href="#quiz-wf" style="--qc:#2fbf71"><span class="qic">✅</span><span class="qmid"><b>${tx('wf_h')}</b><span class="small">${tx('wf_k')}</span></span><span class="qtag">${S.stars.spw?starHTML(S.stars.spw):'›'}</span></a>
+  <a class="card qmode" href="#quiz-gegen" style="--qc:#ff5c8a"><span class="qic">🔄</span><span class="qmid"><b>${tx('gg_h')}</b><span class="small">${tx('gg_k')}</span></span><span class="qtag">${S.stars.spg?starHTML(S.stars.spg):'›'}</span></a>
+  <a class="card qmode" href="#quiz-perfekt" style="--qc:#7c5cff"><span class="qic">⏪</span><span class="qmid"><b>${tx('pf_h')}</b><span class="small">${tx('pf_k')}</span></span><span class="qtag">${S.stars.spp?starHTML(S.stars.spp):'›'}</span></a>
   <a class="card qmode" href="#quiz-artikel" style="--qc:#f5a524"><span class="qic">⚡</span><span class="qmid"><b>${tx('ab_h')}</b><span class="small">${tx('ab_k')}</span></span><span class="qtag">${S.stars.spa?starHTML(S.stars.spa):'›'}</span></a>
   <a class="card qmode" href="#quiz-diktat" style="--qc:#0ea5a4"><span class="qic">✍️</span><span class="qmid"><b>${tx('dk_h')}</b><span class="small">${tx('dk_k')}</span></span><span class="qtag">${S.stars.spd?starHTML(S.stars.spd):'›'}</span></a>
   <a class="card qmode" href="#quiz-hoeren" style="--qc:#0ea5a4"><span class="qic">🎧</span><span class="qmid"><b>${tx('sh_h')}</b><span class="small">${tx('sh_k')}</span></span><span class="qtag">${S.stars.sph?starHTML(S.stars.sph):'›'}</span></a>
@@ -3933,6 +3940,38 @@ function diktatSpiel(){const niv=NIV[MEINNIV()];let L=[];for(let k=MEINNIV();k>=
  zeig()}
 const ZAHLEN=[12,13,15,16,17,19,21,24,27,30,33,38,41,45,47,52,56,63,68,71,74,79,82,85,88,93,96,99,101,115,150,199,230,348,475,512,699,725,860,999,1000,1250,1989,1995,2000,2004,2010,2015,2020,2024,2025,2026,2030,3400,5800,7500,12000,15000,25000,100000].map(String);
 function zahlSet(){return {id:'zahlen',titel:'🔢 '+tx('zs_h'),dialog:mischen(ZAHLEN).slice(0,8).map(d=>['B',d])}}
+
+/* ---------- Runde 9: Gegenteile, Perfekt, Wahr-oder-falsch ---------- */
+const GEGEN=[["groß", "klein"], ["alt", "jung"], ["schnell", "langsam"], ["laut", "leise"], ["warm", "kalt"], ["hell", "dunkel"], ["früh", "spät"], ["gut", "schlecht"], ["richtig", "falsch"], ["teuer", "billig"], ["voll", "leer"], ["lang", "kurz"], ["dick", "dünn"], ["schwer", "leicht"], ["offen", "geschlossen"], ["krank", "gesund"], ["müde", "wach"], ["nah", "weit"], ["oben", "unten"], ["links", "rechts"], ["vorne", "hinten"], ["innen", "außen"], ["immer", "nie"], ["viel", "wenig"], ["alles", "nichts"], ["kommen", "gehen"], ["kaufen", "verkaufen"], ["öffnen", "schließen"], ["beginnen", "enden"], ["fragen", "antworten"], ["lachen", "weinen"], ["geben", "nehmen"], ["einschalten", "ausschalten"], ["einsteigen", "aussteigen"], ["gewinnen", "verlieren"], ["sauber", "schmutzig"], ["glücklich", "traurig"], ["einfach", "schwierig"], ["der Tag", "die Nacht"], ["der Anfang", "das Ende"], ["die Frage", "die Antwort"], ["der Sommer", "der Winter"]];
+const PERF=[["machen", "hat gemacht"], ["lernen", "hat gelernt"], ["arbeiten", "hat gearbeitet"], ["kaufen", "hat gekauft"], ["spielen", "hat gespielt"], ["wohnen", "hat gewohnt"], ["kochen", "hat gekocht"], ["hören", "hat gehört"], ["essen", "hat gegessen"], ["trinken", "hat getrunken"], ["schreiben", "hat geschrieben"], ["lesen", "hat gelesen"], ["sprechen", "hat gesprochen"], ["finden", "hat gefunden"], ["helfen", "hat geholfen"], ["nehmen", "hat genommen"], ["sehen", "hat gesehen"], ["schlafen", "hat geschlafen"], ["geben", "hat gegeben"], ["bringen", "hat gebracht"], ["denken", "hat gedacht"], ["wissen", "hat gewusst"], ["gehen", "ist gegangen"], ["kommen", "ist gekommen"], ["fahren", "ist gefahren"], ["fliegen", "ist geflogen"], ["bleiben", "ist geblieben"], ["laufen", "ist gelaufen"], ["aufstehen", "ist aufgestanden"], ["einkaufen", "hat eingekauft"], ["anrufen", "hat angerufen"], ["ankommen", "ist angekommen"], ["besuchen", "hat besucht"], ["bezahlen", "hat bezahlt"], ["verstehen", "hat verstanden"], ["vergessen", "hat vergessen"], ["werden", "ist geworden"], ["sein", "ist gewesen"], ["haben", "hat gehabt"], ["studieren", "hat studiert"], ["telefonieren", "hat telefoniert"], ["passieren", "ist passiert"]];
+function gegenSpiel(){const Q=mischen(GEGEN).slice(0,8).map(p=>Math.random()<.5?p:[p[1],p[0]]);let n=0,r=0;
+ const zeig=()=>{if(n>=Q.length) return spEnde('spg','🔄 '+tx('gg_h'),r,Q.length,gegenSpiel);const [a,b]=Q[n];const GV=new Set(GEGEN.slice(25,35).flat()),verb=w=>GV.has(w),art=w=>/^(der|die|das) /.test(w);
+  const typ=w=>art(w)?'n':verb(w)?'v':'a';const fal=mischen(GEGEN.flat().filter(w=>w!==a&&w!==b&&typ(w)===typ(b)&&!GEGEN.some(p=>(p[0]===a&&p[1]===w)||(p[1]===a&&p[0]===w)))).slice(0,3);const o=mischen([b,...fal]);
+  app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><h2>🔄 ${tx('gg_h')} · ${n+1}/${Q.length}</h2><p class="small">${tx('gg_t')}</p>
+   <div class="flash" style="cursor:default" lang="de">${esc(a)}</div><div class="opts col" lang="de">${o.map(w=>`<button data-gg="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`;
+  try{sayDE(a)}catch(e){}let fertig=false;
+  app.querySelectorAll('[data-gg]').forEach(x=>x.addEventListener('click',()=>{if(fertig) return;fertig=true;const ok=x.dataset.gg===b;app.querySelector(`[data-gg="${CSS.escape(b)}"]`).classList.add('right');if(ok) r++;else x.classList.add('wrong');try{ton(ok?'ok':'bad')}catch(e){}setTimeout(()=>{try{sayDE(b)}catch(e){}},300);setTimeout(()=>{n++;zeig()},ok?1100:1900)}))};
+ zeig()}
+function perfSpiel(){const Q=mischen(PERF).slice(0,8);let n=0,r=0;
+ const zeig=()=>{if(n>=Q.length) return spEnde('spp','⏪ '+tx('pf_h'),r,Q.length,perfSpiel);const [inf,pf]=Q[n],[aux,...rest]=pf.split(' '),part=rest.join(' ');
+  const stamm=inf.replace(/(e?n)$/,''),sw=(aux==='hat'?'ist':'hat')+' '+part;let reg=aux+' ge'+stamm+'t';if(reg===pf) reg=aux+' ge'+stamm+'en';if(reg===pf) reg=aux+' '+part.replace(/^ge/,'');
+  const o=mischen([...new Set([pf,sw,reg])]);
+  app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><h2>⏪ ${tx('pf_h')} · ${n+1}/${Q.length}</h2><p class="small">${tx('pf_t')}</p>
+   <div class="flash" style="cursor:default" lang="de">${esc(inf)}<small>Perfekt: er/sie …</small></div><div class="opts col" lang="de">${o.map(w=>`<button data-pf="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`;
+  let fertig=false;app.querySelectorAll('[data-pf]').forEach(x=>x.addEventListener('click',()=>{if(fertig) return;fertig=true;const ok=x.dataset.pf===pf;app.querySelector(`[data-pf="${CSS.escape(pf)}"]`).classList.add('right');if(ok) r++;else x.classList.add('wrong');try{ton(ok?'ok':'bad')}catch(e){}setTimeout(()=>{try{sayDE(inf+', '+pf)}catch(e){}},300);setTimeout(()=>{n++;zeig()},ok?1300:2200)}))};
+ zeig()}
+function wfBlitz(){const P=mischen(spPool()).filter(i=>String(uebers(i)||'').length>0&&spDe(i).length<=30);if(P.length<8) return quizArena();
+ const ENDE=30,t0=Date.now();let k=0,r=0,f=0,aus=false;const zeit=()=>Math.max(0,ENDE-Math.round((Date.now()-t0)/1000));
+ const ende=()=>{if(aus) return;aus=true;clearInterval(tick);const neu=r>(S.wfBest||0);S.wfBest=Math.max(S.wfBest||0,r);save();stern('spw',r>=15?3:r>=10?2:r>=5?1:0);punkt(5);
+  app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="card qres" style="text-align:center">${KALLE(r>=10?'jubel':'')}<h2>✅❌ ${tx('wf_h')}</h2><p class="dlpct">${r} ✅ · ${f} ❌</p><p class="small">🏆 ${tx('ab_rek')}: ${S.wfBest}${neu&&r>0?' · '+tx('ab_neu'):''}</p><div class="dlbar"><button class="mini pbtn" type="button" id="spneu">🔁 ${t('nochmal')}</button><a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
+  if(neu&&r>0){try{konfetti()}catch(e){}}$('#spneu').addEventListener('click',wfBlitz)};
+ const zeig=()=>{if(aus) return;const i=P[k%P.length],wahr=Math.random()<.5;let j=i;if(!wahr){j=P[(k*7+3)%P.length];if(j===i||String(uebers(j))===String(uebers(i))) j=P[(k+1)%P.length]}const echt=String(uebers(j))===String(uebers(i));
+  app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="qtop"><b>⏱ <span id="qt">${zeit()}</span> s</b><div class="qbar"><i id="qb" style="width:${zeit()/ENDE*100}%"></i></div><b>✅ ${r}</b></div>
+   <div class="flash" style="cursor:default"><span lang="de">${esc(spDe(i))}</span><small>= ${esc(String(uebers(j)))} ?</small></div>
+   <div class="abrow wfrow"><button class="abb wf-ja" data-wf="1">✅</button><button class="abb wf-nein" data-wf="0">❌</button></div></div>`;
+  app.querySelectorAll('[data-wf]').forEach(b=>b.addEventListener('click',()=>{if(aus||app.querySelector('.abb.right,.abb.wrong')) return;const ok=(b.dataset.wf==='1')===echt;b.classList.add(ok?'right':'wrong');if(ok) r++;else f++;try{ton(ok?'ok':'bad')}catch(e){}k++;setTimeout(zeig,ok?200:700)}))};
+ clearInterval(tick);tick=setInterval(()=>{const e=document.getElementById('qt');if(!e){clearInterval(tick);return}const z=zeit();e.textContent=z;const b=document.getElementById('qb');if(b) b.style.width=(z/ENDE*100)+'%';if(z<=0) ende()},250);
+ zeig()}
 
 function gPunkt(n){gInit();const l0=LVL(S.xp),x=n*10;S.xp+=x;S.wx.x+=x;const fr0=OUTFITS.filter(OFREI).length;if(n>=5){xpFlug(x);if(n===5){QZ().ue++;if(GLAST&&GLAST.n===3&&Date.now()-GLAST.t<3000){S.xp+=25;S.wx.x+=25;S.perf=(S.perf||0)+1;setTimeout(()=>toast('💯 '+tx('pf_ok')),500)}}}GLAST=null;questCheck();if(OUTFITS.filter(OFREI).length>fr0) setTimeout(()=>toast('👔 '+tx('o_neu')),1800);const l1=LVL(S.xp);if(l1>l0){const r=RANG(l1),f=()=>gFeier(tx('lv_auf'),`${r[0]} ${tx('lv')} ${l1} · ${tx(r[1])}`);setTimeout(()=>{if(document.querySelector('.gfeier')) GQ.push(f);else f()},700)}setTimeout(hchip,0)}
 function gZiel(){const s=serie();let neu=false;if(s>0&&s%7===0&&S.schild<2){S.schild++;neu=true}save();
@@ -4486,6 +4525,14 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+gg_h:{de:"Gegenteile",en:"Opposites",hi:"विलोम",ml:"വിപരീതങ്ങൾ",ta:"எதிர்ச்சொற்கள்",te:"వ్యతిరేక పదాలు",kn:"ವಿರುದ್ಧ ಪದಗಳು",ur:"متضاد الفاظ"},
+gg_k:{de:"groß ↔ klein: Finde das Gegenteil.",en:"big ↔ small: find the opposite.",hi:"बड़ा ↔ छोटा: विलोम ढूँढें।",ml:"വലുത് ↔ ചെറുത്: വിപരീതം കണ്ടെത്തൂ.",ta:"பெரிய ↔ சிறிய: எதிர்ச்சொல்லைக் கண்டுபிடி.",te:"పెద్ద ↔ చిన్న: వ్యతిరేకం కనుగొనండి.",kn:"ದೊಡ್ಡ ↔ ಚಿಕ್ಕ: ವಿರುದ್ಧ ಪದ ಹುಡುಕಿ.",ur:"بڑا ↔ چھوٹا: متضاد تلاش کریں۔"},
+gg_t:{de:"Welches Wort ist das Gegenteil?",en:"Which word is the opposite?",hi:"कौन सा शब्द विलोम है?",ml:"ഏത് വാക്കാണ് വിപരീതം?",ta:"எந்தச் சொல் எதிர்ச்சொல்?",te:"ఏ పదం వ్యతిరేకం?",kn:"ಯಾವ ಪದ ವಿರುದ್ಧ?",ur:"کون سا لفظ متضاد ہے؟"},
+pf_h:{de:"Perfekt-Profi",en:"Perfect tense pro",hi:"परफ़ेक्ट काल",ml:"പെർഫെക്റ്റ് കാലം",ta:"பெர்ஃபெக்ட் காலம்",te:"పర్ఫెక్ట్ కాలం",kn:"ಪರ್ಫೆಕ್ಟ್ ಕಾಲ",ur:"پرفیکٹ زمانہ"},
+pf_k:{de:"nehmen → hat genommen: Wähle die richtige Form.",en:"nehmen → hat genommen: pick the right form.",hi:"nehmen → hat genommen: सही रूप चुनें।",ml:"nehmen → hat genommen: ശരിയായ രൂപം തിരഞ്ഞെടുക്കൂ.",ta:"nehmen → hat genommen: சரியான வடிவத்தைத் தேர்ந்தெடு.",te:"nehmen → hat genommen: సరైన రూపం ఎంచుకోండి.",kn:"nehmen → hat genommen: ಸರಿಯಾದ ರೂಪ ಆರಿಸಿ.",ur:"nehmen → hat genommen: صحیح شکل چنیں۔"},
+pf_t:{de:"Wie heißt das Verb im Perfekt? Achte auf hat oder ist.",en:"What is the verb in the perfect tense? Watch out for hat or ist.",hi:"परफ़ेक्ट में क्रिया क्या है? hat या ist पर ध्यान दें।",ml:"പെർഫെക്റ്റിൽ ക്രിയ എന്താണ്? hat അല്ലെങ്കിൽ ist ശ്രദ്ധിക്കൂ.",ta:"பெர்ஃபெக்டில் வினை என்ன? hat அல்லது ist கவனி.",te:"పర్ఫెక్ట్‌లో క్రియ ఏమిటి? hat లేదా ist గమనించండి.",kn:"ಪರ್ಫೆಕ್ಟ್‌ನಲ್ಲಿ ಕ್ರಿಯಾಪದ ಏನು? hat ಅಥವಾ ist ಗಮನಿಸಿ.",ur:"پرفیکٹ میں فعل کیا ہے؟ hat یا ist پر دھیان دیں۔"},
+wf_h:{de:"Stimmt das?",en:"True or false?",hi:"सही या गलत?",ml:"ശരിയോ തെറ്റോ?",ta:"சரியா தவறா?",te:"సరైనదా తప్పా?",kn:"ಸರಿಯೇ ತಪ್ಪೇ?",ur:"صحیح یا غلط؟"},
+wf_k:{de:"Passt die Übersetzung? 30 Sekunden, so viele wie möglich.",en:"Does the translation match? 30 seconds, as many as you can.",hi:"क्या अनुवाद सही है? 30 सेकंड, जितने हो सकें।",ml:"വിവർത്തനം ശരിയാണോ? 30 സെക്കൻഡ്, കഴിയുന്നത്ര.",ta:"மொழிபெயர்ப்பு சரியா? 30 வினாடிகள், முடிந்தவரை.",te:"అనువాదం సరిపోతుందా? 30 సెకన్లు, వీలైనన్ని.",kn:"ಅನುವಾದ ಸರಿಯೇ? 30 ಸೆಕೆಂಡುಗಳು, ಸಾಧ್ಯವಾದಷ್ಟು.",ur:"کیا ترجمہ درست ہے؟ 30 سیکنڈ، جتنے ہو سکیں۔"},
 ab_h:{de:"Artikel-Blitz",en:"Article blitz",hi:"आर्टिकल ब्लिट्ज़",ml:"ആർട്ടിക്കിൾ ബ്ലിറ്റ്സ്",ta:"ஆர்டிக்கிள் பிளிட்ஸ்",te:"ఆర్టికల్ బ్లిట్జ్",kn:"ಆರ್ಟಿಕಲ್ ಬ್ಲಿಟ್ಜ್",ur:"آرٹیکل بلٹز"},
 ab_k:{de:"der, die oder das? So viele wie möglich in 45 Sekunden.",en:"der, die or das? As many as you can in 45 seconds.",hi:"der, die या das? 45 सेकंड में जितने हो सकें।",ml:"der, die അല്ലെങ്കിൽ das? 45 സെക്കൻഡിൽ കഴിയുന്നത്ര.",ta:"der, die அல்லது das? 45 வினாடிகளில் முடிந்தவரை.",te:"der, die లేదా das? 45 సెకన్లలో వీలైనన్ని.",kn:"der, die ಅಥವಾ das? 45 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಸಾಧ್ಯವಾದಷ್ಟು.",ur:"der، die یا das؟ 45 سیکنڈ میں جتنے ہو سکیں۔"},
 ab_rek:{de:"Rekord",en:"Record",hi:"रिकॉर्ड",ml:"റെക്കോർഡ്",ta:"சாதனை",te:"రికార్డ్",kn:"ದಾಖಲೆ",ur:"ریکارڈ"},
