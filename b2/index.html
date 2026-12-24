@@ -342,6 +342,7 @@ button.qmode{width:100%;text-align:left;font:inherit;cursor:pointer}
 .z5stern{font-size:1.1rem}
 .z5eigen{margin-top:18px}.z5eigen summary{cursor:pointer}
 .z5wbl{margin:6px 0 0}
+.opts button{min-width:0;overflow-wrap:anywhere;hyphens:auto}.gregel{margin:8px 0 4px;padding:8px 12px;border-radius:12px;background:rgba(127,127,127,.1)}.gregel summary{cursor:pointer;font-weight:700}.gregel p{margin:8px 0 2px}
 #plbar{position:fixed;left:8px;right:8px;bottom:12px;z-index:6;max-width:520px;margin:0 auto;padding:8px 10px 10px;border-radius:18px;background:#1b2470;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.35)}@media(max-width:700px){#plbar{bottom:calc(72px + env(safe-area-inset-bottom))}}body.plauf{padding-bottom:180px}
 .plinfo{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:700;opacity:.9;margin:0 2px 6px}.plx{background:none;border:0;color:#fff;font-size:1.1rem;min-height:32px;min-width:36px;cursor:pointer}
 .plbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.plbtns button{min-height:48px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-size:1.25rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:1px}.plbtns button small{font-size:.65rem;font-weight:800}.plbtns .plpp{background:#f5a524;color:#1b2470;font-size:1.4rem}
@@ -4661,16 +4662,17 @@ function qSpiel(cfg){const blitz=cfg.modus==='blitz',rnd=QRNG(blitz?Math.floor(M
   if(blitz){bonus=r*5;if(r>(z.best||0)){z.best=r;extra=`<p>🏆 ${tx('q_rek_neu')}</p>`}}
   if(cfg.modus==='tag'&&z.tag!==heute()){z.tag=heute();z.tagR=r;z.tagT=sek;bonus=50;z.tage=(z.tage||0)+1}
   if(cfg.duell&&r*1000-sek>cfg.duell.r*1000-cfg.duell.t) z.siege=(z.siege||0)+1;
+  if(cfg.modus==='duell'&&!cfg.online){const g=S.qdg&&typeof S.qdg==='object'?S.qdg:{};g[cfg.seed>>>0]=[r,sek,Date.now()];const k=Object.keys(g).sort((a,b)=>g[b][2]-g[a][2]);k.slice(30).forEach(x=>delete g[x]);S.qdg=g}
   S.xp+=bonus;S.wx.x+=bonus;save();if(r>=3||!blitz) punkt(5);else{save()}
   if(bonus) setTimeout(()=>xpFlug(bonus),400);
   const erg=tx('q_erg').replace('{0}',r).replace('{1}',sek);if(cfg.online) try{onDuellFertig(cfg.online,r,sek)}catch(e){}
-  let teilen='';if((cfg.modus==='duell'||cfg.duell)&&!cfg.online){const code=b64e(JSON.stringify({s:cfg.seed,n:(S.name||'').slice(0,30)||'?',a:S.ava||'🙂',r,t:sek}));const link=WEBURL+'#duell-'+code;
-   const msg=tx('qd_msg').replace('{0}',S.name||'?').replace('{1}',erg)+' '+link;
+  let teilen='';if((cfg.modus==='duell'||cfg.duell)&&!cfg.online){const code=b64e(JSON.stringify({s:cfg.seed,n:(S.name||'').slice(0,30)||'?',a:S.ava||'🙂',r,t:sek,...(cfg.duell?{b:1}:{})}));const link=WEBURL+'#duell-'+code;
+   const msg=tx(cfg.duell?'qd_msg2':'qd_msg').replace('{0}',S.name||'?').replace('{1}',erg)+' '+link;
    teilen=`<div class="row" style="justify-content:center">${navigator.share?`<button class="a" id="qshare">${cfg.duell?tx('qd_back'):tx('qd_send')}</button>`:''}<a class="mini pbtn" target="_blank" rel="noopener" href="${waLink(msg)}">WhatsApp</a></div>`;
    setTimeout(()=>{const b=document.getElementById('qshare');b&&b.addEventListener('click',()=>navigator.share({text:msg}).catch(()=>{}))},0)}
   let vs='';if(cfg.duell){const d=cfg.duell,ich=r*1000-sek,er=d.r*1000-d.t;vs=`<div class="qvs"><div><span>${esc(d.a)}</span> <span class="small">${esc(d.n)}</span><b>${d.r}/10</b><span class="small">${d.t} s</span></div><b>vs</b><div><span>${esc(S.ava||'🙂')}</span> <span class="small">${esc(S.name||tx('g_du'))}</span><b>${r}/10</b><span class="small">${sek} s</span></div></div><h3>${ich>er?tx('qd_sieg'):ich<er?tx('qd_nieder').replace('{0}',esc(d.n)):tx('qd_gleich')}</h3>`}
   app.innerHTML=`<div class="wrap qres"><div class="card">${KALLE(r>=7?'jubel':'')}<h2>${tx('q_ende')}</h2><p class="qbig">${blitz?`✅ ${r}`:r+'/10'}</p>${blitz?'':`<p class="small">⏱ ${sek} s</p>`}${blitz?`<p class="small">🏆 ${tx('q_rek')}: ${z.best}</p>`:''}${extra}${vs}${teilen}${QF.length?`<div class="qfehl"><h3>${t('g_review')}</h3>${QF.slice(0,10).map(([fr,an,de])=>`<div class="qfz"><span class="small">${fr}</span><b${de?' lang="de"':''}>✓ ${an}</b></div>`).join('')}</div>`:''}
-   <div class="row" style="justify-content:center;margin-top:12px">${cfg.modus!=='tag'?`<a class="mini pbtn" href="${cfg.online?'#partner':'#quiz-'+(blitz?'blitz':schw?'schwach':'duell')}" id="qnoch">🔁 ${tx('q_noch')}</a>`:''}<a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
+   <div class="row" style="justify-content:center;margin-top:12px">${cfg.modus!=='tag'?`<a class="mini pbtn" href="${cfg.online?'#partner':'#quiz-'+(blitz?'blitz':schw?'schwach':'duell')}" id="qnoch">${cfg.modus==='duell'&&!cfg.online?'⚔️ '+tx('qd_rev'):'🔁 '+tx('q_noch')}</a>`:''}<a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
   const nb=document.getElementById('qnoch');nb&&nb.addEventListener('click',e=>{if(location.hash===nb.getAttribute('href')){e.preventDefault();route()}});
   if(r>=7||cfg.duell&&r*1000-sek>cfg.duell.r*1000-cfg.duell.t) try{ton('feier')}catch(e){}};
  zeig()}
@@ -4840,6 +4842,9 @@ function simSpiel(id){const x=SIM.find(y=>y.id===id);if(!x){simListe();return}le
    $('#sifb').innerHTML=`<div class="card" style="margin-top:10px"><p lang="de">✅ ${esc(c.e)}</p><div class="row"><button class="p" id="siw">${t('g_weiter')} ›</button></div></div>`;$('#siw').addEventListener('click',()=>{n++;zeig()});$('#siw').focus()}))};
  zeig()}
 function duellSeite(code){let d=null;try{const o=JSON.parse(b64d(code||''));if(o&&Number.isFinite(+o.s)) d={s:+o.s>>>0,n:String(o.n||'?').slice(0,30),a:String(o.a||'🙂').slice(0,8),r:Math.max(0,Math.min(10,+o.r||0)),t:Math.max(0,Math.min(3600,+o.t||0))}}catch(e){}
+ const gs=d&&S.qdg&&S.qdg[d.s];if(gs){const ich=gs[0]*1000-gs[1],er=d.r*1000-d.t;
+  app.innerHTML=`<div class="wrap qres"><div class="card">${KALLE(ich>=er?'jubel':'')}<h2>⚔️ ${tx('qd_h')}</h2><div class="qvs"><div><span>${esc(d.a)}</span> <span class="small">${esc(d.n)}</span><b>${d.r}/10</b><span class="small">${d.t} s</span></div><b>vs</b><div><span>${esc(S.ava||'🙂')}</span> <span class="small">${esc(S.name||tx('g_du'))}</span><b>${gs[0]}/10</b><span class="small">${gs[1]} s</span></div></div><h3>${ich>er?tx('qd_sieg'):ich<er?tx('qd_nieder').replace('{0}',esc(d.n)):tx('qd_gleich')}</h3><p class="small">${tx('qd_schon')}</p><div class="row" style="justify-content:center;margin-top:12px"><a class="a pbtn" href="#quiz-duell">⚔️ ${tx('qd_rev')}</a><a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
+  if(ich>er) try{ton('feier')}catch(e){}return}
  if(!d){app.innerHTML=`<div class="wrap"><p class="card">${tx('qd_kaputt')}</p><p><a href="#quiz">🎮 ${tx('qa_h')}</a></p></div>`;return}
  app.innerHTML=`<div class="wrap qres"><div class="card">${KALLE('jubel')}<h2>${tx('qd_von').replace('{0}',esc(d.n))}</h2><p class="qbig">${esc(d.a)} ${d.r}/10</p><p class="small">⏱ ${d.t} s</p><p>${tx('qd_t')}</p><button class="a" id="qgo">⚔️ ${tx('q_start')}</button></div></div>`;
  $('#qgo').addEventListener('click',()=>qSpiel({modus:'duell',seed:d.s,duell:d}))}
@@ -5862,13 +5867,14 @@ function profil(){const s=profilStats();const zt={z1:'o_z1',z2:'o_z2',z3:'o_z3',
  $('#pgo').addEventListener('click',()=>sicherungLaden($('#ptxt').value));freundeWire();fbWire();
 }
 /* ---------- Netzwerk: Lernpartner finden, Anfragen, Anfeuern, Podium ---------- */
-const GRUSS=['🤝 Anfrage angenommen','👏 Stark gemacht!','🔥 Weiter so!','💪 Du schaffst das!','⚔️ Lust auf ein Duell?','📚 Lass uns heute zusammen lernen!','🎉 Herzlichen Glückwunsch!'];
+const GRUSS=['🤝 Anfrage angenommen','👏 Stark gemacht!','🔥 Weiter so!','💪 Du schaffst das!','⚔️ Lust auf ein Duell?','📚 Lass uns heute zusammen lernen!','🎉 Herzlichen Glückwunsch!','👋 hat dich als Lernpartner hinzugefügt'];
 let ONEIN=null,ONSU=null;
 const ONANF=()=>Array.isArray(S.onAnf)?S.onAnf:[];
 async function netzSync(){if(!ON()) return;let e=[];try{e=await sbRpc('b2_eingang',onAuth())||[]}catch(x){return}ONEIN=e;
  if(!S.onSeen||typeof S.onSeen!=='object') S.onSeen={};let neuP=false,t=0;
  for(const x of e){const k=(x.typ==='anfrage'?'a':'g')+x.von+'|'+x.erstellt;if(S.onSeen[k]) continue;S.onSeen[k]=1;
-  if(x.typ==='gruss'&&x.art===0&&!ONP().includes(x.von)){S.onp=[...ONP(),x.von];S.onAnf=ONANF().filter(c=>c!==x.von);neuP=true}
+  if(x.typ==='gruss'&&x.art===7&&ONP().includes(x.von)) continue;
+  if(x.typ==='gruss'&&(x.art===0||x.art===7)&&!ONP().includes(x.von)){S.onp=[...ONP(),x.von];S.onAnf=ONANF().filter(c=>c!==x.von);neuP=true}
   const msg=x.typ==='anfrage'?tx('lp_neu_anfr').replace('{0}',x.name||'?'):x.art===0?tx('lp_angenommen').replace('{0}',x.name||'?'):(x.name||'?')+': '+(GRUSS[x.art]||'');
   setTimeout(()=>{try{toast(`<a href="#partner">${esc(msg)}</a>`)}catch(_){}},1500+t*2800);t++}
  if(neuP){try{ONPA=await sbRpc('b2_partner',{p_codes:ONP()})||ONPA}catch(_){}}
@@ -5887,7 +5893,7 @@ function netzWire(){const neu=()=>partnerSeite(true);
  app.querySelectorAll('[data-lpja],[data-lpnein]').forEach(b=>b.addEventListener('click',()=>{const von=b.dataset.lpja||b.dataset.lpnein,ja=!!b.dataset.lpja;b.disabled=true;
   sbRpc('b2_anfrage_antwort',{...onAuth(),p_von:von,p_ja:ja}).then(async()=>{ONEIN=(ONEIN||[]).filter(x=>!(x.typ==='anfrage'&&x.von===von));if(ja&&!ONP().includes(von)){S.onp=[...ONP(),von];save();try{ONPA=await sbRpc('b2_partner',{p_codes:ONP()})}catch(_){}}neu()}).catch(()=>{toast(tx('lp_fehler'));b.disabled=false})}));
  app.querySelectorAll('[data-lpcheer]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.lpcheer,row=b.closest('.fr');const alt=app.querySelector('.lpcheer');if(alt){const w=alt.dataset.c;alt.remove();if(w===c) return}
-  const d=document.createElement('div');d.className='lpcheer';d.dataset.c=c;d.innerHTML=GRUSS.slice(1).map((g,i)=>`<button class="mini" data-art="${i+1}" lang="de">${g}</button>`).join('');row.after(d);
+  const d=document.createElement('div');d.className='lpcheer';d.dataset.c=c;d.innerHTML=GRUSS.slice(1,7).map((g,i)=>`<button class="mini" data-art="${i+1}" lang="de">${g}</button>`).join('');row.after(d);
   d.querySelectorAll('[data-art]').forEach(x=>x.addEventListener('click',()=>{d.querySelectorAll('button').forEach(y=>y.disabled=true);sbRpc('b2_gruss_neu',{...onAuth(),p_an:c,p_art:+x.dataset.art}).then(()=>{toast('✓ '+esc(x.textContent));d.remove()}).catch(()=>{toast(tx('lp_fehler'));d.remove()})}))}));
  const sw=$('#lpsuch');sw&&sw.addEventListener('change',()=>{const an=sw.checked;if(an&&!(S.name||'').trim()){sw.checked=false;toast(tx('lp_name_noetig'));return}
   sbRpc('b2_suchbar',{...onAuth(),p_an:an}).then(()=>{S.onSuch=an;save()}).catch(()=>{sw.checked=!an;toast(tx('lp_fehler'))})});
@@ -5908,6 +5914,8 @@ async function onSync(force){if(!ON()) return;if(!force&&Date.now()-ONT<90000) r
  await netzSync();
  const [pa,du]=await Promise.all([ONP().length?sbRpc('b2_partner',{p_codes:ONP()}):[],sbRpc('b2_duelle',onAuth())]);ONPA=pa||[];ONDU=du||[];
  if(!S.onSeen||typeof S.onSeen!=='object') S.onSeen={};const me=ON().c;let neu=0;
+ {const add=[...new Set(ONDU.map(d=>d.von===me?d.an:d.von))].filter(c=>c&&c!==me&&!ONP().includes(c));if(add.length){S.onp=[...ONP(),...add];save();try{ONPA=await sbRpc('b2_partner',{p_codes:ONP()})||ONPA}catch(_){}}}
+ {if(!Array.isArray(S.onHi)) S.onHi=[];ONP().filter(c=>!S.onHi.includes(c)).slice(0,5).forEach(c=>sbRpc('b2_gruss_neu',{...onAuth(),p_an:c,p_art:7}).then(ok=>{if(ok&&!S.onHi.includes(c)){S.onHi.push(c);save()}}).catch(()=>{}))}
  for(const d of ONDU) if(d.an===me&&d.an_r==null&&!S.onSeen[d.id]){S.onSeen[d.id]=1;neu++;if(neu===1) setTimeout(()=>{try{toast(`<a href="#partner">${esc(tx('lp_neu_t').replace('{0}',d.gegner_name||'?'))}</a>`)}catch(e){}},900)}
  for(const k of Object.keys(S.onSeen)) if(/^[ag][A-Z2-9]{6}\|/.test(k)?ONEIN&&!ONEIN.some(x=>(x.typ==='anfrage'?'a':'g')+x.von+'|'+x.erstellt===k):!ONDU.some(d=>d.id===k)) delete S.onSeen[k];
  for(const d of ONDU) if(d.von!==me&&!ONP().includes(d.von)){S.onp=[...ONP(),d.von];}
@@ -5915,7 +5923,7 @@ async function onSync(force){if(!ON()) return;if(!force&&Date.now()-ONT<90000) r
 function lpNoteHTML(){const o=ON();if(!o) return '';const d=(ONDU||[]).filter(x=>x.an===o.c&&x.an_r==null).length,a=(ONEIN||[]).filter(x=>x.typ==='anfrage').length;
  if(!d&&!a) return '';return `<a class="lpnote" href="#partner">${d?'⚔️ '+esc(tx('lp_note_d').replace('{0}',d)):''}${d&&a?' · ':''}${a?'🤝 '+esc(tx('lp_note_a').replace('{0}',a)):''} ›</a>`}
 function lpNoteNeu(){const n=document.getElementById('lpnote');if(n) n.innerHTML=lpNoteHTML()}
-function onTick(){if(!ON()||!navigator.onLine) return;onSync(false).then(()=>{if(CURB==='partner'&&!document.querySelector('input:focus')) partnerSeite(true);try{lpNoteNeu()}catch(e){}}).catch(()=>{})}
+function onTick(){if(!ON()||!navigator.onLine) return;onSync(false).then(()=>{if(CURB==='partner'&&!document.querySelector('input:focus')&&!app.querySelector('.qtop,.qres')) partnerSeite(true);try{lpNoteNeu()}catch(e){}}).catch(()=>{})}
 function onDuellFertig(o,r,t){if(!ON()) return;
  if(o.neu) sbRpc('b2_duell_neu',{...onAuth(),p_an:o.neu,p_seed:o.seed,p_r:r,p_t:Math.min(3600,t)}).then(()=>{toast(esc(tx('lp_gesendet').replace('{0}',o.name||'?')));ONT=0}).catch(()=>toast(tx('lp_fehler')));
  else if(o.id) sbRpc('b2_duell_antwort',{...onAuth(),p_id:o.id,p_r:r,p_t:Math.min(3600,t)}).then(()=>{ONT=0;onSync(true).catch(()=>{})}).catch(()=>toast(tx('lp_fehler')))}
@@ -5951,7 +5959,7 @@ function partnerSeite(nurNeu){const o=ON();
  app.querySelectorAll('[data-lpduell]').forEach(b=>b.addEventListener('click',()=>{const seed=Math.floor(Math.random()*4294967295);qSpiel({modus:'online',seed,online:{neu:b.dataset.lpduell,seed,name:b.dataset.lpname}})}));
  app.querySelectorAll('[data-lpspiel]').forEach(b=>b.addEventListener('click',()=>{const d=D.find(x=>x.id===b.dataset.lpspiel);if(!d) return;qSpiel({modus:'online',seed:+d.seed>>>0,online:{id:d.id},duell:{n:String(d.gegner_name||'?').slice(0,30),a:String(d.gegner_ava||'🙂').slice(0,8),r:d.von_r,t:d.von_t}})}));
  try{netzWire()}catch(e){}
- $('#lpaus').addEventListener('click',()=>{if(!confirm(tx('lp_aus_frage'))) return;sbRpc('b2_loeschen',onAuth()).catch(()=>{}).finally(()=>{S.on=null;S.onp=[];S.onSeen={};S.onSuch=false;S.onAnf=[];ONPA=null;ONDU=null;ONEIN=null;ONSU=null;save();partnerSeite()})});
+ $('#lpaus').addEventListener('click',()=>{if(!confirm(tx('lp_aus_frage'))) return;sbRpc('b2_loeschen',onAuth()).catch(()=>{}).finally(()=>{S.on=null;S.onp=[];S.onHi=[];S.onSeen={};S.onSuch=false;S.onAnf=[];ONPA=null;ONDU=null;ONEIN=null;ONSU=null;save();partnerSeite()})});
  if(!nurNeu&&navigator.onLine) onSync(true).then(()=>{if(CURB==='partner'&&!document.querySelector('input:focus')) partnerSeite(true)}).catch(()=>{if(ONPA==null){ONPA=[];partnerSeite(true)}})}
 /* ---------- Online-Sicherung (freiwillig, Supabase, Schlüssel = ID + Geheimnis) ---------- */
 const CLZ='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -6131,6 +6139,7 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+gr_zeig:{de:"Regel anzeigen (erst selbst probieren)",en:"Show the rule (try yourself first)",hi:"नियम दिखाएँ (पहले खुद कोशिश करें)",ml:"നിയമം കാണിക്കുക (ആദ്യം സ്വയം ശ്രമിക്കൂ)",ta:"விதியைக் காட்டு (முதலில் நீங்களே முயலுங்கள்)",te:"నియమం చూపించు (ముందు మీరే ప్రయత్నించండి)",kn:"ನಿಯಮ ತೋರಿಸಿ (ಮೊದಲು ನೀವೇ ಪ್ರಯತ್ನಿಸಿ)",ur:"قاعدہ دکھائیں (پہلے خود کوشش کریں)"},
 pl_h:{de:"Audio-Player",en:"Audio player",hi:"ऑडियो प्लेयर",ml:"ഓഡിയോ പ്ലേയർ",ta:"ஆடியோ பிளேயர்",te:"ఆడియో ప్లేయర్",kn:"ಆಡಿಯೋ ಪ್ಲೇಯರ್",ur:"آڈیو پلیئر"},
 pl_zu:{de:"Schließen",en:"Close",hi:"बंद करें",ml:"അടയ്ക്കുക",ta:"மூடு",te:"మూసివేయండి",kn:"ಮುಚ್ಚಿ",ur:"بند کریں"},
 pl_satz:{de:"Satz",en:"Sentence",hi:"वाक्य",ml:"വാക്യം",ta:"வாக்கியம்",te:"వాక్యం",kn:"ವಾಕ್ಯ",ur:"جملہ"},
@@ -6539,6 +6548,9 @@ q_noch:{de:"Nochmal",en:"Play again",hi:"फिर से",ml:"വീണ്ട�
 q_heute:{de:"Heute schon gespielt. Morgen gibt es neue Fragen.",en:"Already played today. New questions tomorrow.",hi:"आज खेल लिया। कल नए सवाल।",ml:"ഇന്ന് കളിച്ചു. നാളെ പുതിയ ചോദ്യങ്ങൾ.",ta:"இன்று விளையாடியாகிவிட்டது. நாளை புதிய கேள்விகள்.",te:"ఈరోజు ఆడేశారు. రేపు కొత్త ప్రశ్నలు.",kn:"ಇಂದು ಆಡಿದ್ದೀರಿ. ನಾಳೆ ಹೊಸ ಪ್ರಶ್ನೆಗಳು.",ur:"آج کھیل لیا۔ کل نئے سوال۔"},
 q_erg:{de:"{0}/10 in {1} s",en:"{0}/10 in {1} s",hi:"{0}/10, {1} सेकंड में",ml:"{0}/10, {1} സെക്കൻഡിൽ",ta:"{0}/10, {1} வினாடிகளில்",te:"{0}/10, {1} సెకన్లలో",kn:"{0}/10, {1} ಸೆಕೆಂಡ್‌ನಲ್ಲಿ",ur:"{0}/10، {1} سیکنڈ میں"},
 qd_send:{de:"Herausforderung senden",en:"Send challenge",hi:"चुनौती भेजें",ml:"വെല്ലുവിളി അയയ്ക്കുക",ta:"சவால் அனுப்பு",te:"సవాలు పంపండి",kn:"ಸವಾಲು ಕಳುಹಿಸಿ",ur:"چیلنج بھیجیں"},
+qd_msg2:{de:"{0} hat dein B2-Quiz-Duell gespielt: {1}. Öffne den Link für das Ergebnis.",en:"{0} played your B2 quiz duel: {1}. Open the link to see who won.",hi:"{0} ने तुम्हारा B2 क्विज़ मुकाबला खेला: {1}. नतीजा देखने के लिए लिंक खोलो.",ml:"{0} നിന്റെ B2 ക്വിസ് മത്സരം കളിച്ചു: {1}. ഫലം കാണാൻ ലിങ്ക് തുറക്കൂ.",ta:"{0} உன் B2 வினாடி வினா போட்டியை விளையாடினார்: {1}. முடிவைப் பார்க்க இணைப்பைத் திற.",te:"{0} నీ B2 క్విజ్ పోటీ ఆడారు: {1}. ఫలితం చూడటానికి లింక్ తెరువు.",kn:"{0} ನಿನ್ನ B2 ಕ್ವಿಜ್ ಪಂದ್ಯ ಆಡಿದರು: {1}. ಫಲಿತಾಂಶ ನೋಡಲು ಲಿಂಕ್ ತೆರೆ.",ur:"{0} نے تمہارا B2 کوئز مقابلہ کھیلا: {1}۔ نتیجہ دیکھنے کے لیے لنک کھولو۔"},
+qd_rev:{de:"Revanche (neue Fragen)",en:"Rematch (new questions)",hi:"दोबारा मुकाबला (नए सवाल)",ml:"വീണ്ടും മത്സരം (പുതിയ ചോദ്യങ്ങൾ)",ta:"மறு போட்டி (புதிய கேள்விகள்)",te:"మళ్ళీ పోటీ (కొత్త ప్రశ్నలు)",kn:"ಮರುಪಂದ್ಯ (ಹೊಸ ಪ್ರಶ್ನೆಗಳು)",ur:"دوبارہ مقابلہ (نئے سوال)"},
+qd_schon:{de:"Dieses Duell hast du schon gespielt.",en:"You have already played this duel.",hi:"यह मुकाबला तुम पहले ही खेल चुके हो.",ml:"ഈ മത്സരം നീ ഇതിനകം കളിച്ചു.",ta:"இந்தப் போட்டியை நீ ஏற்கனவே விளையாடிவிட்டாய்.",te:"ఈ పోటీ నువ్వు ఇప్పటికే ఆడావు.",kn:"ಈ ಪಂದ್ಯವನ್ನು ನೀನು ಈಗಾಗಲೇ ಆಡಿದ್ದೀಯ.",ur:"یہ مقابلہ تم پہلے ہی کھیل چکے ہو۔"},
 qd_back:{de:"Ergebnis zurückschicken",en:"Send your result back",hi:"अपना नतीजा वापस भेजें",ml:"ഫലം തിരിച്ചയയ്ക്കുക",ta:"முடிவைத் திருப்பி அனுப்பு",te:"ఫలితాన్ని తిరిగి పంపండి",kn:"ಫಲಿತಾಂಶ ಹಿಂದೆ ಕಳುಹಿಸಿ",ur:"نتیجہ واپس بھیجیں"},
 qd_msg:{de:"{0} fordert dich im B2-Quiz-Duell heraus: {1}. Schaffst du mehr?",en:"{0} challenges you to a B2 quiz duel: {1}. Can you beat it?",hi:"{0} ने आपको B2 क्विज़ मुकाबले की चुनौती दी है: {1}। क्या आप ज़्यादा कर सकते हैं?",ml:"{0} നിങ്ങളെ B2 ക്വിസ് ഡ്യുവലിന് വെല്ലുവിളിക്കുന്നു: {1}. മറികടക്കാമോ?",ta:"{0} உங்களை B2 வினாடி வினா சண்டைக்கு அழைக்கிறார்: {1}. மிஞ்ச முடியுமா?",te:"{0} మిమ్మల్ని B2 క్విజ్ ద్వంద్వానికి సవాలు చేశారు: {1}. మించగలరా?",kn:"{0} ನಿಮಗೆ B2 ಕ್ವಿಜ್ ದ್ವಂದ್ವದ ಸವಾಲು ಹಾಕಿದ್ದಾರೆ: {1}. ಮೀರಿಸಬಲ್ಲಿರಾ?",ur:"{0} نے آپ کو B2 کوئز مقابلے کا چیلنج دیا ہے: {1}۔ کیا آپ زیادہ کر سکتے ہیں؟"},
 qd_von:{de:"{0} fordert dich heraus!",en:"{0} challenges you!",hi:"{0} ने आपको चुनौती दी!",ml:"{0} നിങ്ങളെ വെല്ലുവിളിക്കുന്നു!",ta:"{0} உங்களுக்கு சவால் விடுகிறார்!",te:"{0} మీకు సవాలు చేశారు!",kn:"{0} ನಿಮಗೆ ಸವಾಲು ಹಾಕಿದ್ದಾರೆ!",ur:"{0} نے آپ کو چیلنج کیا!"},
@@ -6925,16 +6937,16 @@ function grammatik(x){
     const [satz,o]=items[i];
     app.innerHTML=`<div class="wrap"><p><a href="#grammatik">${t('zurueck')}</a></p>
      <span class="tag">${esc(x.titel)} · ${i+1}/${items.length}</span>
-     <p class="small">${esc(ginfo(x))}</p>
+     <details class="gregel" id="gregel"><summary>💡 ${tx('gr_zeig')}</summary><p class="small">${esc(ginfo(x))}</p></details>
      ${AUFG(satz)}<div class="flash" style="cursor:default">${esc(satz)}</div>
-     <div class="opts" style="margin-top:14px">${o.map((t,k)=>`<button data-k="${k}" style="flex:1 1 30%">${esc(t[0])}</button>`).join('')}</div>
+     <div class="opts" lang="de" style="margin-top:14px">${o.map((t,k)=>`<button data-k="${k}" style="flex:1 1 30%">${esc(t[0])}</button>`).join('')}</div>
      <div id="fb" class="row"></div></div>`;
     app.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{
       if(app.querySelector('.right')) return;
       const k=+b.dataset.k,ok=o[k][1],richtig=o.findIndex(t=>t[1]);
       app.querySelectorAll('[data-k]')[richtig].classList.add('right');
       if(ok) r++; else {b.classList.add('wrong');falsch.push(satz.replace('___',o[richtig][0]));fehlerAdd('grammatik-'+x.id,x.titel,satz,o[richtig][0],o.map(z=>z[0]))}
-      $('#fb').innerHTML=`<b>${ok?t('g_richtig'):t('g_falsch')}</b><button class="p" id="nx">${t('g_weiter')}</button>`;
+      $('#fb').innerHTML=`<b>${ok?t('g_richtig'):t('g_falsch')}</b><button class="p" id="nx">${t('g_weiter')}</button>`;try{if(!ok) $('#gregel').open=true}catch(e){}
       $('#nx').addEventListener('click',()=>{i++;draw()});$('#nx').focus();
     }));
   };draw();
