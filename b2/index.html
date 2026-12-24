@@ -177,6 +177,7 @@ body:has(.welcome) #tabs{display:none!important}
 .modges{margin:-4px 0 10px}.tcard input{margin-top:8px;min-height:44px;border-radius:10px;border:1px solid light-dark(#d5d9e6,#323a6e);padding:6px 10px;width:100%;font:inherit;background:light-dark(#fff,#1b2147);color:inherit}
 .row.kchips.kchips{flex-wrap:wrap!important;overflow:visible;margin:8px 0;padding:0}.kmehr{border-style:dashed!important}
 .qfehl{text-align:start;margin-top:14px}.qfehl h3{margin:0 0 6px}.qfz{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:12px;background:var(--soft);margin-bottom:6px}.qfz b{color:light-dark(#1f8a4c,#7be3a6)}
+.welcome .qbar{display:block;background:rgba(255,255,255,.25)}.welcome .qbar i{display:block;height:10px;background:#ffd166;border-radius:8px}
 .kdet{margin-top:12px}.kdet>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:var(--soft);border:1px solid light-dark(#d5d9e6,#323a6e);cursor:pointer;list-style:none}.kdet>summary::-webkit-details-marker{display:none}.kdn{font-weight:800;font-size:1.25em}.kdet>summary .small::after{content:' ▾'}.kdet[open]>summary .small::after{content:' ▴'}.kdet[open]>summary{margin-bottom:8px}
 .sodet summary{cursor:pointer;font-size:1.1em;list-style-position:inside}.sodet[open] summary{margin-bottom:8px}.sodet summary::after{content:' ▾';opacity:.6}.sodet[open] summary::after{content:' ▴'}.welcome .wrap>svg{max-width:220px;display:block;margin:0 auto 8px}.wlgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;max-width:520px}
 .wl{min-height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:1.1rem;font-weight:600;cursor:pointer}
@@ -3711,6 +3712,32 @@ function qSpiel(cfg){const blitz=cfg.modus==='blitz',rnd=QRNG(blitz?Math.floor(M
   const nb=document.getElementById('qnoch');nb&&nb.addEventListener('click',e=>{if(location.hash===nb.getAttribute('href')){e.preventDefault();route()}});
   if(r>=7||cfg.duell&&r*1000-sek>cfg.duell.r*1000-cfg.duell.t) try{ton('feier')}catch(e){}};
  zeig()}
+/* ---------- Einstufungstest: je Niveau 5 Fragen, ab 4 richtig weiter ---------- */
+function einstufung(w){const PRO=5,OK=4,t0=Date.now();let li=0,n=0,r=0,nr=0;const erg=[];
+ const pool=niv=>mischen((typeof QUIZ!=='undefined'?QUIZ:[]).filter(q=>q&&q.niveau===niv&&(q.typ==='mc'||q.typ==='luecke')&&Array.isArray(q.opts)&&q.opts.length>=2&&q.frage)).slice(0,PRO);
+ let F=pool(NIV[0]);
+ const huelle=h=>{app.innerHTML=`<section class="hero welcome wiz"><div class="wrap">${h}<p class="small" style="color:inherit;opacity:.85;margin-top:16px"><a href="#" id="esback" style="color:inherit">${t('zurueck')}</a></p></div></section>`;window.scrollTo(0,0);
+  $('#esback').addEventListener('click',e=>{e.preventDefault();if(w) welcome(4);else location.hash='einstellungen'})};
+ const fertig=()=>{let niv=NIV[li]||'B2';const alle=li>=NIV.length;if(alle) niv='B2';
+  S.einst={niv,d:heute(),e:erg.map(x=>x.join(':')).join(','),s:Math.round((Date.now()-t0)/1000)};save();
+  huelle(`<h1>${tx('es_erg').replace('{0}',niv)}</h1><div class="wsum">${erg.map(([n2,r2,a2])=>`<p>${r2>=OK?'✅':'❌'} ${n2}: ${r2}/${a2}</p>`).join('')}</div><p>${alle?tx('es_b2'):tx('es_info')}</p>
+   <div class="row" style="margin-top:16px"><button class="a weiter" id="eslos">${tx('es_los').replace('{0}',niv)}</button><button class="wl" id="esselbst" style="padding:0 18px">${tx('es_selbst')}</button></div>`);
+  try{if(alle||li>=2) konfetti()}catch(e){}
+  $('#eslos').addEventListener('click',()=>{S.niveau=niv;save();if(w) welcome(5);else location.hash='start'});
+  $('#esselbst').addEventListener('click',()=>{if(w) welcome(4);else location.hash='einstellungen'})};
+ const weiter=ok=>{if(ok) r++;n++;nr++;
+  if(n>=F.length){erg.push([NIV[li],r,F.length]);if(r>=OK&&F.length>=OK&&li<NIV.length-1){li++;n=0;r=0;F=pool(NIV[li]);if(F.length<OK) return fertig();return zeig()}if(r>=OK&&F.length>=OK) li=NIV.length;return fertig()}
+  zeig()};
+ const zeig=()=>{const q=F[n],ix=mischen(q.opts.map((_,j)=>j)),u=q.typ==='mc'&&q.ue&&(q.ue[S.lang]||q.ue.en);
+  huelle(`<p class="wstep">${NIV[li]} · ${tx('es_frage')} ${nr+1}</p><div class="qbar" style="margin:6px 0 14px;height:10px;min-height:10px"><i style="width:${Math.min(100,nr/(PRO*NIV.length)*100)}%"></i></div>
+   <h2 class="wq" lang="de">${esc(q.frage)}</h2>${u&&S.lang!=='de'?`<p class="small" style="color:inherit;opacity:.85">${esc(u)}</p>`:''}
+   <div class="wopts">${ix.map(j=>`<button class="wo" data-eo="${j}" lang="de"><b>${esc(q.opts[j])}</b></button>`).join('')}</div>
+   <div class="row" style="margin-top:12px"><button class="wl" id="esweiss" style="padding:0 18px">🤷 ${tx('es_weiss')}</button></div>`);
+  app.querySelectorAll('[data-eo]').forEach(b=>b.addEventListener('click',()=>weiter(+b.dataset.eo===0)));
+  $('#esweiss').addEventListener('click',()=>weiter(false))};
+ if(F.length<OK){if(w) welcome(4);else location.hash='einstellungen';return}
+ huelle(`<h1>🧪 ${tx('es_h')}</h1><p>${tx('es_t')}</p><div class="row" style="margin-top:16px"><button class="a weiter" id="esgo">${tx('es_start')}</button></div>`);
+ $('#esgo').addEventListener('click',zeig)}
 function duellSeite(code){let d=null;try{const o=JSON.parse(b64d(code||''));if(o&&Number.isFinite(+o.s)) d={s:+o.s>>>0,n:String(o.n||'?').slice(0,30),a:String(o.a||'🙂').slice(0,8),r:Math.max(0,Math.min(10,+o.r||0)),t:Math.max(0,Math.min(3600,+o.t||0))}}catch(e){}
  if(!d){app.innerHTML=`<div class="wrap"><p class="card">${tx('qd_kaputt')}</p><p><a href="#quiz">🎮 ${tx('qa_h')}</a></p></div>`;return}
  app.innerHTML=`<div class="wrap qres"><div class="card">${KALLE('jubel')}<h2>${tx('qd_von').replace('{0}',esc(d.n))}</h2><p class="qbig">${esc(d.a)} ${d.r}/10</p><p class="small">⏱ ${d.t} s</p><p>${tx('qd_t')}</p><button class="a" id="qgo">⚔️ ${tx('q_start')}</button></div></div>`;
@@ -4172,7 +4199,7 @@ function einstellungen(){
   app.innerHTML=`<div class="wrap"><h2>⚙︎ ${t('set_h')}</h2>
    <div class="card"><h3>${t('sprache')}</h3><div class="wlgrid set">${LANGS.map(([k,n])=>`<button class="opt${S.lang===k?' sel':''}" data-sl="${k}" lang="${k}">${n}</button>`).join('')}</div></div>
    <div class="card" style="margin-top:12px"><h3>${t('b_dein')}</h3><div class="opts">${['pflege','arzt','ing','it','handwerk','gastro','buero','andere'].map(b=>`<button class="opt${S.bereich===b?' sel':''}" data-ber="${b}">${t('b_'+b)}</button>`).join('')}</div></div>
-   <div class="card" style="margin-top:12px"><h3>${t('k_dein')}</h3><div class="opts">${NIV.map(n=>`<button class="opt${S.niveau===n?' sel':''}" data-n="${n}">${n}</button>`).join('')}</div><p><a href="#setup">${t('o_anpassen')}</a></p></div>
+   <div class="card" style="margin-top:12px"><h3>${t('k_dein')}</h3><div class="opts">${NIV.map(n=>`<button class="opt${S.niveau===n?' sel':''}" data-n="${n}">${n}</button>`).join('')}</div><p><a href="#einstufung">🧪 ${tx('es_h')}</a> · <a href="#setup">${t('o_anpassen')}</a></p></div>
    <div class="card" style="margin-top:12px"><h3>${t('o_zeit_q')}</h3><div class="opts">${[30,60,120,240].map(m=>`<button class="opt${S.minuten===m?' sel':''}" data-m="${m}">${ZEITTXT(m)}</button>`).join('')}</div><p class="small">${t('o_proTag',ZEITTXT(S.minuten||60),ZIEL)}</p></div>
    <div class="card" style="margin-top:12px"><h3>${t('termin')}</h3><input type="date" id="sdate" value="${esc(S.pruefung)}" style="min-height:48px;border-radius:12px;border:1px solid #cfd5ea;padding:8px 12px;font:inherit"> <a href="#probe-anm">${t('a_wo')}</a></div>
    ${erinHTML()}
@@ -4206,7 +4233,7 @@ function welcome(step){
   if(step===1) body=`${HEROART}<h1>B2 Startklar</h1><p>Sprache wählen · Choose your language · भाषा चुनें</p><div class="wlgrid">${LANGS.map(([k,n])=>`<button class="wl" data-wl="${k}" lang="${k}">${n}</button>`).join('')}</div>`;
   else if(step===2) body=`${kopf(1)}<h1>${t('w_hi')}</h1><h2 class="wq">${t('o_ziel_q')}</h2>${opt([['z1',t('o_z1')],['z2',t('o_z2')],['z3',t('o_z3')],['z4',t('o_z4')]],S.zielTyp)}`;
   else if(step===3) body=`${kopf(2)}<h2 class="wq">${t('b_q')}</h2>${opt([['pflege',t('b_pflege'),t('b_pf_t')],['arzt',t('b_arzt'),t('b_arzt_t')],['ing',t('b_ing'),t('b_ing_t')],['it',t('b_it')],['handwerk',t('b_handwerk')],['gastro',t('b_gastro')],['buero',t('b_buero')],['andere',t('b_andere')]],S.bereich)}`;
-  else if(step===4) body=`${kopf(3)}<h2 class="wq">${t('o_niv_q')}</h2>${opt([['A1',t('o_n1')],['A2',t('o_n2')],['B1',t('o_n3')],['B2',t('o_n4')]],S.niveau)}`;
+  else if(step===4) body=`${kopf(3)}<h2 class="wq">${t('o_niv_q')}</h2>${opt([['A1',t('o_n1')],['A2',t('o_n2')],['B1',t('o_n3')],['B2',t('o_n4')]],S.niveau)}<div class="wopts" style="margin-top:10px"><button class="wo estest" id="west"><b>🧪 ${tx('es_btn')}</b><span>${tx('es_h')} · 5–10 min</span></button></div>`;
   else if(step===5) body=`${kopf(4)}<h2 class="wq">${t('o_zeit_q')}</h2>${opt([[30,t('o_t10'),ZEITTXT(30)],[60,t('o_t20'),ZEITTXT(60)],[120,t('o_t30'),ZEITTXT(120)],[240,t('o_t60'),ZEITTXT(240)]],S.minuten)}`;
   else if(step===6) body=`${kopf(5)}<h2 class="wq">${t('o_datum_q')}</h2>
      <input type="date" id="wdate" value="${esc(S.pruefung)}" aria-label="${esc(t('termin'))}" style="min-height:48px;border-radius:12px;border:0;padding:8px 12px;width:100%;max-width:340px;font:inherit">
@@ -4229,7 +4256,7 @@ function welcome(step){
   app.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;
     if(step===2) S.zielTyp=v;else if(step===3) S.bereich=v;else if(step===4) S.niveau=v;else if(step===5){S.minuten=+v;ZIEL=S.ziel=KMIN[+v]}
     save();welcome(step+1)}));
-  const wb=$('#wback');wb&&wb.addEventListener('click',e=>{e.preventDefault();welcome(step===7?5:step-1)});
+  const wb=$('#wback');wb&&wb.addEventListener('click',e=>{e.preventDefault();welcome(step===7?5:step-1)});const we=$('#west');we&&we.addEventListener('click',()=>einstufung(true));
   if(step===6){$('#wgo').addEventListener('click',()=>{S.pruefung=$('#wdate').value||S.pruefung;save();welcome(7)});$('#wskip').addEventListener('click',()=>{S.pruefung='';save();welcome(7)})}
   if(step===7) $('#wfin').addEventListener('click',()=>{S.ok=true;save();if(location.hash==='#start') route();else location.hash='start'});
 }
@@ -4444,7 +4471,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;if(CURB==='s
 addEventListener('appinstalled',()=>{BIP=null;route()});
 /* ---------- Automatische Updates ---------- */
 let UPD=false;
-const updSicher=()=>{const r=(location.hash||'#start').slice(1);return !S.prun&&!r.includes('-')&&!['runde','wortschatz','fehler','ueben','setup','dialog'].includes(r)&&!document.querySelector('.welcome')&&![...document.querySelectorAll('textarea')].some(x=>x.value.trim())};
+const updSicher=()=>{const r=(location.hash||'#start').slice(1);return !S.prun&&!r.includes('-')&&!['runde','wortschatz','fehler','ueben','setup','dialog','einstufung'].includes(r)&&!document.querySelector('.welcome')&&![...document.querySelectorAll('textarea')].some(x=>x.value.trim())};
 function updLaden(){try{save()}catch(e){}toast(t('upd_laden'));setTimeout(()=>location.reload(),700)}
 function updBereit(){if(UPD) return;UPD=true;if(updSicher()&&document.visibilityState==='visible') return updLaden();
  const d=document.createElement('div');d.id='updbar';d.className='updbar';d.innerHTML=`<span>${t('upd_neu')}</span><button class="p" id="updgo">${t('upd_btn')}</button>`;document.body.appendChild(d);
@@ -4486,6 +4513,17 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+es_h:{"de": "Einstufungstest", "en": "Placement test", "hi": "स्तर परीक्षा", "ml": "നില നിർണയ പരീക്ഷ", "ta": "நிலை அறியும் தேர்வு", "te": "స్థాయి పరీక్ష", "kn": "ಮಟ್ಟ ಪರೀಕ್ಷೆ", "ur": "سطح کا ٹیسٹ"},
+es_btn:{"de": "Weiß ich nicht: kurzer Test", "en": "Not sure? Take a short test", "hi": "पता नहीं? छोटा टेस्ट करें", "ml": "ഉറപ്പില്ലേ? ചെറിയ ടെസ്റ്റ് ചെയ്യൂ", "ta": "தெரியவில்லையா? சிறிய தேர்வு செய்யுங்கள்", "te": "తెలియదా? చిన్న పరీక్ష చేయండి", "kn": "ಗೊತ್ತಿಲ್ಲವೇ? ಸಣ್ಣ ಪರೀಕ್ಷೆ ಮಾಡಿ", "ur": "معلوم نہیں؟ مختصر ٹیسٹ دیں"},
+es_t:{"de": "Bis zu 20 Fragen, ca. 5–10 Minuten. Wir fangen leicht an und werden schwerer. Rate nicht: Wenn du es nicht weißt, tippe „Weiß ich nicht“. Danach startest du auf dem passenden Niveau.", "en": "Up to 20 questions, about 5–10 minutes. We start easy and get harder. Don't guess: if you don't know, tap “I don't know”. Then you start at the right level.", "hi": "अधिकतम 20 सवाल, लगभग 5–10 मिनट। हम आसान से शुरू करके कठिन होते जाते हैं। अंदाज़ा न लगाएँ: अगर नहीं पता, तो „पता नहीं“ दबाएँ। फिर आप सही स्तर से शुरू करेंगे।", "ml": "പരമാവധി 20 ചോദ്യങ്ങൾ, ഏകദേശം 5–10 മിനിറ്റ്. എളുപ്പത്തിൽ തുടങ്ങി പിന്നെ കഠിനമാകും. ഊഹിക്കരുത്: അറിയില്ലെങ്കിൽ „അറിയില്ല“ അമർത്തൂ. പിന്നെ ശരിയായ നിലയിൽ തുടങ്ങാം.", "ta": "அதிகபட்சம் 20 கேள்விகள், சுமார் 5–10 நிமிடங்கள். எளிதாகத் தொடங்கி கடினமாகும். ஊகிக்க வேண்டாம்: தெரியாவிட்டால் „தெரியாது“ என்பதை அழுத்துங்கள். பிறகு சரியான நிலையில் தொடங்குவீர்கள்.", "te": "గరిష్టంగా 20 ప్రశ్నలు, సుమారు 5–10 నిమిషాలు. సులభంగా మొదలై కష్టమవుతుంది. ఊహించవద్దు: తెలియకపోతే „తెలియదు“ నొక్కండి. తర్వాత సరైన స్థాయిలో మొదలుపెడతారు.", "kn": "ಗರಿಷ್ಠ 20 ಪ್ರಶ್ನೆಗಳು, ಸುಮಾರು 5–10 ನಿಮಿಷ. ಸುಲಭದಿಂದ ಆರಂಭಿಸಿ ಕಠಿಣವಾಗುತ್ತದೆ. ಊಹಿಸಬೇಡಿ: ಗೊತ್ತಿಲ್ಲದಿದ್ದರೆ „ಗೊತ್ತಿಲ್ಲ“ ಒತ್ತಿ. ನಂತರ ಸರಿಯಾದ ಮಟ್ಟದಿಂದ ಆರಂಭಿಸುತ್ತೀರಿ.", "ur": "زیادہ سے زیادہ 20 سوال، تقریباً 5–10 منٹ۔ ہم آسان سے شروع کر کے مشکل کی طرف جاتے ہیں۔ اندازہ نہ لگائیں: اگر معلوم نہیں تو „معلوم نہیں“ دبائیں۔ پھر آپ صحیح سطح سے شروع کریں گے۔"},
+es_start:{"de": "Test starten", "en": "Start test", "hi": "टेस्ट शुरू करें", "ml": "ടെസ്റ്റ് തുടങ്ങൂ", "ta": "தேர்வைத் தொடங்குங்கள்", "te": "పరీక్ష ప్రారంభించండి", "kn": "ಪರೀಕ್ಷೆ ಆರಂಭಿಸಿ", "ur": "ٹیسٹ شروع کریں"},
+es_weiss:{"de": "Weiß ich nicht", "en": "I don't know", "hi": "पता नहीं", "ml": "അറിയില്ല", "ta": "தெரியாது", "te": "తెలియదు", "kn": "ಗೊತ್ತಿಲ್ಲ", "ur": "معلوم نہیں"},
+es_frage:{"de": "Frage", "en": "Question", "hi": "सवाल", "ml": "ചോദ്യം", "ta": "கேள்வி", "te": "ప్రశ్న", "kn": "ಪ್ರಶ್ನೆ", "ur": "سوال"},
+es_erg:{"de": "Dein Startniveau: {0}", "en": "Your starting level: {0}", "hi": "आपका शुरुआती स्तर: {0}", "ml": "നിങ്ങളുടെ തുടക്ക നില: {0}", "ta": "உங்கள் தொடக்க நிலை: {0}", "te": "మీ ప్రారంభ స్థాయి: {0}", "kn": "ನಿಮ್ಮ ಆರಂಭಿಕ ಮಟ್ಟ: {0}", "ur": "آپ کی ابتدائی سطح: {0}"},
+es_los:{"de": "Mit {0} starten", "en": "Start with {0}", "hi": "{0} से शुरू करें", "ml": "{0} മുതൽ തുടങ്ങൂ", "ta": "{0} இல் தொடங்குங்கள்", "te": "{0} తో ప్రారంభించండి", "kn": "{0} ರಿಂದ ಆರಂಭಿಸಿ", "ur": "{0} سے شروع کریں"},
+es_selbst:{"de": "Lieber selbst wählen", "en": "I'd rather choose myself", "hi": "खुद चुनना चाहता/चाहती हूँ", "ml": "ഞാൻ തന്നെ തിരഞ്ഞെടുക്കാം", "ta": "நானே தேர்வு செய்கிறேன்", "te": "నేనే ఎంచుకుంటాను", "kn": "ನಾನೇ ಆಯ್ಕೆ ಮಾಡುತ್ತೇನೆ", "ur": "میں خود چنوں گا/گی"},
+es_b2:{"de": "Stark! Du kannst direkt mit B2 und Prüfungstraining loslegen.", "en": "Great! You can go straight to B2 and exam practice.", "hi": "बढ़िया! आप सीधे B2 और परीक्षा अभ्यास शुरू कर सकते हैं।", "ml": "മികച്ചത്! നേരിട്ട് B2-ഉം പരീക്ഷാ പരിശീലനവും തുടങ്ങാം.", "ta": "அருமை! நேரடியாக B2 மற்றும் தேர்வுப் பயிற்சியைத் தொடங்கலாம்.", "te": "అద్భుతం! నేరుగా B2, పరీక్ష అభ్యాసం మొదలుపెట్టవచ్చు.", "kn": "ಅದ್ಭುತ! ನೇರವಾಗಿ B2 ಮತ್ತು ಪರೀಕ್ಷಾ ಅಭ್ಯಾಸ ಆರಂಭಿಸಬಹುದು.", "ur": "زبردست! آپ سیدھے B2 اور امتحان کی مشق شروع کر سکتے ہیں۔"},
+es_info:{"de": "Ab hier wurde es noch zu schwer. Genau hier lernst du am meisten.", "en": "From here it got too hard. This is exactly where you'll learn the most.", "hi": "यहाँ से यह अभी कठिन था। यहीं आप सबसे ज़्यादा सीखेंगे।", "ml": "ഇവിടെ നിന്ന് ഇപ്പോഴും കഠിനമായി. ഇവിടെയാണ് ഏറ്റവും കൂടുതൽ പഠിക്കുക.", "ta": "இங்கிருந்து இன்னும் கடினமாக இருந்தது. இங்கேதான் அதிகம் கற்பீர்கள்.", "te": "ఇక్కడి నుండి ఇంకా కష్టంగా ఉంది. ఇక్కడే మీరు ఎక్కువ నేర్చుకుంటారు.", "kn": "ಇಲ್ಲಿಂದ ಇನ್ನೂ ಕಷ್ಟವಾಯಿತು. ಇಲ್ಲೇ ನೀವು ಹೆಚ್ಚು ಕಲಿಯುತ್ತೀರಿ.", "ur": "یہاں سے ابھی مشکل تھا۔ یہیں آپ سب سے زیادہ سیکھیں گے۔"},
 ab_h:{de:"Artikel-Blitz",en:"Article blitz",hi:"आर्टिकल ब्लिट्ज़",ml:"ആർട്ടിക്കിൾ ബ്ലിറ്റ്സ്",ta:"ஆர்டிக்கிள் பிளிட்ஸ்",te:"ఆర్టికల్ బ్లిట్జ్",kn:"ಆರ್ಟಿಕಲ್ ಬ್ಲಿಟ್ಜ್",ur:"آرٹیکل بلٹز"},
 ab_k:{de:"der, die oder das? So viele wie möglich in 45 Sekunden.",en:"der, die or das? As many as you can in 45 seconds.",hi:"der, die या das? 45 सेकंड में जितने हो सकें।",ml:"der, die അല്ലെങ്കിൽ das? 45 സെക്കൻഡിൽ കഴിയുന്നത്ര.",ta:"der, die அல்லது das? 45 வினாடிகளில் முடிந்தவரை.",te:"der, die లేదా das? 45 సెకన్లలో వీలైనన్ని.",kn:"der, die ಅಥವಾ das? 45 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಸಾಧ್ಯವಾದಷ್ಟು.",ur:"der، die یا das؟ 45 سیکنڈ میں جتنے ہو سکیں۔"},
 ab_rek:{de:"Rekord",en:"Record",hi:"रिकॉर्ड",ml:"റെക്കോർഡ്",ta:"சாதனை",te:"రికార్డ్",kn:"ದಾಖಲೆ",ur:"ریکارڈ"},
@@ -5270,6 +5308,7 @@ try{hdrAva()}catch(e){}
   else if(b==='probe'){probe();if(!id) nivHinweis();if(id==='anm') setTimeout(()=>{const a=$('#anmelden');a&&a.scrollIntoView({behavior:'smooth'})},50)}
   else if(b==='ueben'){ueben();dlKarte()}
   else if(b==='fehler') fehlerheft();
+  else if(b==='einstufung') einstufung(false);
   else if(b==='einstellungen'){einstellungen();if(id) setTimeout(()=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},60)}
   else if(b==='runde') runde();
   else if(b==='quiz') quizArena(id);
