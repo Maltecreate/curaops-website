@@ -3563,7 +3563,7 @@ const hintFor=(x,b)=>x.hk?t(x.hk):t(b==='hoeren'?(x.mal===1?'h_mc1':'h_tf'):x.op
 let ZIEL=[5,10,15,20].includes(S.ziel)?S.ziel:10;
 const heute=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const BADGES=[["b1","🌟",{"de":["Erster Stern","Hol dir deinen ersten Stern."],"en":["First star","Earn your first star."],"hi":["पहला स्टार","अपना पहला स्टार पाएँ।"],"ml":["ആദ്യ നക്ഷത്രം","നിങ്ങളുടെ ആദ്യ നക്ഷത്രം നേടൂ."],"ta":["முதல் நட்சத்திரம்","உங்கள் முதல் நட்சத்திரத்தைப் பெறுங்கள்."],"te":["మొదటి స్టార్","మీ మొదటి స్టార్ పొందండి."],"kn":["ಮೊದಲ ನಕ್ಷತ್ರ","ನಿಮ್ಮ ಮೊದಲ ನಕ್ಷತ್ರ ಪಡೆಯಿರಿ."],"ur":["پہلا اسٹار","اپنا پہلا اسٹار حاصل کریں۔"]}],["b2","⭐",{"de":["Sternesammler","Sammle 25 Sterne."],"en":["Star collector","Collect 25 stars."],"hi":["स्टार संग्राहक","25 स्टार इकट्ठा करें।"],"ml":["നക്ഷത്ര ശേഖരി","25 നക്ഷത്രങ്ങൾ ശേഖരിക്കൂ."],"ta":["நட்சத்திர சேகரிப்பாளர்","25 நட்சத்திரங்களைச் சேகரியுங்கள்."],"te":["స్టార్ కలెక్టర్","25 స్టార్లు సేకరించండి."],"kn":["ನಕ್ಷತ್ರ ಸಂಗ್ರಾಹಕ","25 ನಕ್ಷತ್ರಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ."],"ur":["اسٹار جمع کرنے والا","25 اسٹار جمع کریں۔"]}],["b3","🏆",{"de":["Sternenprofi","Sammle 75 Sterne."],"en":["Star pro","Collect 75 stars."],"hi":["स्टार प्रो","75 स्टार इकट्ठा करें।"],"ml":["നക്ഷത്ര പ്രോ","75 നക്ഷത്രങ്ങൾ ശേഖരിക്കൂ."],"ta":["நட்சத்திர நிபுணர்","75 நட்சத்திரங்களைச் சேகரியுங்கள்."],"te":["స్టార్ ప్రో","75 స్టార్లు సేకరించండి."],"kn":["ನಕ್ಷತ್ರ ಪ್ರೊ","75 ನಕ್ಷತ್ರಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ."],"ur":["اسٹار پرو","75 اسٹار جمع کریں۔"]}],["b4","🔥",{"de":["Dranbleiber","3 Tage hintereinander das Tagesziel schaffen."],"en":["Keep going","Reach your daily goal 3 days in a row."],"hi":["लगे रहो","लगातार 3 दिन दैनिक लक्ष्य पूरा करें।"],"ml":["തുടരുന്നവർ","തുടർച്ചയായി 3 ദിവസം ദിവസ ലക്ഷ്യം നേടൂ."],"ta":["தொடர்பவர்","தொடர்ந்து 3 நாட்கள் தினசரி இலக்கை எட்டுங்கள்."],"te":["కొనసాగించేవారు","వరుసగా 3 రోజులు రోజువారీ లక్ష్యం చేరుకోండి."],"kn":["ಮುಂದುವರಿಸುವವರು","ಸತತ 3 ದಿನ ದೈನಂದಿನ ಗುರಿ ತಲುಪಿ."],"ur":["ڈٹے رہو","لگاتار 3 دن روزانہ ہدف پورا کریں۔"]}],["b5","💪",{"de":["Wochenheld","7 Tage hintereinander das Tagesziel schaffen."],"en":["Week hero","Reach your daily goal 7 days in a row."],"hi":["हफ़्ते का हीरो","लगातार 7 दिन दैनिक लक्ष्य पूरा करें।"],"ml":["ആഴ്ചയിലെ ഹീറോ","തുടർച്ചയായി 7 ദിവസം ദിവസ ലക്ഷ്യം നേടൂ."],"ta":["வார நாயகன்","தொடர்ந்து 7 நாட்கள் தினசரி இலக்கை எட்டுங்கள்."],"te":["వారం హీరో","వరుసగా 7 రోజులు రోజువారీ లక్ష్యం చేరుకోండి."],"kn":["ವಾರದ ಹೀರೋ","ಸತತ 7 ದಿನ ದೈನಂದಿನ ಗುರಿ ತಲುಪಿ."],"ur":["ہفتے کا ہیرو","لگاتار 7 دن روزانہ ہدف پورا کریں۔"]}],["b6","📚",{"de":["Wortschatz-Profi","50 Vokabeln sicher können (Stufe 3)."],"en":["Vocabulary pro","Know 50 words well (level 3)."],"hi":["शब्दावली प्रो","50 शब्द अच्छी तरह जानें (स्तर 3)।"],"ml":["പദസമ്പത്ത് പ്രോ","50 വാക്കുകൾ നന്നായി അറിയുക (ലെവൽ 3)."],"ta":["சொல்வள நிபுணர்","50 சொற்களை நன்கு அறியுங்கள் (நிலை 3)."],"te":["పదజాలం ప్రో","50 పదాలు బాగా తెలుసుకోండి (స్థాయి 3)."],"kn":["ಶಬ್ದಕೋಶ ಪ್ರೊ","50 ಪದಗಳನ್ನು ಚೆನ್ನಾಗಿ ತಿಳಿಯಿರಿ (ಹಂತ 3)."],"ur":["ذخیرۂ الفاظ پرو","50 الفاظ اچھی طرح جانیں (درجہ 3)۔"]}],["b7","🧭",{"de":["Allrounder","In jedem Modul mindestens einen Stern."],"en":["All-rounder","At least one star in every module."],"hi":["ऑलराउंडर","हर मॉड्यूल में कम से कम एक स्टार।"],"ml":["ഓൾറൗണ്ടർ","ഓരോ മൊഡ്യൂളിലും കുറഞ്ഞത് ഒരു നക്ഷത്രം."],"ta":["ஆல்ரவுண்டர்","ஒவ்வொரு பகுதியிலும் குறைந்தது ஒரு நட்சத்திரம்."],"te":["ఆల్‌రౌండర్","ప్రతి మాడ్యూల్‌లో కనీసం ఒక స్టార్."],"kn":["ಆಲ್‌ರೌಂಡರ್","ಪ್ರತಿ ಮಾಡ್ಯೂಲ್‌ನಲ್ಲಿ ಕನಿಷ್ಠ ಒಂದು ನಕ್ಷತ್ರ."],"ur":["آل راؤنڈر","ہر حصے میں کم از کم ایک اسٹار۔"]}],["b8","🎭",{"de":["Gesprächsprofi","3 Rollenspiele bis zum Feedback führen."],"en":["Conversation pro","Finish 3 role-plays with feedback."],"hi":["बातचीत प्रो","3 रोलप्ले फ़ीडबैक तक पूरे करें।"],"ml":["സംഭാഷണ പ്രോ","3 റോൾപ്ലേകൾ ഫീഡ്ബാക്ക് വരെ പൂർത്തിയാക്കൂ."],"ta":["உரையாடல் நிபுணர்","3 ரோல்ப்ளேக்களை கருத்து வரை முடியுங்கள்."],"te":["సంభాషణ ప్రో","3 రోల్‌ప్లేలు అభిప్రాయం వరకు పూర్తి చేయండి."],"kn":["ಸಂಭಾಷಣೆ ಪ್ರೊ","3 ರೋಲ್‌ಪ್ಲೇಗಳನ್ನು ಪ್ರತಿಕ್ರಿಯೆವರೆಗೆ ಮುಗಿಸಿ."],"ur":["گفتگو پرو","3 رول پلے فیڈبیک تک مکمل کریں۔"]}],["b9","🎓",{"de":["Prüfungsreif","Eine Probeprüfung mit mindestens 60 % bestehen."],"en":["Exam ready","Pass a mock exam with at least 60 %."],"hi":["परीक्षा के लिए तैयार","कम से कम 60 % के साथ एक मॉक परीक्षा पास करें।"],"ml":["പരീക്ഷയ്ക്ക് തയ്യാർ","കുറഞ്ഞത് 60 % നേടി ഒരു മോക്ക് പരീക്ഷ പാസാകൂ."],"ta":["தேர்வுக்குத் தயார்","குறைந்தது 60 % உடன் ஒரு மாதிரித் தேர்வில் தேர்ச்சி பெறுங்கள்."],"te":["పరీక్షకు సిద్ధం","కనీసం 60 %తో ఒక మాక్ పరీక్ష పాస్ అవ్వండి."],"kn":["ಪರೀಕ್ಷೆಗೆ ಸಿದ್ಧ","ಕನಿಷ್ಠ 60 % ನೊಂದಿಗೆ ಒಂದು ಅಣಕು ಪರೀಕ್ಷೆ ಉತ್ತೀರ್ಣರಾಗಿ."],"ur":["امتحان کے لیے تیار","کم از کم 60 % کے ساتھ ایک ماک امتحان پاس کریں۔"]}]];
-function fehlerAdd(go,titel,q,a){S.fehler=S.fehler.filter(e=>!(e.go===go&&e.q===q));S.fehler.unshift({go,titel,q,a,d:heute()});S.fehler=S.fehler.slice(0,80);save()}
+function fehlerAdd(go,titel,q,a,o){S.fehler=S.fehler.filter(e=>!(e.go===go&&e.q===q));const e={go,titel,q,a,d:heute()};if(Array.isArray(o)&&o.length>=2) e.o=o.map(String).slice(0,6);S.fehler.unshift(e);S.fehler=S.fehler.slice(0,80);save()}
 const sterne=p=>p>=95?3:p>=80?2:p>=60?1:0;
 const starHTML=n=>`<span class="stars" aria-label="${n}/3">${'★'.repeat(n)}<i>${'☆'.repeat(3-n)}</i></span>`;
 const tagSterne=()=>Object.values(S.days).filter(v=>v>=ZIEL).length;
@@ -3676,6 +3676,7 @@ function quizArena(id){gInit();const z=QZST();
  const sw=SCHWACH().length;
  const heuteOk=z.tag===heute();
  app.innerHTML=`<div class="wrap"><h2>🎮 ${tx('qa_h')}</h2><p>${tx('qa_t')}</p><div class="qhub">
+  ${FTRAIN().length?`<a class="card qmode" href="#fehler-training" style="--qc:#e5484d"><span class="qic">🎯</span><span class="qmid"><b>${tx('ft_h')}</b><span class="small">${tx('ft_k').replace('{0}',FTRAIN().length)}</span></span><span class="qtag">›</span></a>`:''}
   <a class="card qmode" href="#quiz-wf" style="--qc:#2fbf71"><span class="qic">✅</span><span class="qmid"><b>${tx('wf_h')}</b><span class="small">${tx('wf_k')}</span></span><span class="qtag">${S.stars.spw?starHTML(S.stars.spw):'›'}</span></a>
   <a class="card qmode" href="#quiz-gegen" style="--qc:#ff5c8a"><span class="qic">🔄</span><span class="qmid"><b>${tx('gg_h')}</b><span class="small">${tx('gg_k')}</span></span><span class="qtag">${S.stars.spg?starHTML(S.stars.spg):'›'}</span></a>
   <a class="card qmode" href="#quiz-perfekt" style="--qc:#7c5cff"><span class="qic">⏪</span><span class="qmid"><b>${tx('pf_h')}</b><span class="small">${tx('pf_k')}</span></span><span class="qtag">${S.stars.spp?starHTML(S.stars.spp):'›'}</span></a>
@@ -3698,7 +3699,7 @@ function qSpiel(cfg){const blitz=cfg.modus==='blitz',rnd=QRNG(blitz?Math.floor(M
  const zeig=()=>{if(fertig) return;const q=qFrage(rnd,pool,alle,schw);
   app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p>${top()}<p class="small">${q.k}</p><div class="flash qfrage" style="cursor:default"${q.lde?' lang="de"':''}>${q.f}</div><div class="opts col">${q.o.map((o,k)=>`<button data-qo="${k}"${q.ode?' lang="de"':''}>${o}</button>`).join('')}</div></div>`;
   app.querySelectorAll('[data-qo]').forEach(b=>b.addEventListener('click',()=>{if(app.querySelector('.right')||fertig) return;const ok=+b.dataset.qo===q.r;
-   app.querySelector(`[data-qo="${q.r}"]`).classList.add('right');if(ok) r++;else{b.classList.add('wrong');QF.push([q.f,q.o[q.r],q.ode])}n++;
+   app.querySelector(`[data-qo="${q.r}"]`).classList.add('right');if(ok) r++;else{b.classList.add('wrong');QF.push([q.f,q.o[q.r],q.ode]);if(q.idx!=null&&!q.art) try{fehlerAdd('wortschatz',t('m_wortschatz'),VOKABELN[q.idx][1],uebers(q.idx))}catch(e){}}n++;
    if(schw&&q.idx!=null){S.vok[q.idx]=ok?Math.min(4,(+S.vok[q.idx]||0)+1):0;save()}
    if(!ok||q.art) try{sayDE(q.de)}catch(e){}
    setTimeout(()=>{if(n>=N) ende();else zeig()},ok?(blitz?350:650):1300)}))};
@@ -3745,6 +3746,31 @@ function einstufung(w){const PRO=5,OK=4,t0=Date.now();let li=0,n=0,r=0,nr=0;cons
  if(F.length<OK){if(w) welcome(4);else location.hash='einstellungen';return}
  huelle(`<h1>🧪 ${tx('es_h')}</h1><p>${tx('es_t')}</p><div class="row" style="margin-top:16px"><button class="a weiter" id="esgo">${tx('es_start')}</button></div>`);
  $('#esgo').addEventListener('click',zeig)}
+/* ---------- Fehler-Training: Fehlerheft als Übungsrunde, 2× richtig = gemeistert ---------- */
+const FTRAIN=()=>(S.fehler||[]).filter(e=>e&&e.q&&e.a!=null&&!/^(lesen|hoeren)-/.test(e.go||''));
+function ftOpts(e){const a=String(e.a);if(Array.isArray(e.o)&&e.o.length>=2&&e.o.includes(a)) return mischen([...new Set(e.o)]);
+ if(e.go==='wortschatz'){const i=VOKABELN.findIndex(v=>v[1]===e.q);if(i>=0){const d=[...new Set(mischen(VOKABELN.map((v,j)=>j).filter(j=>j!==i&&VOKABELN[j][0]===VOKABELN[i][0]&&VSICHT(j))).map(j=>String(uebers(j))).filter(x=>x!==a))].slice(0,3);if(d.length>=2) return mischen([a,...d])}}
+ return null}
+function fehlerTraining(){const L=mischen(FTRAIN()).sort((x,y)=>(x.k||0)-(y.k||0)).slice(0,10);if(!L.length){fehlerheft();return}
+ let n=0,r=0,weg=0;
+ const sag=e=>{try{const q=String(e.q),a=String(e.a);if(/^___ /.test(q)) sayDE(a);else if(q.includes('___')) sayDE(q.replace('___',a));else if(e.go==='wortschatz') sayDE(q)}catch(x){}};
+ const werte=(e,ok)=>{if(ok){r++;e.k=(e.k||0)+1;if(e.k>=2){const i=S.fehler.indexOf(e);if(i>=0) S.fehler.splice(i,1);weg++;TAG().fok++}}else{e.k=0;e.d=heute()}save();try{ton(ok?'ok':'bad')}catch(x){}};
+ const nx=()=>{n++;zeig()};
+ const ende=()=>{punkt(5);const rest=FTRAIN().length;
+  app.innerHTML=`<div class="wrap"><p><a href="#fehler">${t('zurueck')}</a></p><div class="card qres" style="text-align:center">${KALLE(r>=L.length*.8?'jubel':'')}<h2>🎯 ${tx('ft_h')}</h2><p class="dlpct">${r} / ${L.length}</p>${weg?`<p><b>🎉 ${tx('ft_weg').replace('{0}',weg)}</b></p>`:''}<p class="small">${rest?tx('ft_k').replace('{0}',rest):tx('ft_leer')}</p>
+   <div class="dlbar">${rest?`<button class="mini pbtn" type="button" id="ftneu">🔁 ${t('nochmal')}</button>`:''}<a class="mini pbtn" href="#fehler">📕 ${t('f_h')}</a></div></div></div>`;
+  if(weg) try{konfetti()}catch(x){}
+  const b=$('#ftneu');b&&b.addEventListener('click',fehlerTraining)};
+ const zeig=()=>{if(n>=L.length) return ende();const e=L[n],o=ftOpts(e),de=e.go!=='wortschatz'||/^___ /.test(String(e.q));
+  app.innerHTML=`<div class="wrap"><p><a href="#fehler">${t('zurueck')}</a></p><div class="qtop"><b>${n+1}/${L.length}</b><div class="qbar"><i style="width:${n/L.length*100}%"></i></div><b>✅ ${r}</b></div>
+   <p class="small">${esc(e.titel||'')}${e.k?' · ✔︎ 1/2':''}</p><div class="flash qfrage" style="cursor:default" lang="de">${esc(e.q)}</div>
+   ${o?`<div class="opts col">${o.map((x,k)=>`<button data-fo="${k}"${de?' lang="de"':''}>${esc(x)}</button>`).join('')}</div>`:`<div class="row" style="justify-content:center"><button class="p" id="fzeig">${tx('ft_zeig')}</button></div>`}<div id="ffb"></div></div>`;
+  if(o) app.querySelectorAll('[data-fo]').forEach(b=>b.addEventListener('click',()=>{if(app.querySelector('.right')) return;const ok=o[+b.dataset.fo]===String(e.a);
+   app.querySelector(`[data-fo="${o.indexOf(String(e.a))}"]`).classList.add('right');if(!ok) b.classList.add('wrong');werte(e,ok);sag(e);
+   if(ok) setTimeout(nx,750);else{$('#ffb').innerHTML=`<div class="row" style="justify-content:center;margin-top:10px"><button class="p" id="ftw">${t('g_weiter')}</button></div>`;$('#ftw').addEventListener('click',nx)}}));
+  else $('#fzeig').addEventListener('click',()=>{sag(e);$('#ffb').innerHTML=`<div class="card" style="margin-top:12px;text-align:center"><p class="small">${t('f_richtig')}</p><p><b${de?' lang="de"':''}>${esc(e.a)}</b></p><div class="row" style="justify-content:center"><button class="p" id="ftja">✅ ${tx('ft_ja')}</button><button id="ftnein">❌ ${tx('ft_nein')}</button></div></div>`;$('#fzeig').remove();
+   $('#ftja').addEventListener('click',()=>{werte(e,true);nx()});$('#ftnein').addEventListener('click',()=>{werte(e,false);nx()})})};
+ zeig()}
 function duellSeite(code){let d=null;try{const o=JSON.parse(b64d(code||''));if(o&&Number.isFinite(+o.s)) d={s:+o.s>>>0,n:String(o.n||'?').slice(0,30),a:String(o.a||'🙂').slice(0,8),r:Math.max(0,Math.min(10,+o.r||0)),t:Math.max(0,Math.min(3600,+o.t||0))}}catch(e){}
  if(!d){app.innerHTML=`<div class="wrap"><p class="card">${tx('qd_kaputt')}</p><p><a href="#quiz">🎮 ${tx('qa_h')}</a></p></div>`;return}
  app.innerHTML=`<div class="wrap qres"><div class="card">${KALLE('jubel')}<h2>${tx('qd_von').replace('{0}',esc(d.n))}</h2><p class="qbig">${esc(d.a)} ${d.r}/10</p><p class="small">⏱ ${d.t} s</p><p>${tx('qd_t')}</p><button class="a" id="qgo">⚔️ ${tx('q_start')}</button></div></div>`;
@@ -3948,7 +3974,7 @@ function artikelBlitz(){const P=mischen(NOMEN().filter(([v,i])=>wOk(i)).length>=
   app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="qtop"><b>⏱ <span id="qt">${zeit()}</span> s</b><div class="qbar"><i id="qb" style="width:${zeit()/ENDE*100}%"></i></div><b>✅ ${r}</b></div>
    <div class="flash" style="cursor:default" lang="de">${esc(m[2])}<small>${esc(String(uebers(i)))}</small></div>
    <div class="abrow">${['der','die','das'].map(a=>`<button class="abb ab-${a}" data-ab="${a}" lang="de">${a}</button>`).join('')}</div></div>`;
-  app.querySelectorAll('[data-ab]').forEach(b=>b.addEventListener('click',()=>{if(aus||app.querySelector('.abb.right')) return;const ok=b.dataset.ab===m[1];app.querySelector(`[data-ab="${m[1]}"]`).classList.add('right');if(ok) r++;else{f++;b.classList.add('wrong');if(!AF.includes(v[1])) AF.push(v[1])}
+  app.querySelectorAll('[data-ab]').forEach(b=>b.addEventListener('click',()=>{if(aus||app.querySelector('.abb.right')) return;const ok=b.dataset.ab===m[1];app.querySelector(`[data-ab="${m[1]}"]`).classList.add('right');if(ok) r++;else{f++;b.classList.add('wrong');if(!AF.includes(v[1])) AF.push(v[1]);fehlerAdd('wortschatz','der · die · das','___ '+m[2],v[1],['der','die','das'].map(a=>a+' '+m[2]))}
    try{ton(ok?'ok':'bad')}catch(e){}k++;setTimeout(zeig,ok?250:900)}))};
  clearInterval(tick);tick=setInterval(()=>{const e=document.getElementById('qt');if(!e){clearInterval(tick);return}const z=zeit();e.textContent=z;const b=document.getElementById('qb');if(b) b.style.width=(z/ENDE*100)+'%';if(z<=0) ende()},250);
  zeig()}
@@ -4144,7 +4170,7 @@ function kursUebung(x,list,idx){
       const k=+b.dataset.k,ok=o[k][1],ri=o.findIndex(z=>z[1]);
       box.querySelectorAll('[data-k]')[ri].classList.add('right');
       sayDE(satz.replace('___',o[ri][0]));
-      if(ok) r++; else {b.classList.add('wrong');fehlerAdd('kurs-'+x.id,x.titel,satz,o[ri][0])}
+      if(ok) r++; else {b.classList.add('wrong');fehlerAdd('kurs-'+x.id,x.titel,satz,o[ri][0],o.map(z=>z[0]))}
       $('#kfb').innerHTML=`<b>${ok?t('g_richtig'):t('g_falsch')}</b><button class="p" id="knx">${t('g_weiter')}</button>`;
       $('#knx').addEventListener('click',()=>{i++;draw()});$('#knx').focus();
     }));
@@ -4190,7 +4216,7 @@ function plan(){
   const M=[['lesen',[...LESEN],pct(LESEN)],['hoeren',[...HOEREN],pct(HOEREN)],['grammatik',nivPool([...GRAMMATIK],gOk,1),gramPct()],['schreiben',SCHREIBEN,schreibPct()],['sprechen',[...SPRECHEN,...ROLLEN],sprechPct()]];
   const pk=(tg.pick=tg.pick||{});const nextIn=([b,l])=>{let x=pk[b]&&l.find(y=>y.id===pk[b]);if(!x){x=l.find(x=>!S.stars[x.id])||l.find(x=>(S.stars[x.id]||0)<3)||l[0];pk[b]=x.id}return {go:b+'-'+x.id,txt:t('m_'+b)+': '+(x.titel||x.themen[0]),done:!!tg.ex[b]}};
   if(!tg.prf) tg.prf=M.filter(x=>x[0]!=='grammatik').slice().sort((a,b)=>a[2]-b[2]).map(x=>x[0]);const prfg=tg.prf.map(b=>M.find(m=>m[0]===b));
-  const fehlerItem=()=>{if(S.fehler.length||tg.fok) items.push({go:'fehler',txt:t('pl_fehler',Math.min(3,S.fehler.length+tg.fok)),done:tg.fok>=Math.min(3,S.fehler.length+tg.fok)})};
+  const fehlerItem=()=>{if(S.fehler.length||tg.fok) items.push({go:FTRAIN().length?'fehler-training':'fehler',txt:t('pl_fehler',Math.min(3,S.fehler.length+tg.fok)),done:tg.fok>=Math.min(3,S.fehler.length+tg.fok)})};
   if(kn&&kn.niv!=='B2'){
     const kz=n>=4?2:1;
     items.push({go:'kurs-'+kn.id,txt:t('pl_kurs',kn.niv,kn.titel)+(kz>1?' · 2×':''),done:(tg.kn||0)>=kz});
@@ -4227,7 +4253,8 @@ function vorschlag(){
 }
 function fehlerheft(){
   const g={};S.fehler.forEach((e,i)=>{(g[e.go]=g[e.go]||{titel:e.titel,list:[]}).list.push([e,i])});
-  app.innerHTML=`<div class="wrap"><h2>📕 ${t('f_h')}</h2><p>${t('f_t')}</p>
+  const ftn=FTRAIN().length;
+  app.innerHTML=`<div class="wrap"><h2>📕 ${t('f_h')}</h2><p>${t('f_t')}</p>${ftn?`<div class="card ftcard"><button class="a weiter" data-go="fehler-training">🎯 ${tx('ft_btn')}<small>${tx('ft_k').replace('{0}',Math.min(10,ftn))}</small></button><p class="small">${tx('ft_t')}</p></div>`:''}
    ${S.fehler.length?Object.entries(g).map(([go,v])=>`<div class="card fh"><h3>${esc(v.titel)}</h3>
      ${v.list.map(([e,i])=>`<div class="fe"><div>${esc(e.q)}</div><div class="small"><b>${t('f_richtig')}</b> <span class="ok">${esc(e.a)}</span></div><button class="mini" data-fok="${i}">${t('f_ok')}</button></div>`).join('')}
      <button class="p" data-go="${go}">${t('f_open')}</button></div>`).join(''):`<p class="card">${t('f_leer')}</p>`}
@@ -4571,6 +4598,15 @@ es_los:{"de": "Mit {0} starten", "en": "Start with {0}", "hi": "{0} से श�
 es_selbst:{"de": "Lieber selbst wählen", "en": "I'd rather choose myself", "hi": "खुद चुनना चाहता/चाहती हूँ", "ml": "ഞാൻ തന്നെ തിരഞ്ഞെടുക്കാം", "ta": "நானே தேர்வு செய்கிறேன்", "te": "నేనే ఎంచుకుంటాను", "kn": "ನಾನೇ ಆಯ್ಕೆ ಮಾಡುತ್ತೇನೆ", "ur": "میں خود چنوں گا/گی"},
 es_b2:{"de": "Stark! Du kannst direkt mit B2 und Prüfungstraining loslegen.", "en": "Great! You can go straight to B2 and exam practice.", "hi": "बढ़िया! आप सीधे B2 और परीक्षा अभ्यास शुरू कर सकते हैं।", "ml": "മികച്ചത്! നേരിട്ട് B2-ഉം പരീക്ഷാ പരിശീലനവും തുടങ്ങാം.", "ta": "அருமை! நேரடியாக B2 மற்றும் தேர்வுப் பயிற்சியைத் தொடங்கலாம்.", "te": "అద్భుతం! నేరుగా B2, పరీక్ష అభ్యాసం మొదలుపెట్టవచ్చు.", "kn": "ಅದ್ಭುತ! ನೇರವಾಗಿ B2 ಮತ್ತು ಪರೀಕ್ಷಾ ಅಭ್ಯಾಸ ಆರಂಭಿಸಬಹುದು.", "ur": "زبردست! آپ سیدھے B2 اور امتحان کی مشق شروع کر سکتے ہیں۔"},
 es_info:{"de": "Ab hier wurde es noch zu schwer. Genau hier lernst du am meisten.", "en": "From here it got too hard. This is exactly where you'll learn the most.", "hi": "यहाँ से यह अभी कठिन था। यहीं आप सबसे ज़्यादा सीखेंगे।", "ml": "ഇവിടെ നിന്ന് ഇപ്പോഴും കഠിനമായി. ഇവിടെയാണ് ഏറ്റവും കൂടുതൽ പഠിക്കുക.", "ta": "இங்கிருந்து இன்னும் கடினமாக இருந்தது. இங்கேதான் அதிகம் கற்பீர்கள்.", "te": "ఇక్కడి నుండి ఇంకా కష్టంగా ఉంది. ఇక్కడే మీరు ఎక్కువ నేర్చుకుంటారు.", "kn": "ಇಲ್ಲಿಂದ ಇನ್ನೂ ಕಷ್ಟವಾಯಿತು. ಇಲ್ಲೇ ನೀವು ಹೆಚ್ಚು ಕಲಿಯುತ್ತೀರಿ.", "ur": "یہاں سے ابھی مشکل تھا۔ یہیں آپ سب سے زیادہ سیکھیں گے۔"},
+ft_h:{"de": "Fehler-Training", "en": "Mistake training", "hi": "गलतियों का अभ्यास", "ml": "തെറ്റുകളുടെ പരിശീലനം", "ta": "தவறுகள் பயிற்சி", "te": "తప్పుల సాధన", "kn": "ತಪ್ಪುಗಳ ಅಭ್ಯಾಸ", "ur": "غلطیوں کی مشق"},
+ft_btn:{"de": "Fehler-Training starten", "en": "Start mistake training", "hi": "गलतियों का अभ्यास शुरू करें", "ml": "തെറ്റുകളുടെ പരിശീലനം തുടങ്ങൂ", "ta": "தவறுகள் பயிற்சியைத் தொடங்குங்கள்", "te": "తప్పుల సాధన ప్రారంభించండి", "kn": "ತಪ್ಪುಗಳ ಅಭ್ಯಾಸ ಆರಂಭಿಸಿ", "ur": "غلطیوں کی مشق شروع کریں"},
+ft_t:{"de": "Deine Fehler als Übungsrunde. Zweimal richtig = gemeistert, dann verschwindet der Fehler.", "en": "Your mistakes as a practice round. Right twice = mastered, then the mistake disappears.", "hi": "आपकी गलतियाँ एक अभ्यास राउंड में। दो बार सही = पक्का, फिर गलती हट जाती है।", "ml": "നിങ്ങളുടെ തെറ്റുകൾ ഒരു പരിശീലന റൗണ്ടായി. രണ്ടുതവണ ശരി = പഠിച്ചു, പിന്നെ തെറ്റ് മാഞ്ഞുപോകും.", "ta": "உங்கள் தவறுகள் ஒரு பயிற்சிச் சுற்றாக. இரண்டு முறை சரி = கற்றுக்கொண்டீர்கள், பிறகு தவறு மறையும்.", "te": "మీ తప్పులు ఒక సాధన రౌండ్‌గా. రెండుసార్లు సరి = నేర్చుకున్నారు, తర్వాత తప్పు మాయమవుతుంది.", "kn": "ನಿಮ್ಮ ತಪ್ಪುಗಳು ಒಂದು ಅಭ್ಯಾಸ ಸುತ್ತಾಗಿ. ಎರಡು ಬಾರಿ ಸರಿ = ಕಲಿತಿರಿ, ನಂತರ ತಪ್ಪು ಮಾಯವಾಗುತ್ತದೆ.", "ur": "آپ کی غلطیاں ایک مشقی راؤنڈ میں۔ دو بار درست = سیکھ لیا، پھر غلطی ہٹ جاتی ہے۔"},
+ft_k:{"de": "{0} Fehler zum Üben", "en": "{0} mistakes to practise", "hi": "अभ्यास के लिए {0} गलतियाँ", "ml": "പരിശീലിക്കാൻ {0} തെറ്റുകൾ", "ta": "பயிற்சிக்கு {0} தவறுகள்", "te": "సాధనకు {0} తప్పులు", "kn": "ಅಭ್ಯಾಸಕ್ಕೆ {0} ತಪ್ಪುಗಳು", "ur": "مشق کے لیے {0} غلطیاں"},
+ft_zeig:{"de": "Lösung zeigen", "en": "Show answer", "hi": "उत्तर दिखाएँ", "ml": "ഉത്തരം കാണിക്കൂ", "ta": "விடையைக் காட்டு", "te": "జవాబు చూపించు", "kn": "ಉತ್ತರ ತೋರಿಸಿ", "ur": "جواب دکھائیں"},
+ft_ja:{"de": "Wusste ich", "en": "I knew it", "hi": "मुझे पता था", "ml": "എനിക്കറിയാമായിരുന്നു", "ta": "எனக்குத் தெரியும்", "te": "నాకు తెలుసు", "kn": "ನನಗೆ ಗೊತ್ತಿತ್ತು", "ur": "مجھے معلوم تھا"},
+ft_nein:{"de": "Noch nicht", "en": "Not yet", "hi": "अभी नहीं", "ml": "ഇതുവരെ ഇല്ല", "ta": "இன்னும் இல்லை", "te": "ఇంకా లేదు", "kn": "ಇನ್ನೂ ಇಲ್ಲ", "ur": "ابھی نہیں"},
+ft_weg:{"de": "{0} Fehler gemeistert!", "en": "{0} mistakes mastered!", "hi": "{0} गलतियाँ पक्की हो गईं!", "ml": "{0} തെറ്റുകൾ പഠിച്ചു!", "ta": "{0} தவறுகளைக் கற்றுக்கொண்டீர்கள்!", "te": "{0} తప్పులు నేర్చుకున్నారు!", "kn": "{0} ತಪ್ಪುಗಳನ್ನು ಕಲಿತಿರಿ!", "ur": "{0} غلطیاں سیکھ لیں!"},
+ft_leer:{"de": "Gerade keine Fehler zum Üben. Super!", "en": "No mistakes to practise right now. Great!", "hi": "अभी अभ्यास के लिए कोई गलती नहीं। बढ़िया!", "ml": "ഇപ്പോൾ പരിശീലിക്കാൻ തെറ്റുകളില്ല. മികച്ചത്!", "ta": "இப்போது பயிற்சிக்கு தவறுகள் இல்லை. அருமை!", "te": "ఇప్పుడు సాధనకు తప్పులు లేవు. అద్భుతం!", "kn": "ಈಗ ಅಭ್ಯಾಸಕ್ಕೆ ತಪ್ಪುಗಳಿಲ್ಲ. ಅದ್ಭುತ!", "ur": "ابھی مشق کے لیے کوئی غلطی نہیں۔ زبردست!"},
 ab_h:{de:"Artikel-Blitz",en:"Article blitz",hi:"आर्टिकल ब्लिट्ज़",ml:"ആർട്ടിക്കിൾ ബ്ലിറ്റ്സ്",ta:"ஆர்டிக்கிள் பிளிட்ஸ்",te:"ఆర్టికల్ బ్లిట్జ్",kn:"ಆರ್ಟಿಕಲ್ ಬ್ಲಿಟ್ಜ್",ur:"آرٹیکل بلٹز"},
 ab_k:{de:"der, die oder das? So viele wie möglich in 45 Sekunden.",en:"der, die or das? As many as you can in 45 seconds.",hi:"der, die या das? 45 सेकंड में जितने हो सकें।",ml:"der, die അല്ലെങ്കിൽ das? 45 സെക്കൻഡിൽ കഴിയുന്നത്ര.",ta:"der, die அல்லது das? 45 வினாடிகளில் முடிந்தவரை.",te:"der, die లేదా das? 45 సెకన్లలో వీలైనన్ని.",kn:"der, die ಅಥವಾ das? 45 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಸಾಧ್ಯವಾದಷ್ಟು.",ur:"der، die یا das؟ 45 سیکنڈ میں جتنے ہو سکیں۔"},
 ab_rek:{de:"Rekord",en:"Record",hi:"रिकॉर्ड",ml:"റെക്കോർഡ്",ta:"சாதனை",te:"రికార్డ్",kn:"ದಾಖಲೆ",ur:"ریکارڈ"},
@@ -4940,7 +4976,7 @@ function artikelQuiz(tabs,wire){
      <div class="opts artopts">${['der','die','das'].map(a=>`<button data-a="${a}" class="art-${a}">${a}</button>`).join('')}</div><div id="fb" class="row"></div></div>`;
     wire();
     app.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{if(app.querySelector('.right')) return;
-      const ok=b.dataset.a===art;app.querySelector(`[data-a="${art}"]`).classList.add('right');if(ok) r++;else{b.classList.add('wrong');fehlerAdd('wortschatz','der · die · das','___ '+wort,v[1])}
+      const ok=b.dataset.a===art;app.querySelector(`[data-a="${art}"]`).classList.add('right');if(ok) r++;else{b.classList.add('wrong');fehlerAdd('wortschatz','der · die · das','___ '+wort,v[1],['der','die','das'].map(a=>a+' '+wort))}
       $('#fb').innerHTML=`<b>${ok?t('g_richtig'):t('g_falsch')}</b> <span>${esc(v[1])}</span><button class="p" id="nx">${t('g_weiter')}</button>`;sayDE(v[1]);
       $('#nx').addEventListener('click',()=>{n++;draw()});$('#nx').focus()}));
   };draw();
@@ -5026,7 +5062,7 @@ function grammatik(x){
       if(app.querySelector('.right')) return;
       const k=+b.dataset.k,ok=o[k][1],richtig=o.findIndex(t=>t[1]);
       app.querySelectorAll('[data-k]')[richtig].classList.add('right');
-      if(ok) r++; else {b.classList.add('wrong');falsch.push(satz.replace('___',o[richtig][0]));fehlerAdd('grammatik-'+x.id,x.titel,satz,o[richtig][0])}
+      if(ok) r++; else {b.classList.add('wrong');falsch.push(satz.replace('___',o[richtig][0]));fehlerAdd('grammatik-'+x.id,x.titel,satz,o[richtig][0],o.map(z=>z[0]))}
       $('#fb').innerHTML=`<b>${ok?t('g_richtig'):t('g_falsch')}</b><button class="p" id="nx">${t('g_weiter')}</button>`;
       $('#nx').addEventListener('click',()=>{i++;draw()});$('#nx').focus();
     }));
@@ -5274,7 +5310,7 @@ function runde(){
     app.querySelectorAll('[data-ro]').forEach(b=>b.addEventListener('click',()=>{if(app.querySelector('.right')) return;
       const k=+b.dataset.ro,ok=opts[k][1],rk=opts.findIndex(o=>o[1]);app.querySelector(`[data-ro="${rk}"]`).classList.add('right');if(!ok) b.classList.add('wrong');
       if(q.v!=null){const i=q.v;if(ok){const s=Math.min(4,(S.vok[i]||0)+1);S.vok[i]=s;S.due[i]=stufe(s);punkt()}else{S.vok[i]=0;S.due[i]=heute();fehlerAdd('wortschatz',t('m_wortschatz'),VOKABELN[i][1],uebers(i))}sayDE(VOKABELN[i][1])}
-      else if(!ok) fehlerAdd('runde',tx('r_btn'),frage,opts[rk][0]);
+      else if(!ok) fehlerAdd('runde',tx('r_btn'),frage,opts[rk][0],opts.map(z=>z[0]));
       if(ok) r++;save();
       $('#fb').innerHTML=`<b>${ok?t('g_richtig'):t('g_falsch')}</b><button class="p" id="nx">${t('g_weiter')}</button>`;
       $('#nx').addEventListener('click',()=>{n++;draw();window.scrollTo(0,0)});$('#nx').focus()}));
@@ -5354,7 +5390,7 @@ try{hdrAva()}catch(e){}
   else if(b==='grammatik') id&&find(AG)?grammatik(find(AG)):(gramListe(AG),genBox('grammatik'));
   else if(b==='probe'){probe();if(!id) nivHinweis();if(id==='anm') setTimeout(()=>{const a=$('#anmelden');a&&a.scrollIntoView({behavior:'smooth'})},50)}
   else if(b==='ueben'){ueben();dlKarte()}
-  else if(b==='fehler') fehlerheft();
+  else if(b==='fehler') id==='training'?fehlerTraining():fehlerheft();
   else if(b==='einstufung') einstufung(false);
   else if(b==='einstellungen'){einstellungen();if(id) setTimeout(()=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},60)}
   else if(b==='runde') runde();
