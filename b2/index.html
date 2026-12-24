@@ -297,6 +297,22 @@ html.xmas .brand b::after{content:"";position:absolute;left:-9px;top:-13px;width
 .kregen{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999}.kregen i{position:absolute;top:-20px;border-radius:2px;animation:kregenfall linear forwards}@keyframes kregenfall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
 .abrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.abb{min-height:64px;font-size:1.35rem;font-weight:800;border-radius:16px}.ab-der{--ac:#2f6fec}.ab-die{--ac:#e5484d}.ab-das{--ac:#2fbf71}.abb{border:3px solid var(--ac)}
 .wfrow{grid-template-columns:1fr 1fr}.wf-ja{--ac:#2fbf71}.wf-nein{--ac:#e5484d}
+.kpet,.kzpet{position:relative;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.kzpet{display:block;width:100%}.kzsvg{display:block;width:100%;height:auto;border-radius:18px}
+.kwack .kalle,.kwack .kzsvg{animation:kwack .5s ease}@keyframes kwack{0%,100%{transform:none}25%{transform:rotate(-4deg) scale(1.04)}75%{transform:rotate(4deg) scale(1.04)}}
+.kherz{position:absolute;bottom:40%;font-size:22px;pointer-events:none;animation:kherz 1.6s ease-out forwards}@keyframes kherz{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px) scale(1.2)}}
+.kzlink{display:block;margin-top:6px;font-weight:700;font-size:.9em}
+.kzbox{text-align:center}.kzst{display:inline-block;margin-bottom:10px;padding:6px 14px;border-radius:999px;background:light-dark(#fff4dc,#3a2f12);font-size:1.05em}
+.kzbub{margin:10px auto 4px;max-width:420px;padding:10px 14px;border-radius:14px;background:light-dark(#eef1ff,#232a5c);font-weight:600}
+a.card.kzcard{display:flex;flex-direction:row;margin-bottom:12px;align-items:center;gap:12px;text-decoration:none;color:inherit;background:linear-gradient(135deg,light-dark(#e6f6ff,#16305a),light-dark(#fff4dc,#3a2f12));border:2px solid #8fd3ff}
+.kzcard .kalle{width:96px}.kzmid{display:flex;flex-direction:column;gap:3px;flex:1}.kzmid b{font-size:1.15em}.kzchip{align-self:flex-start;padding:3px 10px;border-radius:999px;background:light-dark(#fff,#1d2247);font-weight:700;font-size:.9em}
+.kdprev{width:64px;height:56px}.obtn[aria-disabled="true"]{opacity:.55}.obtn[aria-disabled="true"] .kalle{filter:grayscale(1)}
+.kmoewe{animation:kflieg 6s ease-in-out infinite alternate}@keyframes kflieg{from{transform:translate(0,0)}to{transform:translate(40px,-6px)}}
+.ktoast{display:flex;align-items:center;gap:10px;text-align:left}.ktoast .kalle{width:46px;animation:none}
+.badge:not(.has){opacity:1;filter:none}.badge:not(.has) .bico{filter:grayscale(1);opacity:.55}.badge:not(.has) b{opacity:.75}
+.bhint{font-size:.78em;line-height:1.3;opacity:.8}.bbar{display:block;width:90%;height:6px;border-radius:9px;background:light-dark(#e6e8f2,#2a3160);overflow:hidden}.bbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#ff7a3d);border-radius:9px}.bnum{font-size:.75em;font-weight:700;opacity:.75}
+.badge.geheim{border-style:dashed}
+@media (prefers-reduced-motion:reduce){.kherz,.kwack .kalle,.kwack .kzsvg,.kmoewe{animation:none}}
 </style>
 </head>
 <body>
@@ -3850,13 +3866,15 @@ const KILANG=()=>S.lang==='hi'?'Hindi (in Devanagari-Schrift)':LNAME[S.lang]||'E
 const TRNAME=()=>S.lang==='de'?'English':(LANGS.find(l=>l[0]===S.lang)||LANGS[1])[1];
 const hintFor=(x,b)=>x.hk?t(x.hk):t(b==='hoeren'?(x.mal===1?'h_mc1':'h_tf'):x.opts?'h_mein':x.ueberschriften?'h_ueb':'h_mc');
 
-let ZIEL=[5,10,15,20].includes(S.ziel)?S.ziel:10;
+let ZIEL=({30:10,60:15,120:20,240:30})[S.minuten]||15;
 const heute=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+if(!S.zv2){S.zielAlt=[5,10,15,20].includes(S.ziel)?S.ziel:10;S.zv2=heute()}S.ziel=ZIEL;
+const ZL=k=>S.zv2&&k<S.zv2?(S.zielAlt||10):ZIEL;
 const BADGES=[["b1","🌟",{"de":["Erster Stern","Hol dir deinen ersten Stern."],"en":["First star","Earn your first star."],"hi":["पहला स्टार","अपना पहला स्टार पाएँ।"],"ml":["ആദ്യ നക്ഷത്രം","നിങ്ങളുടെ ആദ്യ നക്ഷത്രം നേടൂ."],"ta":["முதல் நட்சத்திரம்","உங்கள் முதல் நட்சத்திரத்தைப் பெறுங்கள்."],"te":["మొదటి స్టార్","మీ మొదటి స్టార్ పొందండి."],"kn":["ಮೊದಲ ನಕ್ಷತ್ರ","ನಿಮ್ಮ ಮೊದಲ ನಕ್ಷತ್ರ ಪಡೆಯಿರಿ."],"ur":["پہلا اسٹار","اپنا پہلا اسٹار حاصل کریں۔"]}],["b2","⭐",{"de":["Sternesammler","Sammle 25 Sterne."],"en":["Star collector","Collect 25 stars."],"hi":["स्टार संग्राहक","25 स्टार इकट्ठा करें।"],"ml":["നക്ഷത്ര ശേഖരി","25 നക്ഷത്രങ്ങൾ ശേഖരിക്കൂ."],"ta":["நட்சத்திர சேகரிப்பாளர்","25 நட்சத்திரங்களைச் சேகரியுங்கள்."],"te":["స్టార్ కలెక్టర్","25 స్టార్లు సేకరించండి."],"kn":["ನಕ್ಷತ್ರ ಸಂಗ್ರಾಹಕ","25 ನಕ್ಷತ್ರಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ."],"ur":["اسٹار جمع کرنے والا","25 اسٹار جمع کریں۔"]}],["b3","🏆",{"de":["Sternenprofi","Sammle 75 Sterne."],"en":["Star pro","Collect 75 stars."],"hi":["स्टार प्रो","75 स्टार इकट्ठा करें।"],"ml":["നക്ഷത്ര പ്രോ","75 നക്ഷത്രങ്ങൾ ശേഖരിക്കൂ."],"ta":["நட்சத்திர நிபுணர்","75 நட்சத்திரங்களைச் சேகரியுங்கள்."],"te":["స్టార్ ప్రో","75 స్టార్లు సేకరించండి."],"kn":["ನಕ್ಷತ್ರ ಪ್ರೊ","75 ನಕ್ಷತ್ರಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ."],"ur":["اسٹار پرو","75 اسٹار جمع کریں۔"]}],["b4","🔥",{"de":["Dranbleiber","3 Tage hintereinander das Tagesziel schaffen."],"en":["Keep going","Reach your daily goal 3 days in a row."],"hi":["लगे रहो","लगातार 3 दिन दैनिक लक्ष्य पूरा करें।"],"ml":["തുടരുന്നവർ","തുടർച്ചയായി 3 ദിവസം ദിവസ ലക്ഷ്യം നേടൂ."],"ta":["தொடர்பவர்","தொடர்ந்து 3 நாட்கள் தினசரி இலக்கை எட்டுங்கள்."],"te":["కొనసాగించేవారు","వరుసగా 3 రోజులు రోజువారీ లక్ష్యం చేరుకోండి."],"kn":["ಮುಂದುವರಿಸುವವರು","ಸತತ 3 ದಿನ ದೈನಂದಿನ ಗುರಿ ತಲುಪಿ."],"ur":["ڈٹے رہو","لگاتار 3 دن روزانہ ہدف پورا کریں۔"]}],["b5","💪",{"de":["Wochenheld","7 Tage hintereinander das Tagesziel schaffen."],"en":["Week hero","Reach your daily goal 7 days in a row."],"hi":["हफ़्ते का हीरो","लगातार 7 दिन दैनिक लक्ष्य पूरा करें।"],"ml":["ആഴ്ചയിലെ ഹീറോ","തുടർച്ചയായി 7 ദിവസം ദിവസ ലക്ഷ്യം നേടൂ."],"ta":["வார நாயகன்","தொடர்ந்து 7 நாட்கள் தினசரி இலக்கை எட்டுங்கள்."],"te":["వారం హీరో","వరుసగా 7 రోజులు రోజువారీ లక్ష్యం చేరుకోండి."],"kn":["ವಾರದ ಹೀರೋ","ಸತತ 7 ದಿನ ದೈನಂದಿನ ಗುರಿ ತಲುಪಿ."],"ur":["ہفتے کا ہیرو","لگاتار 7 دن روزانہ ہدف پورا کریں۔"]}],["b6","📚",{"de":["Wortschatz-Profi","50 Vokabeln sicher können (Stufe 3)."],"en":["Vocabulary pro","Know 50 words well (level 3)."],"hi":["शब्दावली प्रो","50 शब्द अच्छी तरह जानें (स्तर 3)।"],"ml":["പദസമ്പത്ത് പ്രോ","50 വാക്കുകൾ നന്നായി അറിയുക (ലെവൽ 3)."],"ta":["சொல்வள நிபுணர்","50 சொற்களை நன்கு அறியுங்கள் (நிலை 3)."],"te":["పదజాలం ప్రో","50 పదాలు బాగా తెలుసుకోండి (స్థాయి 3)."],"kn":["ಶಬ್ದಕೋಶ ಪ್ರೊ","50 ಪದಗಳನ್ನು ಚೆನ್ನಾಗಿ ತಿಳಿಯಿರಿ (ಹಂತ 3)."],"ur":["ذخیرۂ الفاظ پرو","50 الفاظ اچھی طرح جانیں (درجہ 3)۔"]}],["b7","🧭",{"de":["Allrounder","In jedem Modul mindestens einen Stern."],"en":["All-rounder","At least one star in every module."],"hi":["ऑलराउंडर","हर मॉड्यूल में कम से कम एक स्टार।"],"ml":["ഓൾറൗണ്ടർ","ഓരോ മൊഡ്യൂളിലും കുറഞ്ഞത് ഒരു നക്ഷത്രം."],"ta":["ஆல்ரவுண்டர்","ஒவ்வொரு பகுதியிலும் குறைந்தது ஒரு நட்சத்திரம்."],"te":["ఆల్‌రౌండర్","ప్రతి మాడ్యూల్‌లో కనీసం ఒక స్టార్."],"kn":["ಆಲ್‌ರೌಂಡರ್","ಪ್ರತಿ ಮಾಡ್ಯೂಲ್‌ನಲ್ಲಿ ಕನಿಷ್ಠ ಒಂದು ನಕ್ಷತ್ರ."],"ur":["آل راؤنڈر","ہر حصے میں کم از کم ایک اسٹار۔"]}],["b8","🎭",{"de":["Gesprächsprofi","3 Rollenspiele bis zum Feedback führen."],"en":["Conversation pro","Finish 3 role-plays with feedback."],"hi":["बातचीत प्रो","3 रोलप्ले फ़ीडबैक तक पूरे करें।"],"ml":["സംഭാഷണ പ്രോ","3 റോൾപ്ലേകൾ ഫീഡ്ബാക്ക് വരെ പൂർത്തിയാക്കൂ."],"ta":["உரையாடல் நிபுணர்","3 ரோல்ப்ளேக்களை கருத்து வரை முடியுங்கள்."],"te":["సంభాషణ ప్రో","3 రోల్‌ప్లేలు అభిప్రాయం వరకు పూర్తి చేయండి."],"kn":["ಸಂಭಾಷಣೆ ಪ್ರೊ","3 ರೋಲ್‌ಪ್ಲೇಗಳನ್ನು ಪ್ರತಿಕ್ರಿಯೆವರೆಗೆ ಮುಗಿಸಿ."],"ur":["گفتگو پرو","3 رول پلے فیڈبیک تک مکمل کریں۔"]}],["b9","🎓",{"de":["Prüfungsreif","Eine Probeprüfung mit mindestens 60 % bestehen."],"en":["Exam ready","Pass a mock exam with at least 60 %."],"hi":["परीक्षा के लिए तैयार","कम से कम 60 % के साथ एक मॉक परीक्षा पास करें।"],"ml":["പരീക്ഷയ്ക്ക് തയ്യാർ","കുറഞ്ഞത് 60 % നേടി ഒരു മോക്ക് പരീക്ഷ പാസാകൂ."],"ta":["தேர்வுக்குத் தயார்","குறைந்தது 60 % உடன் ஒரு மாதிரித் தேர்வில் தேர்ச்சி பெறுங்கள்."],"te":["పరీక్షకు సిద్ధం","కనీసం 60 %తో ఒక మాక్ పరీక్ష పాస్ అవ్వండి."],"kn":["ಪರೀಕ್ಷೆಗೆ ಸಿದ್ಧ","ಕನಿಷ್ಠ 60 % ನೊಂದಿಗೆ ಒಂದು ಅಣಕು ಪರೀಕ್ಷೆ ಉತ್ತೀರ್ಣರಾಗಿ."],"ur":["امتحان کے لیے تیار","کم از کم 60 % کے ساتھ ایک ماک امتحان پاس کریں۔"]}]];
 function fehlerAdd(go,titel,q,a,o){S.fehler=S.fehler.filter(e=>!(e.go===go&&e.q===q));const e={go,titel,q,a,d:heute()};if(Array.isArray(o)&&o.length>=2) e.o=o.map(String).slice(0,6);S.fehler.unshift(e);S.fehler=S.fehler.slice(0,80);save()}
 const sterne=p=>p>=95?3:p>=80?2:p>=60?1:0;
 const starHTML=n=>`<span class="stars" aria-label="${n}/3">${'★'.repeat(n)}<i>${'☆'.repeat(3-n)}</i></span>`;
-const tagSterne=()=>Object.values(S.days).filter(v=>v>=ZIEL).length;
+const tagSterne=()=>Object.entries(S.days).filter(([k,v])=>v>=ZL(k)).length;
 const sternSumme=()=>Object.values(S.stars).reduce((a,b)=>a+b,0)+tagSterne();
 function toast(html){const d=document.createElement('div');d.className='toast';d.innerHTML=html;document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),2600);setTimeout(()=>d.remove(),3200)}
 function stern(id,n){GLAST={n,t:Date.now()};const alt=S.stars[id]||0;if(n>alt){S.stars[id]=n;save();toast('★ '+t('st_plus',n-alt));badgeCheck();return n-alt}return 0}
@@ -3876,10 +3894,15 @@ function gInit(){if(typeof S.xp!=='number'||!isFinite(S.xp)) S.xp=Object.values(
 try{gInit()}catch(e){}
 function schutzCheck(){gInit();if(S.schutzTag===heute()) return;S.schutzTag=heute();
  const d=new Date();d.setDate(d.getDate()-1);const miss=[];
- while(miss.length<3&&!(S.days[heute(d)]>=ZIEL)&&!S.schutz[heute(d)]){miss.push(heute(d));d.setDate(d.getDate()-1)}
- if(miss.length&&miss.length<=S.schild&&(S.days[heute(d)]>=ZIEL||S.schutz[heute(d)])){miss.forEach(k=>S.schutz[k]=1);S.schild-=miss.length;setTimeout(()=>toast('🛡️ '+tx('g_gerettet')),900)}
+ while(miss.length<3&&!(S.days[heute(d)]>=ZL(heute(d)))&&!S.schutz[heute(d)]){miss.push(heute(d));d.setDate(d.getDate()-1)}
+ if(miss.length&&miss.length<=S.schild&&(S.days[heute(d)]>=ZL(heute(d))||S.schutz[heute(d)])){miss.forEach(k=>S.schutz[k]=1);S.schild-=miss.length;setTimeout(()=>toast('🛡️ '+tx('g_gerettet')),900)}
  save()}
-const KALLE=(m,ok)=>`<svg class="kalle" viewBox="0 0 120 112" aria-hidden="true"><ellipse cx="60" cy="102" rx="38" ry="7" fill="rgba(0,0,0,.12)"/><path d="M18 96 Q14 52 60 40 Q106 52 102 96 Q60 106 18 96Z" fill="#9db0c4"/>${m==='jubel'?'<path d="M26 74 Q8 58 12 44 Q22 56 36 68Z" fill="#8296ab"/><path d="M94 74 Q112 58 108 44 Q98 56 84 68Z" fill="#8296ab"/>':'<path d="M24 84 Q10 92 14 100 Q24 96 34 88Z" fill="#8296ab"/><path d="M96 84 Q110 92 106 100 Q96 96 86 88Z" fill="#8296ab"/>'}<ellipse cx="60" cy="84" rx="24" ry="15" fill="#d3dee8"/><circle cx="60" cy="40" r="27" fill="#9db0c4"/><path d="M36 60 Q60 72 84 60 L84 67 Q60 79 36 67Z" fill="#f5a524"/><path d="M72 66 l9 17 l-8 2 l-6 -16Z" fill="#ff7a3d"/><circle cx="49" cy="35" r="5.5" fill="#1b2470"/><circle cx="71" cy="35" r="5.5" fill="#1b2470"/><circle cx="51" cy="33" r="1.9" fill="#fff"/><circle cx="73" cy="33" r="1.9" fill="#fff"/><ellipse cx="60" cy="47" rx="8" ry="5.5" fill="#e4ebf2"/><ellipse cx="60" cy="44.5" rx="3.2" ry="2.3" fill="#1b2470"/><path d="${m==='jubel'?'M54 50 Q60 57 66 50':'M56 50 Q60 53 64 50'}" stroke="#1b2470" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M50 47 l-12 -2 M50 49 l-12 2 M70 47 l12 -2 M70 49 l12 2" stroke="#5d6f84" stroke-width="1.2" stroke-linecap="round"/><circle cx="43" cy="44" r="3.5" fill="#ff9aa8" opacity=".5"/><circle cx="77" cy="44" r="3.5" fill="#ff9aa8" opacity=".5"/>${ok!==undefined?(OUTFITS.find(x=>x[0]===ok)||[0,0,""])[2]:OSVG(S.outfit||"")}</svg>`;
+const KHZ=(x,y,r=1)=>`<path d="M${x} ${y+5*r} l${-6*r} ${-6*r} a${3.3*r} ${3.3*r} 0 0 1 ${6*r} ${-4*r} a${3.3*r} ${3.3*r} 0 0 1 ${6*r} ${4*r}Z" fill="#ff4d6d"/>`;
+const KALLE=(m,ok)=>{const hoch=m==='jubel'||m==='herz';
+ const aug=m==='schlaf'?'<path d="M43 36 Q49 41 55 36 M65 36 Q71 41 77 36" stroke="#1b2470" stroke-width="2.4" fill="none" stroke-linecap="round"/>':m==='herz'?KHZ(49,33,1.1)+KHZ(71,33,1.1):'<circle cx="49" cy="35" r="5.5" fill="#1b2470"/><circle cx="71" cy="35" r="5.5" fill="#1b2470"/><circle cx="51" cy="33" r="1.9" fill="#fff"/><circle cx="73" cy="33" r="1.9" fill="#fff"/>';
+ const mund=hoch?'M54 50 Q60 57 66 50':m==='traurig'?'M55 54 Q60 49 65 54':m==='schlaf'?'M58 51 Q60 53 62 51':'M56 50 Q60 53 64 50';
+ const extra=m==='traurig'?'<path d="M42 26 l9 4 M78 26 l-9 4" stroke="#1b2470" stroke-width="2" stroke-linecap="round"/><path d="M44 42 q-2.5 5 0 7 q2.5 -2 0 -7Z" fill="#6cc4ff"/>':m==='schlaf'?'<text x="86" y="24" font-size="14" font-weight="700" fill="#5b6ef5" font-family="sans-serif">z</text><text x="97" y="13" font-size="10" font-weight="700" fill="#5b6ef5" font-family="sans-serif">z</text>':'';
+ return `<svg class="kalle" viewBox="0 0 120 112" aria-hidden="true"><ellipse cx="60" cy="102" rx="38" ry="7" fill="rgba(0,0,0,.12)"/><path d="M18 96 Q14 52 60 40 Q106 52 102 96 Q60 106 18 96Z" fill="#9db0c4"/>${hoch?'<path d="M26 74 Q8 58 12 44 Q22 56 36 68Z" fill="#8296ab"/><path d="M94 74 Q112 58 108 44 Q98 56 84 68Z" fill="#8296ab"/>':'<path d="M24 84 Q10 92 14 100 Q24 96 34 88Z" fill="#8296ab"/><path d="M96 84 Q110 92 106 100 Q96 96 86 88Z" fill="#8296ab"/>'}<ellipse cx="60" cy="84" rx="24" ry="15" fill="#d3dee8"/><circle cx="60" cy="40" r="27" fill="#9db0c4"/><path d="M36 60 Q60 72 84 60 L84 67 Q60 79 36 67Z" fill="#f5a524"/><path d="M72 66 l9 17 l-8 2 l-6 -16Z" fill="#ff7a3d"/>${aug}<ellipse cx="60" cy="47" rx="8" ry="5.5" fill="#e4ebf2"/><ellipse cx="60" cy="44.5" rx="3.2" ry="2.3" fill="#1b2470"/><path d="${mund}" stroke="#1b2470" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M50 47 l-12 -2 M50 49 l-12 2 M70 47 l12 -2 M70 49 l12 2" stroke="#5d6f84" stroke-width="1.2" stroke-linecap="round"/><circle cx="43" cy="44" r="3.5" fill="#ff9aa8" opacity="${m==='traurig'?'.2':'.5'}"/><circle cx="77" cy="44" r="3.5" fill="#ff9aa8" opacity="${m==='traurig'?'.2':'.5'}"/>${extra}${ok!==undefined?KSVG(ok):KWEAR()}</svg>`};
 const OUTFITS=[['',0,''],['hut',3,'<path d="M33 19 L60 8 L87 19 L60 29Z" fill="#1b2470"/><path d="M48 22 v8 q12 5 24 0 v-8" fill="#1b2470"/><path d="M85 19 v11" stroke="#f5a524" stroke-width="2"/><circle cx="85" cy="31" r="2.6" fill="#f5a524"/>'],
  ['brille',5,'<rect x="39" y="29" width="19" height="12" rx="5" fill="#15183a"/><rect x="62" y="29" width="19" height="12" rx="5" fill="#15183a"/><path d="M58 33 h4" stroke="#15183a" stroke-width="2.5"/><path d="M43 32 l5 -1" stroke="#fff" stroke-width="1.5" opacity=".6"/><path d="M66 32 l5 -1" stroke="#fff" stroke-width="1.5" opacity=".6"/>'],
  ['medaille','p10','<path d="M54 68 l6 10 l6 -10" stroke="#5b6ef5" stroke-width="3.5" fill="none"/><circle cx="60" cy="83" r="7.5" fill="#ffc14d" stroke="#d48a00" stroke-width="1.5"/><path d="M60 79 l1.3 2.7 3 .4 -2.2 2 .6 3 -2.7 -1.5 -2.7 1.5 .6 -3 -2.2 -2 3 -.4Z" fill="#d48a00"/>'],
@@ -3895,7 +3918,7 @@ function xpFlug(x){const d=document.createElement('div');d.className='gxp';d.tex
 const LVL=xp=>{let n=1;while(xp>=50*n*(n+1)) n++;return n};
 const RANG=n=>n>=20?['👑','r7']:n>=16?['🏆','r6']:n>=12?['🏅','r5']:n>=8?['💬','r4']:n>=5?['📚','r3']:n>=3?['🧭','r2']:['🌱','r1'];
 const QZ=()=>{if(!S.qt||typeof S.qt!=='object'||S.qt.d!==heute()) S.qt={d:heute(),ue:0,ok:[0,0,0]};if(!Array.isArray(S.qt.ok)) S.qt.ok=[0,0,0];return S.qt};
-const QLIST=()=>{const q=QZ(),tg=TAG(),z=S.days[heute()]||0;return [['q_1',Math.min(tg.vok||0,20),20],['q_2',Math.min(q.ue,2),2],['q_3',Math.min(z,Math.ceil(ZIEL*1.5)),Math.ceil(ZIEL*1.5)]]};
+const QLIST=()=>{const q=QZ(),tg=TAG(),z=S.days[heute()]||0;return [['q_1',Math.min(tg.vok||0,20),20],['q_2',Math.min(q.ue,2),2],['q_3',Math.min(Math.floor(z),Math.ceil(ZIEL*1.5)),Math.ceil(ZIEL*1.5)]]};
 function questCheck(){const q=QZ();let neu=0;QLIST().forEach(([k,v,m],i)=>{if(v>=m&&!q.ok[i]){q.ok[i]=1;neu++;S.xp+=20;S.wx.x+=20;setTimeout(()=>toast('✅ '+tx('q_ok')+' +20 XP'),400+i*300)}});
  if(neu&&q.ok.every(Boolean)&&!q.alle){q.alle=1;S.xp+=50;S.wx.x+=50;setTimeout(()=>{xpFlug(50);toast('🎯 '+tx('q_alle')+' +50 XP')},1300)}}
 function hchip(){try{gInit();const a=document.getElementById('hchip'),v=document.getElementById('hava'),n=serie();if(a) a.textContent=`🔥 ${n}  ⚡ ${S.xp}`;if(v){if(n>0) v.setAttribute('data-s',n);else v.removeAttribute('data-s')}}catch(e){}}
@@ -3911,7 +3934,7 @@ function tonCtx(){try{if(!ACX){const C=window.AudioContext||window.webkitAudioCo
 let TONOUT=null,TONLAST=0;
 function tonEntsperren(){const c=tonCtx();if(!c) return;try{const bf=c.createBuffer(1,1,22050),sr=c.createBufferSource();sr.buffer=bf;sr.connect(c.destination);sr.start(0)}catch(e){}}
 ['pointerdown','touchend','keydown','click'].forEach(ev=>addEventListener(ev,()=>{if(!ACX||ACX.state!=='running') tonEntsperren()},{capture:true,passive:true}));
-function ton(a){try{comboZaehl(a)}catch(e){}if(!TONAN()) return;const jetzt=Date.now();if(a!=='feier'&&jetzt-TONLAST<120) return;TONLAST=jetzt;
+function ton(a){try{comboZaehl(a)}catch(e){}try{kReakt(a)}catch(e){}if(!TONAN()) return;const jetzt=Date.now();if(a!=='feier'&&jetzt-TONLAST<120) return;TONLAST=jetzt;
  try{if(navigator.vibrate) navigator.vibrate(a==='bad'?[90,50,90]:a==='feier'?[40,60,40,60,80]:30)}catch(e){}
  const c=tonCtx();if(!c) return;
  const spiel=()=>{try{const t0=c.currentTime+.01;
@@ -3966,6 +3989,7 @@ function quizArena(id){gInit();const z=QZST();
  const sw=SCHWACH().length;
  const heuteOk=z.tag===heute();
  app.innerHTML=`<div class="wrap"><h2>🎮 ${tx('qa_h')}</h2><p>${tx('qa_t')}</p><div class="qhub">
+  <a class="card qmode" href="#challenge" style="--qc:#7c3aed"><span class="qic">🏆</span><span class="qmid"><b>${tx('wc_h')}</b><span class="small">${WC().xp}/${WC().zx} XP · ${WC().tg}/${WC().zt} ${tx('wc_tage')}</span></span><span class="qtag">${S.wc&&S.wc.w===WOCHE()?'✅':'›'}</span></a>
   ${FTRAIN().length?`<a class="card qmode" href="#fehler-training" style="--qc:#e5484d"><span class="qic">🎯</span><span class="qmid"><b>${tx('ft_h')}</b><span class="small">${tx('ft_k').replace('{0}',FTRAIN().length)}</span></span><span class="qtag">›</span></a>`:''}
   <a class="card qmode" href="#quiz-wf" style="--qc:#2fbf71"><span class="qic">✅</span><span class="qmid"><b>${tx('wf_h')}</b><span class="small">${tx('wf_k')}</span></span><span class="qtag">${S.stars.spw?starHTML(S.stars.spw):'›'}</span></a>
   <a class="card qmode" href="#quiz-gegen" style="--qc:#ff5c8a"><span class="qic">🔄</span><span class="qmid"><b>${tx('gg_h')}</b><span class="small">${tx('gg_k')}</span></span><span class="qtag">${S.stars.spg?starHTML(S.stars.spg):'›'}</span></a>
@@ -4121,6 +4145,27 @@ function zertSeite(k){const z=ZERTS().find(x=>x.k===k);if(!z||!z.ok){zertListe()
  $('#zpdf').addEventListener('click',async()=>{const fl=await datei();const a=document.createElement('a');a.href=URL.createObjectURL(fl);a.download=fl.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)});
  $('#zshare').addEventListener('click',async()=>{try{const fl=await datei();if(navigator.canShare&&navigator.canShare({files:[fl]})) await navigator.share({files:[fl],text:msg()});else if(navigator.share) await navigator.share({text:msg()});else window.open(waLink(msg()),'_blank')}catch(e){}});
  try{track('zertifikat',{art:z.k})}catch(e){}}
+/* ---------- Wochen-Challenge: Wochenziel + Rangliste mit Lernfreunden ---------- */
+function WC(){gInit();const w=WOCHE(),d0=new Date(w+'T12:00:00');let tg=0;for(let i=0;i<7;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);if((S.days[heute(d)]||0)>0) tg++}
+ const zx={30:250,60:400,120:600,240:900}[S.minuten]||400,ende=new Date(d0);ende.setDate(d0.getDate()+7);ende.setHours(0,0,0,0);
+ return {w,xp:S.wx.x||0,zx,tg,zt:5,rest:Math.max(0,Math.ceil((ende-new Date())/864e5))}}
+function wcCheck(){const c=WC();if(c.xp>=c.zx&&c.tg>=c.zt&&!(S.wc&&S.wc.w===c.w)){S.wc={w:c.w};S.wcN=(S.wcN||0)+1;S.xp=(S.xp||0)+100;save();setTimeout(()=>{try{xpFlug(100)}catch(e){}try{konfetti()}catch(e){}toast('🏆 '+tx('wc_geschafft'))},300);return true}return false}
+function challenge(){const c=WC();wcCheck();const R=ligaRows(),fr=Object.keys(S.freunde||{}).length,msg=tx('wc_msg').replace('{0}',c.xp).replace('{1}',meinLink());
+ const bar=(v,z)=>`<div class="qbar" style="height:12px"><i style="display:block;height:12px;width:${Math.min(100,Math.round(v/z*100))}%"></i></div>`;
+ const wa=S.wxAlt;let letzte='';if(wa){const pl=1+Object.values(S.freunde||{}).filter(f=>f.wk===wa.w&&(+f.x||0)>wa.x).length;letzte=`<p class="small">📅 ${tx('wc_letzte').replace('{0}',pl).replace('{1}',wa.x)}</p>`}
+ const fs=Object.values(S.freunde||{});const stand=i=>{const f=fs.find(x=>(x.n||'?')===R[i].n&&(x.a||'🙂')===R[i].a);return f&&f.d?' · '+tx('wc_stand')+' '+f.d.split('-').reverse().slice(0,2).join('.'):''};
+ app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><h2>🏆 ${tx('wc_h')}</h2><p class="small">⏳ ${tx('wc_rest').replace('{0}',c.rest)}${S.wcN?' · 🏆 '+tx('wc_siege').replace('{0}',S.wcN):''}</p>
+  <div class="card"><h3>🎯 ${tx('wc_ziel')}</h3>
+   <p><b>⚡ ${c.xp} / ${c.zx} XP</b></p>${bar(c.xp,c.zx)}
+   <p style="margin-top:10px"><b>📅 ${c.tg} / ${c.zt} ${tx('wc_tage')}</b></p>${bar(c.tg,c.zt)}
+   <p class="small" style="margin-top:10px">${S.wc&&S.wc.w===c.w?'✅ '+tx('wc_geschafft'):'🎁 '+tx('wc_bonus')}</p>${letzte}</div>
+  <div class="card" style="margin-top:12px"><h3>👥 ${tx('wc_rang')}</h3>
+   ${R.map((x,i)=>`<div class="glr${x.me?' me':''}"><span>${i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.'}</span><span>${esc(x.a)}</span><b>${esc(x.n)}</b><span class="small">${x.me?'':stand(i)}</span><span class="x" style="margin-left:auto">⚡ ${x.x}</span></div>`).join('')}
+   ${fr?'':`<p class="small">${tx('wc_leer')}</p>`}
+   <div class="row" style="margin-top:12px">${navigator.share?`<button class="a" id="wcshare">📲 ${tx('wc_send')}</button>`:''}<a class="mini pbtn" target="_blank" rel="noopener" href="${waLink(msg)}">WhatsApp</a></div>
+   <p class="small" style="margin-top:10px">ℹ️ ${tx('wc_so')}</p></div>
+  <div class="row" style="margin-top:14px"><a class="a weiter" href="#runde">${tx('r_btn')}</a><a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div>`;
+ const b=$('#wcshare');b&&b.addEventListener('click',()=>navigator.share({text:msg}).catch(()=>{}))}
 function duellSeite(code){let d=null;try{const o=JSON.parse(b64d(code||''));if(o&&Number.isFinite(+o.s)) d={s:+o.s>>>0,n:String(o.n||'?').slice(0,30),a:String(o.a||'🙂').slice(0,8),r:Math.max(0,Math.min(10,+o.r||0)),t:Math.max(0,Math.min(3600,+o.t||0))}}catch(e){}
  if(!d){app.innerHTML=`<div class="wrap"><p class="card">${tx('qd_kaputt')}</p><p><a href="#quiz">🎮 ${tx('qa_h')}</a></p></div>`;return}
  app.innerHTML=`<div class="wrap qres"><div class="card">${KALLE('jubel')}<h2>${tx('qd_von').replace('{0}',esc(d.n))}</h2><p class="qbig">${esc(d.a)} ${d.r}/10</p><p class="small">⏱ ${d.t} s</p><p>${tx('qd_t')}</p><button class="a" id="qgo">⚔️ ${tx('q_start')}</button></div></div>`;
@@ -4132,7 +4177,7 @@ const _badgeHat0=badgeHat;badgeHat=function(id){const z=(typeof S.qz==='object'&
 const MLOC={de:'de-DE',en:'en-GB',hi:'hi-IN',ml:'ml-IN',ta:'ta-IN',te:'te-IN',kn:'kn-IN',ur:'ur-PK'};
 function monInit(){const m=heute().slice(0,7);if(!S.mon||typeof S.mon!=='object'||S.mon.m!==m){const d=new Date(),rest=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;S.mon={m,ziel:Math.max(3,Math.min(15,Math.ceil(rest*.6))),done:0}}
  if(!Array.isArray(S.monAll)) S.monAll=[];return S.mon}
-function monTage(){const m=monInit().m;return Object.keys(S.days||{}).filter(d=>d.startsWith(m)&&S.days[d]>=ZIEL).length}
+function monTage(){const m=monInit().m;return Object.keys(S.days||{}).filter(d=>d.startsWith(m)&&S.days[d]>=ZL(d)).length}
 function monCheck(){const mo=monInit();if(!mo.done&&monTage()>=mo.ziel){mo.done=1;S.monAll.push(mo.m);S.xp+=150;if(S.wx) S.wx.x+=150;save();try{gFeier(tx('mc_fertig'),tx('mc_zeile'))}catch(e){}try{badgeCheck()}catch(e){}}}
 function monHTML(){const mo=monInit(),n=Math.min(monTage(),mo.ziel);let mn='';try{mn=new Intl.DateTimeFormat(MLOC[S.lang]||'de-DE',{month:'long'}).format(new Date())}catch(e){mn=mo.m}
  return `<div class="gmon"><h4>🌙 ${tx('mc_h').replace('{0}',esc(mn))}${mo.done?' ✅':''}</h4><div class="small">${tx('mc_t').replace('{0}',mo.ziel)}</div><div class="bar"><i style="width:${Math.round(n/mo.ziel*100)}%"></i></div><div class="small"><b>${n} / ${mo.ziel}</b></div></div>`}
@@ -4231,7 +4276,7 @@ function gramListe(AG){const ich=MEINNIV(),L=AG.slice().sort((a,b)=>NIV.indexOf(
 /* ---------- Runde 5: Combo, Tagestruhe, Sätze nachsprechen ---------- */
 let COMBO=0,COMBOT=0;
 function comboZaehl(a){const j=Date.now();if(j-COMBOT<150) return;COMBOT=j;if(a==='bad'){COMBO=0;return}if(a!=='ok') return;COMBO++;
- if(COMBO===3||COMBO===5||COMBO%10===0){if(COMBO>(S.comboMax||0)){S.comboMax=COMBO;save()}try{toast('🔥 '+tx('cb_t').replace('{0}',COMBO))}catch(e){}}}
+ if(COMBO===3||COMBO===5||COMBO%10===0){if(COMBO>(S.comboMax||0)){S.comboMax=COMBO;save()}try{toast(`<span class="ktoast">${KALLE('jubel')}<span>🔥 ${tx('cb_t').replace('{0}',COMBO)}</span></span>`)}catch(e){}}}
 function truheHTML(z){if(z<ZIEL||S.truhe===heute()) return '';
  setTimeout(()=>{const b=document.getElementById('gtruhe');b&&b.addEventListener('click',()=>{if(S.truhe===heute()) return;const x=10+QSEED('truhe'+heute())%5*10;S.truhe=heute();S.xp+=x;if(S.wx) S.wx.x+=x;save();try{xpFlug(x);ton('feier')}catch(e){}b.outerHTML=`<p class="gtruhe ok">🎁 ${tx('tr_ok').replace('{0}',x)}</p>`;try{badgeCheck()}catch(e){}})},0);
  return `<button class="p gtruhe" type="button" id="gtruhe">🎁 ${tx('tr_btn')}</button>`}
@@ -4376,7 +4421,114 @@ function wfBlitz(){const P=mischen(spPool()).filter(i=>String(uebers(i)||'').len
  clearInterval(tick);tick=setInterval(()=>{const e=document.getElementById('qt');if(!e){clearInterval(tick);return}const z=zeit();e.textContent=z;const b=document.getElementById('qb');if(b) b.style.width=(z/ENDE*100)+'%';if(z<=0) ende()},250);
  zeig()}
 
-function gPunkt(n){gInit();const l0=LVL(S.xp),x=n*10;S.xp+=x;S.wx.x+=x;const fr0=OUTFITS.filter(OFREI).length;if(n>=5){xpFlug(x);if(n===5){QZ().ue++;if(GLAST&&GLAST.n===3&&Date.now()-GLAST.t<3000){S.xp+=25;S.wx.x+=25;S.perf=(S.perf||0)+1;setTimeout(()=>toast('💯 '+tx('pf_ok')),500)}}}GLAST=null;questCheck();if(OUTFITS.filter(OFREI).length>fr0) setTimeout(()=>toast('👔 '+tx('o_neu')),1800);const l1=LVL(S.xp);if(l1>l0){const r=RANG(l1),f=()=>gFeier(tx('lv_auf'),`${r[0]} ${tx('lv')} ${l1} · ${tx(r[1])}`);setTimeout(()=>{if(document.querySelector('.gfeier')) GQ.push(f);else f()},700)}setTimeout(hchip,0)}
+/* ---------- Kalle: Zuhause, Kleiderschrank, Streicheln, Abzeichen-Fortschritt ---------- */
+const KO=k=>(OUTFITS.find(x=>x[0]===k)||[0,0,''])[2];
+const KL=[['hut','k',3,KO('hut')],['brille','g',5,KO('brille')],['medaille','h','p10',KO('medaille')],['kapitaen','k',8,KO('kapitaen')],['krone','k',12,KO('krone')],['muetze','k','x',KO('muetze')],
+ ['schal','h',{p:40},'<path d="M35 60 Q60 73 85 60 L85 68 Q60 81 35 68Z" fill="#e5484d"/><path d="M70 69 l6 20 l-8 1 l-4 -19Z" fill="#c9343a"/><path d="M71 76 h7 M73 82 h6" stroke="#fff" stroke-width="2"/>','der Schal'],
+ ['fliege','h',{p:25},'<path d="M60 66 L47 58 L47 74Z M60 66 L73 58 L73 74Z" fill="#5b6ef5"/><circle cx="60" cy="66" r="3.6" fill="#3b4bd0"/>','die Fliege'],
+ ['lesebrille','g',{p:30},'<circle cx="49" cy="35" r="8" fill="rgba(255,255,255,.25)" stroke="#7a4b1e" stroke-width="2.2"/><circle cx="71" cy="35" r="8" fill="rgba(255,255,255,.25)" stroke="#7a4b1e" stroke-width="2.2"/><path d="M57 35 h6" stroke="#7a4b1e" stroke-width="2.2"/>','die Lesebrille'],
+ ['herzbrille','g',{p:45},KHZ(49,30,1.7).replace('#ff4d6d','#ff5c8a')+KHZ(71,30,1.7).replace('#ff4d6d','#ff5c8a')+'<path d="M56 33 h8" stroke="#c2185b" stroke-width="2"/>','die Herzbrille'],
+ ['partyhut','k',{p:30},'<path d="M48 17 L60 -2 L72 17Z" fill="#ff5c8a"/><circle cx="56" cy="10" r="1.8" fill="#ffd21f"/><circle cx="63" cy="5" r="1.6" fill="#5b6ef5"/><circle cx="64" cy="13" r="1.8" fill="#2fbf71"/><circle cx="60" cy="-1" r="3" fill="#ffd21f"/>','der Partyhut'],
+ ['blumen','k',{p:50},[[38,22,'#ff5c8a'],[47,15,'#ffd21f'],[60,12,'#5b6ef5'],[73,15,'#ff9f43'],[82,22,'#2fbf71']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="4.6" fill="${c}"/><circle cx="${x}" cy="${y}" r="1.7" fill="#fff8d6"/>`).join(''),'der Blumenkranz'],
+ ['suedwester','k',{p:70},'<path d="M38 23 Q42 2 60 2 Q78 2 82 23Z" fill="#ffd21f"/><path d="M27 22 Q60 28 93 22 L88 28 Q60 33 32 28Z" fill="#ffc400"/><path d="M40 18 Q60 23 80 18" stroke="#e0a800" stroke-width="1.5" fill="none"/>','der Südwester'],
+ ['kopfhoerer','k',{p:60},'<path d="M34 38 Q32 8 60 8 Q88 8 86 38" stroke="#2a2f4a" stroke-width="4" fill="none"/><rect x="27" y="30" width="11" height="17" rx="5" fill="#5b6ef5"/><rect x="82" y="30" width="11" height="17" rx="5" fill="#5b6ef5"/>','die Kopfhörer'],
+ ['rettungsring','b',{p:90},'<circle cx="60" cy="84" r="19" fill="none" stroke="#fff" stroke-width="8"/><circle cx="60" cy="84" r="19" fill="none" stroke="#e5484d" stroke-width="8" stroke-dasharray="14.9 14.9"/>','der Rettungsring'],
+ ['kasack','b','b1','<path d="M21 95 Q18 68 38 61 L60 75 L82 61 Q102 68 99 95 Q60 105 21 95Z" fill="#26a69a"/><path d="M38 61 L60 75 L82 61" stroke="#1d8278" stroke-width="2" fill="none"/><rect x="69" y="80" width="13" height="9" rx="2" fill="#1d8278"/><path d="M73 77 v6" stroke="#fff" stroke-width="1.8"/>','der Kasack'],
+ ['kittel','b','b1','<path d="M21 95 Q18 68 38 61 L60 80 L82 61 Q102 68 99 95 Q60 105 21 95Z" fill="#fbfdff" stroke="#c9d3e0" stroke-width="1.5"/><path d="M38 61 L52 86 M82 61 L68 86" stroke="#c9d3e0" stroke-width="2"/><circle cx="60" cy="88" r="1.6" fill="#9aa8bb"/><circle cx="60" cy="95" r="1.6" fill="#9aa8bb"/>','der Arztkittel'],
+ ['bauhelm','k','b1','<path d="M34 24 Q34 4 60 4 Q86 4 86 24Z" fill="#ffc400"/><rect x="28" y="22" width="64" height="6" rx="3" fill="#e0a800"/><path d="M60 5 v17" stroke="#e0a800" stroke-width="3"/>','der Bauhelm'],
+ ['krawatte','h','b1','<path d="M49 61 L60 70 L71 61 L67 58 L60 64 L53 58Z" fill="#fff"/><path d="M57 70 h6 l2 4 l-3 20 l-2 3 l-2 -3 l-3 -20Z" fill="#1b2470"/>','die Krawatte'],
+ ['stetho','h','b2','<path d="M43 62 Q39 86 56 90 Q62 91 63 86" stroke="#55606e" stroke-width="2.6" fill="none"/><path d="M77 62 Q81 78 70 84" stroke="#55606e" stroke-width="2.6" fill="none"/><circle cx="66" cy="86" r="4.6" fill="#c0c8d2" stroke="#55606e" stroke-width="2"/>','das Stethoskop'],
+ ['lorbeer','k','b2','<path d="M37 30 Q33 10 57 5 M83 30 Q87 10 63 5" stroke="#b8860b" stroke-width="2.4" fill="none"/>'+[[37,25,-70],[39,17,-45],[45,10,-25],[52,6,-8]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="2.4" fill="#e0b21b" transform="rotate(${r} ${x} ${y})"/><ellipse cx="${120-x}" cy="${y}" rx="5" ry="2.4" fill="#e0b21b" transform="rotate(${-r} ${120-x} ${y})"/>`).join(''),'der Lorbeerkranz']];
+const KDEKO=[['moewen',{p:30},60,20,'<path d="M0 8 Q7 0 14 8 Q21 0 28 8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M34 18 Q39 12 44 18 Q49 12 54 18" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>','die Möwen'],
+ ['fischeimer',{p:40},24,26,'<path d="M6 4 q3 -8 7 -2 M12 3 q4 -7 7 0" stroke="#ff9f43" stroke-width="3" fill="none"/><path d="M2 8 L22 8 L19 26 L5 26Z" fill="#8a9bb0"/><ellipse cx="12" cy="8" rx="10" ry="2.6" fill="#6b7a8c"/>','der Fischeimer'],
+ ['fahne',{p:50},32,50,'<path d="M2 0 v50" stroke="#555" stroke-width="2.5"/><path d="M3 2 L31 9 L3 17Z" fill="#c8db7a"/><path d="M3 2 L31 9 L3 9Z" fill="#013324" opacity=".25"/>','die Fahne'],
+ ['schneemann',{p:60},28,48,'<circle cx="14" cy="35" r="12" fill="#fff" stroke="#cfe0ee"/><circle cx="14" cy="16" r="8.5" fill="#fff" stroke="#cfe0ee"/><circle cx="11" cy="14" r="1.3" fill="#222"/><circle cx="17" cy="14" r="1.3" fill="#222"/><path d="M14 17 l7 2 l-7 1Z" fill="#ff7a3d"/><path d="M5 9 h18 v-3 h-3 v-7 h-12 v7 h-3Z" fill="#222"/>','der Schneemann'],
+ ['strandkorb',{p:80},48,52,'<path d="M2 52 L2 16 Q24 -2 46 16 L46 52Z" fill="#f2e2b8" stroke="#c9a96a" stroke-width="2"/><path d="M7 22 Q24 10 41 22 L41 38 L7 38Z" fill="#2b6cb0"/><path d="M7 27 h34 M7 32 h34" stroke="#fff" stroke-width="2"/><rect x="0" y="38" width="48" height="14" fill="#e8d3a0" stroke="#c9a96a" stroke-width="2"/>','der Strandkorb'],
+ ['leuchtturm',{p:120},60,96,'<path d="M0 96 Q12 78 28 80 Q46 76 60 96Z" fill="#6b7a8c"/><path d="M20 82 L24 22 L38 22 L42 82Z" fill="#fff"/><path d="M22 58 L40 58 L41 68 L21 68Z M23 36 L39 36 L39.5 46 L22.5 46Z" fill="#e5484d"/><rect x="22" y="10" width="18" height="12" fill="#ffd21f"/><path d="M19 10 L31 0 L43 10Z" fill="#e5484d"/>','der Leuchtturm'],
+ ['iglu',6,68,36,'<path d="M0 36 Q0 0 34 0 Q68 0 68 36Z" fill="#f4fbff" stroke="#bcd6ea" stroke-width="2"/><path d="M24 36 Q24 21 34 21 Q44 21 44 36Z" fill="#7fa6c4"/><path d="M8 18 h52 M3 28 h62 M20 9 h28" stroke="#bcd6ea" stroke-width="1.5"/>','das Iglu']];
+const KNAME=it=>it[4]||tx('o_'+it[0]);
+function KINIT(){gInit();if(!S.kw||typeof S.kw!=='object'||Array.isArray(S.kw)){S.kw={k:'',g:'',h:'',b:''};const o=KL.find(x=>x[0]===S.outfit);if(o) S.kw[o[1]]=o[0]}
+ if(!Array.isArray(S.kb)) S.kb=[];if(!Array.isArray(S.kd)) S.kd=[];if(typeof S.kst!=='number'||!isFinite(S.kst)) S.kst=0;if(typeof S.kpetN!=='number') S.kpetN=0}
+const KSTERNE=()=>{KINIT();return Math.max(0,Math.floor((S.xp||0)/10)-S.kst)};
+const KNIVP=n=>{const l=(typeof KURS!=='undefined'&&KURS[n])||[];return l.length?l.filter(x=>S.stars[x.id]).length/l.length:0};
+const KPROBE=()=>Array.isArray(S.probe)&&S.probe.some(x=>x&&x.p>=60);
+const KBED=c=>c==='b1'?KNIVP('A2')>=.8||KNIVP('B1')>=.5||KNIVP('B2')>=.3||KPROBE():c==='b2'?KNIVP('B2')>=.8||KPROBE():false;
+function KFREI(it){const c=it[2];if(c&&typeof c==='object') return S.kb.includes(it[0]);if(c==='b1'||c==='b2') return KBED(c);return OFREI([it[0],c])}
+const KSVG=k=>{const it=KL.find(x=>x[0]===k);return it?it[3]:''};
+const KWEAR=()=>{try{KINIT();return ['b','h','g','k'].map(sl=>{const it=KL.find(x=>x[0]===S.kw[sl]);return it&&KFREI(it)?it[3]:''}).join('')}catch(e){return ''}};
+function KMOOD(){const h=new Date().getHours();if(h>=22||h<6) return 'schlaf';const z=(S.days||{})[heute()]||0;if(z>=ZIEL) return 'jubel';
+ if(z===0&&Object.keys(S.days||{}).length){const d=new Date();d.setDate(d.getDate()-1);const a=S.days[heute(d)]||0;d.setDate(d.getDate()-1);if(!a&&!(S.days[heute(d)]||0)) return 'traurig'}return ''}
+function KBUB(z){const m=KMOOD();if(m==='schlaf') return tx('km_schlaf');if(m==='traurig') return tx('km_traurig');return tx(z>=ZIEL?'g_m3':z>0?'g_m2':'g_m1')}
+function kStreicheln(btn){KINIT();if(!S.kpet||S.kpet.d!==heute()) S.kpet={d:heute(),n:0};S.kpet.n++;S.kpetN++;
+ if(S.kpet.n===1){S.xp+=5;if(S.wx) S.wx.x+=5;try{xpFlug(5)}catch(e){}}save();
+ try{ton('ok');COMBO=Math.max(0,COMBO-1)}catch(e){}
+ const alt=btn.innerHTML;btn.querySelector('.kalle')&&(btn.querySelector('.kalle').outerHTML=KALLE('herz'));btn.classList.remove('kwack');void btn.offsetWidth;btn.classList.add('kwack');
+ for(let i=0;i<5;i++){const h=document.createElement('span');h.className='kherz';h.textContent=['💛','❤️','💕','💗','🩷'][i];h.style.left=(20+Math.random()*60)+'%';h.style.animationDelay=(i*.12)+'s';btn.appendChild(h);setTimeout(()=>h.remove(),1800)}
+ const bub=btn.parentElement&&btn.parentElement.querySelector('.gbub,.kzbub');if(bub){const f=bub.firstChild;const tt=tx('kp_'+(1+S.kpetN%4));if(f&&f.nodeType===3) f.textContent=tt;else bub.insertBefore(document.createTextNode(tt),bub.firstChild)}
+ clearTimeout(btn._kt);btn._kt=setTimeout(()=>{const k=btn.querySelector('.kalle');if(k) k.outerHTML=KALLE(KMOOD())},1500);try{badgeCheck()}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-kpet]');if(b){e.preventDefault();kStreicheln(b)}});
+let KFEHL=0,KTL=0;
+function kReakt(a){if(a==='ok'){KFEHL=0;const h=new Date().getHours();if((h>=22||h<4)&&!S.eule){S.eule=1;save()}if(h>=4&&h<7&&!S.frueh){S.frueh=1;save()}return}
+ if(a!=='bad') return;KFEHL++;const j=Date.now();if(KFEHL>=2&&j-KTL>40000){KTL=j;KFEHL=0;try{toast(`<span class="ktoast">${KALLE('')}<span>${tx('kt_'+(1+Math.floor(j/1000)%3))}</span></span>`)}catch(e){}}}
+const KFW=()=>Math.min(175,120+LVL(S.xp||0)*5);
+function kSzene(teilen){KINIT();const KM=teilen&&KMOOD()==='traurig'?'jubel':KMOOD();const h=new Date().getHours(),nacht=h>=20||h<6,FW=KFW(),ry=Math.round(FW*.22),cx=180,cy=184,hat=k=>S.kd.includes(k)&&(KDEKO.find(x=>x[0]===k));
+ const d=(k,x,y)=>{const it=hat(k);return it?`<g transform="translate(${Math.round(x)} ${Math.round(y)})">${it[4]}</g>`:''};
+ const st=nacht?[[30,20],[80,44],[120,16],[200,30],[250,12],[330,36],[160,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join(''):'';
+ return `<svg ${teilen?'xmlns="http://www.w3.org/2000/svg" width="720" height="480" ':'class="kzsvg" '}viewBox="0 0 360 240" role="img" aria-label="Kalle"><defs><linearGradient id="kzh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${nacht?'#1b2470':'#8fd3ff'}"/><stop offset="1" stop-color="${nacht?'#4152b8':'#e6f6ff'}"/></linearGradient></defs>
+  <rect width="360" height="125" fill="url(#kzh)"/>${st}<circle cx="52" cy="40" r="16" fill="${nacht?'#f4f1c9':'#ffd21f'}"/>${nacht?'<circle cx="59" cy="35" r="14" fill="#2a3a9a"/>':''}
+  ${hat('moewen')&&!nacht?`<g class="kmoewe">${d('moewen',110,40)}</g>`:''}
+  <rect y="120" width="360" height="120" fill="${nacht?'#1f5f96':'#3aa0d8'}"/><path d="M0 140 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 M0 215 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>
+  ${d('leuchtturm',268,52)}${hat('leuchtturm')&&nacht?'<path d="M308 68 L360 52 L360 86Z" fill="#ffe680" opacity=".45"/>':''}
+  <ellipse cx="${cx}" cy="${cy+7}" rx="${FW}" ry="${ry}" fill="#9cc9e4"/><ellipse cx="${cx}" cy="${cy}" rx="${FW}" ry="${ry}" fill="#f4fbff"/>
+  ${d('iglu',cx-FW*.78,cy-ry*.55-34)}${d('fahne',cx-FW*.42,cy-ry*.5-48)}${d('strandkorb',cx-FW*.9,cy-50)}${d('schneemann',cx+FW*.6,cy-ry*.3-46)}
+  ${KALLE(KM).replace('<svg class="kalle"',`<svg x="${cx-55}" y="${cy-96}" width="110" height="103"`)}
+  ${d('fischeimer',cx+48,cy-16)}</svg>`}
+function kTeilen(){const svg=kSzene(true),img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1080;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,1080);gr.addColorStop(0,'#1b2470');gr.addColorStop(1,'#5b6ef5');g.fillStyle=gr;g.fillRect(0,0,1080,1080);
+  g.fillStyle='#fff';g.textAlign='center';g.font='bold 64px sans-serif';g.fillText((S.name?S.name+' & ':'')+'Kalle',540,120);
+  g.font='40px sans-serif';g.fillText('Level '+LVL(S.xp||0)+(serie()>0?'  ·  '+serie()+' 🔥':''),540,185);
+  g.save();g.beginPath();g.roundRect?g.roundRect(60,230,960,640,40):g.rect(60,230,960,640);g.clip();g.drawImage(img,60,230,960,640);g.restore();
+  g.font='bold 44px sans-serif';g.fillText('B2 Startklar',540,960);g.font='32px sans-serif';g.fillStyle='#d9e0ff';g.fillText('curaops-gesundheitsberufe.de/b2',540,1015);
+  c.toBlob(async b=>{if(!b) return;const fl=new File([b],'kalle.png',{type:'image/png'}),txt=tx('kz_teil_txt')+' https://www.curaops-gesundheitsberufe.de/b2/';
+   try{if(navigator.canShare&&navigator.canShare({files:[fl]})){await navigator.share({files:[fl],text:txt});return}}catch(e){if(e&&e.name==='AbortError') return}
+   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kalle.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('📥 kalle.png')},'image/png')};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+function kKauf(id,deko){KINIT();const L=deko?KDEKO:KL,it=L.find(x=>x[0]===id);if(!it) return;const c=deko?it[1]:it[2],name=deko?it[5]:KNAME(it);try{sayDE(name)}catch(e){}
+ if(c&&typeof c==='object'&&!S.kb.includes(id)){const st=KSTERNE();if(st<c.p){toast(tx('kz_fehlt').replace('{0}',c.p-st));return}
+  if(!confirm(tx('kz_kauf').replace('{0}',name).replace('{1}',c.p))) return;S.kst+=c.p;S.kb.push(id);try{ton('feier')}catch(e){}if(deko) S.kd.push(id);else S.kw[it[1]]=id;save();try{badgeCheck()}catch(e){}return zuhause()}
+ const frei=deko?(typeof c==='number'?LVL(S.xp||0)>=c:S.kb.includes(id)):KFREI(it);
+ if(!frei){toast('🔒 '+(c==='b1'?tx('kz_b1'):c==='b2'?tx('kz_b2'):c==='p10'?tx('o_perf').replace('{0}',(S.perf||0)+'/10'):tx('lv')+' '+c));return}
+ if(deko){S.kd=S.kd.includes(id)?S.kd.filter(x=>x!==id):[...S.kd,id]}else{S.kw[it[1]]=S.kw[it[1]]===id?'':id;S.outfit=S.kw.k||S.kw.g||S.kw.h||''}
+ save();zuhause()}
+function zuhause(){KINIT();const y=scrollY,st=KSTERNE(),Lv=LVL(S.xp||0);
+ const kb=(it)=>{const c=it[2],f=KFREI(it),an=Object.values(S.kw).includes(it[0]);if(c==='x'&&!f) return '';const preis=c&&typeof c==='object'&&!f;
+  return `<button type="button" class="obtn${an?' sel':''}" data-kk="${it[0]}"${!f&&!preis?' aria-disabled="true"':''}>${KALLE('',it[0])}<span lang="${it[4]?'de':''}">${esc(KNAME(it))}</span><span class="small">${an?'✓':preis?'⭐ '+c.p:f?'':'🔒 '+(c==='b1'?tx('kz_b1'):c==='b2'?tx('kz_b2'):c==='p10'?(S.perf||0)+'/10 ★★★':tx('lv')+' '+c)}</span></button>`};
+ const db=it=>{const c=it[1],f=typeof c==='number'?Lv>=c:S.kb.includes(it[0]),an=S.kd.includes(it[0]);
+  return `<button type="button" class="obtn${an?' sel':''}" data-kd="${it[0]}"><svg class="kdprev" viewBox="-6 -6 ${it[2]+12} ${it[3]+12}" aria-hidden="true"><rect x="-6" y="-6" width="${it[2]+12}" height="${it[3]+12}" rx="8" fill="#3aa0d8"/>${it[4]}</svg><span lang="de">${esc(it[5])}</span><span class="small">${an?'✓':f?'':typeof c==='number'?'🔒 '+tx('lv')+' '+c:'⭐ '+c.p}</span></button>`};
+ const beruf=KL.filter(x=>x[2]==='b1'||x[2]==='b2'),rest=KL.filter(x=>!beruf.includes(x));
+ app.innerHTML=`<div class="wrap"><p><a href="#profil">${t('zurueck')}</a></p><h2>🏠 ${tx('kz_h')}</h2>
+  <div class="card kzbox"><div class="kzst" title="${esc(tx('kz_st_t'))}">⭐ <b>${st}</b> ${tx('kz_st')}</div>
+   <button type="button" class="kzpet" data-kpet aria-label="${tx('kz_pet')}">${kSzene()}</button>
+   <div class="kzbub">${KBUB((S.days||{})[heute()]||0)}</div>
+   <div class="dlbar"><button type="button" class="mini pbtn" data-kpet2>💛 ${tx('kz_pet')}</button><button type="button" class="mini pbtn" id="kzteil">📤 ${tx('kz_teilen')}</button></div>
+   <p class="small">${tx('kz_scholle').replace('{0}',Lv)} ${tx('kz_st_t')}</p></div>
+  <div class="card" style="margin-top:12px"><h3>👔 ${tx('kz_schrank')}</h3><div class="oscr">${rest.map(kb).join('')}</div></div>
+  <div class="card" style="margin-top:12px"><h3>🩺 ${tx('kz_beruf')}</h3><p class="small">${tx('kz_beruf_t')}</p><div class="oscr">${beruf.map(kb).join('')}</div></div>
+  <div class="card" style="margin-top:12px"><h3>🏝️ ${tx('kz_deko')}</h3><div class="oscr">${KDEKO.map(db).join('')}</div></div></div>`;
+ app.querySelectorAll('[data-kk]').forEach(b=>b.addEventListener('click',()=>kKauf(b.dataset.kk,false)));
+ app.querySelectorAll('[data-kd]').forEach(b=>b.addEventListener('click',()=>kKauf(b.dataset.kd,true)));
+ $('[data-kpet2]').addEventListener('click',()=>kStreicheln(app.querySelector('.kzpet')));$('#kzteil').addEventListener('click',kTeilen);scrollTo(0,y)}
+BADGES.push(...[["b16", "🦉", {"de": ["Nachteule", "Lerne nach 22 Uhr."], "en": ["Night owl", "Learn after 10 pm."], "hi": ["रात का उल्लू", "रात 10 बजे के बाद सीखें।"], "ml": ["രാത്രി മൂങ്ങ", "രാത്രി 10 മണിക്ക് ശേഷം പഠിക്കൂ."], "ta": ["இரவு ஆந்தை", "இரவு 10 மணிக்குப் பிறகு கற்றுக்கொள்ளுங்கள்."], "te": ["రాత్రి గుడ్లగూబ", "రాత్రి 10 తర్వాత నేర్చుకోండి."], "kn": ["ರಾತ್ರಿ ಗೂಬೆ", "ರಾತ್ರಿ 10 ರ ನಂತರ ಕಲಿಯಿರಿ."], "ur": ["رات کا الو", "رات 10 بجے کے بعد سیکھیں۔"]}], ["b17", "🌅", {"de": ["Frühaufsteher", "Lerne vor 7 Uhr morgens."], "en": ["Early bird", "Learn before 7 am."], "hi": ["जल्दी उठने वाले", "सुबह 7 बजे से पहले सीखें।"], "ml": ["നേരത്തെ എഴുന്നേൽക്കുന്നവർ", "രാവിലെ 7 മണിക്ക് മുമ്പ് പഠിക്കൂ."], "ta": ["அதிகாலை எழுபவர்", "காலை 7 மணிக்கு முன் கற்றுக்கொள்ளுங்கள்."], "te": ["తొందరగా లేచేవారు", "ఉదయం 7 కి ముందు నేర్చుకోండి."], "kn": ["ಬೇಗ ಏಳುವವರು", "ಬೆಳಿಗ್ಗೆ 7 ರ ಮೊದಲು ಕಲಿಯಿರಿ."], "ur": ["جلدی اٹھنے والے", "صبح 7 بجے سے پہلے سیکھیں۔"]}], ["b18", "💛", {"de": ["Robbenfreund", "Streichle Kalle 10 Mal."], "en": ["Seal friend", "Pet Kalle 10 times."], "hi": ["सील का दोस्त", "काले को 10 बार सहलाएँ।"], "ml": ["സീലിന്റെ കൂട്ടുകാരൻ", "കാലെയെ 10 തവണ തലോടൂ."], "ta": ["சீலின் நண்பர்", "காலேவை 10 முறை தடவுங்கள்."], "te": ["సీల్ స్నేహితులు", "కాలేని 10 సార్లు నిమరండి."], "kn": ["ಸೀಲ್ ಸ್ನೇಹಿತ", "ಕಾಲೆಯನ್ನು 10 ಬಾರಿ ಸವರಿ."], "ur": ["سیل کا دوست", "کالے کو 10 بار سہلائیں۔"]}], ["b19", "👗", {"de": ["Modeprofi", "Kaufe 3 Sachen für Kalle."], "en": ["Fashion pro", "Buy 3 things for Kalle."], "hi": ["फ़ैशन प्रो", "काले के लिए 3 चीज़ें खरीदें।"], "ml": ["ഫാഷൻ പ്രോ", "കാലെയ്ക്ക് 3 സാധനങ്ങൾ വാങ്ങൂ."], "ta": ["ஃபேஷன் நிபுணர்", "காலேவுக்கு 3 பொருட்கள் வாங்குங்கள்."], "te": ["ఫ్యాషన్ ప్రో", "కాలే కోసం 3 వస్తువులు కొనండి."], "kn": ["ಫ್ಯಾಷನ್ ಪ್ರೊ", "ಕಾಲೆಗೆ 3 ವಸ್ತುಗಳನ್ನು ಖರೀದಿಸಿ."], "ur": ["فیشن پرو", "کالے کے لیے 3 چیزیں خریدیں۔"]}]]);
+const KGEHEIM=['b16','b17','b18','b19'];
+const _badgeHat1=badgeHat;badgeHat=function(id){const x={b16:!!S.eule,b17:!!S.frueh,b18:(S.kpetN||0)>=10,b19:Array.isArray(S.kb)&&S.kb.length>=3};return id in x?x[id]:_badgeHat1(id)};
+function BPROG(id){const z=(typeof S.qz==='object'&&S.qz)||{},ms=S.maxserie||0,st=sternSumme(),vk=Object.values(S.vok||{}).filter(v=>v>=3).length;
+ const m={b1:[st,1],b2:[st,25],b3:[st,75],b4:[ms,3],b5:[ms,7],b6:[vk,50],b8:[ROLLEN.filter(x=>S.stars[x.id]).length,3],b9:[Math.max(0,...(S.probe||[]).map(x=>+x.p||0)),60],b10:[z.best||0,15],b11:[z.siege||0,3],b12:[z.tage||0,7],b13:[(S.monAll||[]).length,1],b14:[S.xp||0,2000],b15:[ms,30]}[id];
+ return m?[Math.min(m[0],m[1]),m[1]]:null}
+function BADGEHTML(b){const has=!!S.badges[b[0]],L=BLANG(b);if(KGEHEIM.includes(b[0])&&!has) return `<div class="badge geheim"><span class="bico">❓</span><b>???</b><span class="bhint">${tx('bd_geheim')}</span></div>`;
+ let p='';if(!has){try{const r=BPROG(b[0]);if(r) p=`<span class="bbar"><i style="width:${Math.round(r[0]/r[1]*100)}%"></i></span><span class="bnum">${r[0]}${b[0]==='b9'?' %':''} / ${r[1]}${b[0]==='b9'?' %':''}</span>`}catch(e){}}
+ return `<div class="badge${has?' has':''}"><span class="bico">${b[1]}</span><b>${esc(L[0])}</b><span class="bhint">${esc(L[1])}</span>${p}</div>`}
+
+function gPunkt(n){gInit();const l0=LVL(S.xp),x=Math.round(n*10);S.xp+=x;S.wx.x+=x;const fr0=OUTFITS.filter(OFREI).length;if(n>=5){xpFlug(x);if(n===5){QZ().ue++;if(GLAST&&GLAST.n===3&&Date.now()-GLAST.t<3000){S.xp+=25;S.wx.x+=25;S.perf=(S.perf||0)+1;setTimeout(()=>toast('💯 '+tx('pf_ok')),500)}}}GLAST=null;questCheck();if(OUTFITS.filter(OFREI).length>fr0) setTimeout(()=>toast('👔 '+tx('o_neu')),1800);const l1=LVL(S.xp);if(l1>l0){const r=RANG(l1),f=()=>gFeier(tx('lv_auf'),`${r[0]} ${tx('lv')} ${l1} · ${tx(r[1])}`);setTimeout(()=>{if(document.querySelector('.gfeier')) GQ.push(f);else f()},700)}setTimeout(hchip,0)}
 function gZiel(){const s=serie();let neu=false;if(s>0&&s%7===0&&S.schild<2){S.schild++;neu=true}save();
  const F=['#f5a524','#ff7a3d','#5b6ef5','#2fbf71','#ff5c8a','#ffd84d'];
  const o=document.createElement('div');o.className='gfeier';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',tx('g_ziel'));
@@ -4391,8 +4543,8 @@ function gameHTML(){gInit();const z=S.days[heute()]||0,p=Math.min(100,Math.round
   const pl=1+Object.values(S.freunde||{}).filter(f=>f.wk===wa.w&&(+f.x||0)>wa.x).length;
   wrH=`<div class="gwr"><h4>📅 ${tx('wr_h')}</h4><div class="gwg"><div><b>⚡ ${wa.x}</b><span class="small">XP</span></div><div><b>${tg}/7</b><span class="small">${tx('wr_tage')}</span></div><div><b>${pl===1?'🥇':pl===2?'🥈':pl===3?'🥉':pl+'.'}</b><span class="small">${tx('wr_platz')}</span></div></div><button class="p" type="button" id="gwrok">${tx('wr_ok')}</button></div>`}
  setTimeout(()=>{const b=document.getElementById('gwrok');b&&b.addEventListener('click',()=>{S.wxGesehen=S.wxAlt.w;save();b.closest('.gwr').remove()})},0);
- return `<div class="card gcard">${gef?`<div class="ggef" role="status"><span>🔥</span><span>${tx('gef').replace('{0}',sr).replace('{1}',(ZIEL-z)*10)}</span></div>`:''}${wrH}<div class="gtop"><a href="#profil" aria-label="${tx('o_h')}" style="flex:none">${KALLE(z>=ZIEL?'jubel':'')}</a><div class="gbub">${tx(z>=ZIEL?'g_m3':z>0?'g_m2':'g_m1')}</div></div>
-  <div class="gstats gkurz"><div class="gst"><div class="ring" style="--p:${p}"><span>${p}%</span></div><div><b>${Math.min(z,ZIEL)*10} / ${ZIEL*10} XP</b><div class="small">${tx('g_heute')}</div></div></div>
+ return `<div class="card gcard">${gef?`<div class="ggef" role="status"><span>🔥</span><span>${tx('gef').replace('{0}',sr).replace('{1}',Math.round((ZIEL-z)*10))}</span></div>`:''}${wrH}<div class="gtop"><button type="button" class="kpet" data-kpet aria-label="${tx('kz_pet')}" style="flex:none">${KALLE(KMOOD())}</button><div class="gbub">${KBUB(z)}<a class="kzlink" href="#zuhause">🏠 ${tx('kz_h')} ›</a></div></div>
+  <div class="gstats gkurz"><div class="gst"><div class="ring" style="--p:${p}"><span>${p}%</span></div><div><b>${Math.round(Math.min(z,ZIEL)*10)} / ${ZIEL*10} XP</b><div class="small">${tx('g_heute')}</div></div></div>
    <div class="gst"><span class="gic">🔥</span><div><b>${serie()}</b><div class="small">${tx('g_serie')}</div></div></div></div>
   ${truheHTML(z)}
   <div class="gq"><h4>🎯 ${tx('q_h')}</h4>${QLIST().map(([k,v,m],i)=>{const ok=QZ().ok[i];let go='wortschatz';if(i===1){let n=null;try{n=kursNext()}catch(e){}go=n?'kurs-'+n.id:'ueben'}else if(i===2) go='runde';return `<a class="gqr${ok?' ok':''}" href="#${go}"><span>${ok?'✅':'🔗'}</span><div class="gqt">${tx(k)}<div class="gqb"><i style="width:${Math.round(v/m*100)}%"></i></div></div><span class="gqx">${v}/${m}</span><span class="gqp" aria-hidden="true">›</span></a>`}).join('')}</div>
@@ -4406,8 +4558,8 @@ function gameHTML(){gInit();const z=S.days[heute()]||0,p=Math.min(100,Math.round
   <div class="gliga"><h4>🏆 ${tx('g_liga')}</h4><p class="small">${tx(fr?'g_liga_t':'g_liga_leer')}</p>
    ${fr?R.slice(0,5).map((r,i)=>`<div class="glr${r.me?' me':''}"><span class="pl">${['🥇','🥈','🥉'][i]||i+1}</span><span>${esc(r.a)}</span><b>${esc(r.n)}</b><span class="x">⚡ ${r.x}</span></div>`).join(''):`<a class="mini pbtn" href="#profil">👥 ${tx('g_einladen')}</a>`}</div></details></div>`}
 const TAG=()=>{if(!S.tag||S.tag.d!==heute()) S.tag={d:heute(),vok:0,ex:{},fok:0,probe:0};return S.tag};let CURB='';
-const punkt=(n=1)=>{try{if(n>=10){const pr=S.probe[S.probe.length-1];track('probe_fertig',{modus:pr&&pr.m||'',prozent:pr&&pr.p})}else if(n===5){const [hb,hid]=(LASTH||'').split('-');track(hb==='kurs'?'lektion_fertig':CURB==='runde'?'runde_fertig':'uebung_fertig',{modul:CURB||hb||'',id:hid||'',prozent:hid&&S.scores?S.scores[hid]:undefined})}}catch(e){}const tg=TAG();if(n===1) tg.vok++;else if(n===5) tg.ex[CURB]=1;else if(n>=10) tg.probe=1;const d=heute();const vor=S.days[d]||0;S.days[d]=vor+n;try{gPunkt(n)}catch(e){}if(vor<ZIEL&&S.days[d]>=ZIEL){S.maxserie=Math.max(S.maxserie||0,serie());try{gZiel()}catch(e){toast('☀️ '+t('st_tag'))}}save();badgeCheck();try{monCheck()}catch(e){}};
-const serie=()=>{let n=0;const d=new Date();if(!(S.days[heute(d)]>=ZIEL)) d.setDate(d.getDate()-1);while(S.days[heute(d)]>=ZIEL||(S.schutz&&S.schutz[heute(d)])){n++;d.setDate(d.getDate()-1)}return n};
+const punkt=(n=1)=>{try{if(n>=10){const pr=S.probe[S.probe.length-1];track('probe_fertig',{modus:pr&&pr.m||'',prozent:pr&&pr.p})}else if(n===5){const [hb,hid]=(LASTH||'').split('-');track(hb==='kurs'?'lektion_fertig':CURB==='runde'?'runde_fertig':'uebung_fertig',{modul:CURB||hb||'',id:hid||'',prozent:hid&&S.scores?S.scores[hid]:undefined})}}catch(e){}const tg=TAG();if(n===1) tg.vok++;else if(n===5) tg.ex[CURB]=1;else if(n>=10) tg.probe=1;const d=heute(),w=n===1?.2:n;const vor=S.days[d]||0;S.days[d]=Math.round((vor+w)*10)/10;try{gPunkt(w)}catch(e){}if(vor<ZIEL&&S.days[d]>=ZIEL){S.maxserie=Math.max(S.maxserie||0,serie());try{gZiel()}catch(e){toast('☀️ '+t('st_tag'))}}save();badgeCheck();try{monCheck()}catch(e){}};
+const serie=()=>{let n=0;const d=new Date();if(!(S.days[heute(d)]>=ZL(heute(d)))) d.setDate(d.getDate()-1);while(S.days[heute(d)]>=ZL(heute(d))||(S.schutz&&S.schutz[heute(d)])){n++;d.setDate(d.getDate()-1)}return n};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 const app=$('#app');
@@ -4456,7 +4608,7 @@ const LCODES=['de','en','hi','ml','ta','te','kn','ur'];
 const LIX=()=>{const i=LCODES.indexOf(S.lang);return i<1?1:i};
 const kursAlle=()=>NIV.flatMap(n=>KURS[n].map(x=>({x,niv:n})));
 function kursNext(){const ab=NIV.indexOf(S.niveau||'A1');const f=kursAlle().find(o=>NIV.indexOf(o.niv)>=ab&&!S.stars[o.x.id]);return f?{...f.x,niv:f.niv}:null}
-const KMIN={30:5,60:10,120:15,240:20};
+const KMIN={30:10,60:15,120:20,240:30};
 const ZEITTXT=m=>m>=60?(m===60?t('o_std1'):t('o_std',m/60)):t('o_min',m);
 const STUNDEN={A1:650,A2:500,B1:300,B2:120};
 const monateBisB2=(niv,min)=>Math.max(1,Math.ceil(STUNDEN[niv||'A1']/((min||60)/60)/26));
@@ -4617,7 +4769,7 @@ function einstellungen(){
    <div class="card"><h3>${t('sprache')}</h3><div class="wlgrid set">${LANGS.map(([k,n])=>`<button class="opt${S.lang===k?' sel':''}" data-sl="${k}" lang="${k}">${n}</button>`).join('')}</div></div>
    <div class="card" style="margin-top:12px"><h3>${t('b_dein')}</h3><div class="opts">${['pflege','arzt','ing','it','handwerk','gastro','buero','andere'].map(b=>`<button class="opt${S.bereich===b?' sel':''}" data-ber="${b}">${t('b_'+b)}</button>`).join('')}</div></div>
    <div class="card" style="margin-top:12px"><h3>${t('k_dein')}</h3><div class="opts">${NIV.map(n=>`<button class="opt${S.niveau===n?' sel':''}" data-n="${n}">${n}</button>`).join('')}</div><p><a href="#einstufung">🧪 ${tx('es_h')}</a> · <a href="#setup">${t('o_anpassen')}</a></p></div>
-   <div class="card" style="margin-top:12px"><h3>${t('o_zeit_q')}</h3><div class="opts">${[30,60,120,240].map(m=>`<button class="opt${S.minuten===m?' sel':''}" data-m="${m}">${ZEITTXT(m)}</button>`).join('')}</div><p class="small">${t('o_proTag',ZEITTXT(S.minuten||60),ZIEL)}</p></div>
+   <div class="card" style="margin-top:12px"><h3>${t('o_zeit_q')}</h3><div class="opts">${[30,60,120,240].map(m=>`<button class="opt${S.minuten===m?' sel':''}" data-m="${m}">${ZEITTXT(m)}</button>`).join('')}</div><p class="small">${t('o_proTag',ZEITTXT(S.minuten||60),ZIEL*10)}</p></div>
    <div class="card" style="margin-top:12px"><h3>${t('termin')}</h3><input type="date" id="sdate" value="${esc(S.pruefung)}" style="min-height:48px;border-radius:12px;border:1px solid #cfd5ea;padding:8px 12px;font:inherit"> <a href="#probe-anm">${t('a_wo')}</a></div>
    ${erinHTML()}
    <details class="card sodet" style="margin-top:12px"><summary><b>${tx('set_mehr')}</b></summary>${stimHTML()}${tonSetHTML()}${xmasSetHTML()}${statSetHTML()}
@@ -4662,7 +4814,7 @@ function welcome(step){
     const zt={z1:'o_z1',z2:'o_z2',z3:'o_z3',z4:'o_z4'}[S.zielTyp]||'o_z1';
     body=`${kopf(5)}<h1>${t('o_plan_h')}</h1><div class="wsum">
       <p>🎯 ${t(zt)}</p><p>💼 ${t('b_'+(S.bereich||'andere'))}</p><p>📘 ${kn?t('o_start',kn.niv):t('o_start_b2')}</p>
-      <p>⏱ ${t('o_proTag',ZEITTXT(S.minuten),ZIEL)}</p>
+      <p>⏱ ${t('o_proTag',ZEITTXT(S.minuten),ZIEL*10)}</p>
       ${S.pruefung?`<p>📅 ${esc(S.pruefung.split('-').reverse().join('.'))}</p>`:''}</div>
       <button class="a weiter" id="wfin">${t('o_los')}</button>
       <p class="small" style="color:#fff;opacity:.85;margin-top:12px">🧭 ${t('wg_start')}</p>`;
@@ -4800,11 +4952,12 @@ function profil(){const s=profilStats();const zt={z1:'o_z1',z2:'o_z2',z3:'o_z3',
  const tage=[];const d=new Date();d.setDate(d.getDate()-27);for(let i=0;i<28;i++){const k=heute(d);tage.push([k,S.days[k]||0]);d.setDate(d.getDate()+1)}
  const box=(v,l)=>`<div class="pst"><b>${v}</b><span class="small">${l}</span></div>`;
  app.innerHTML=`<div class="wrap"><h2>${S.ava||'🙂'} ${t('pr_h')}</h2>
+  <a class="card kzcard" id="kalle" href="#zuhause">${KALLE(KMOOD())}<span class="kzmid"><b>🏠 ${tx('kz_h')}</b><span class="small">${tx('kz_pk')}</span><span class="kzchip">⭐ ${KSTERNE()} ${tx('kz_st')}</span></span><span class="qtag">›</span></a>
   <div class="card"><label class="small" for="pname">${t('pr_name')}</label><input id="pname" maxlength="40" value="${esc(S.name||'')}" placeholder="${t('pr_name_ph')}" style="width:100%;min-height:48px;border-radius:12px;border:1px solid #cfd5ea;padding:8px 12px;font:inherit;margin:4px 0 12px">
    <div class="small">${t('pr_bild')}</div><div class="avas">${AVAS.map(a=>`<button class="ava${(S.ava||'🙂')===a?' sel':''}" data-ava="${a}" aria-label="${a}">${a}</button>`).join('')}</div></div>
   <div class="card" style="margin-top:12px"><h3>📊 ${t('pr_stat')}</h3><div class="pstats">
    ${box(s.tage,t('pr_tage'))}${box(s.serie,t('pr_serie'))}${box(s.best,t('pr_best'))}${box('★ '+s.sterne,t('pr_sterne'))}${box(s.woerter,t('pr_woerter'))}${box(s.ueb,t('pr_uebungen'))}${box(s.probe==null?'–':s.probe+' %',t('pr_probe'))}</div>
-   <h4 style="margin:16px 0 6px">${t('pr_kal')}</h4><div class="pkal">${tage.map(([k,v])=>`<i class="${v>=ZIEL?'z':v>0?'g':''}" title="${k.split('-').reverse().join('.')}: ${v}"></i>`).join('')}</div><p class="small">${t('pr_kal_t')}</p></div>
+   <h4 style="margin:16px 0 6px">${t('pr_kal')}</h4><div class="pkal">${tage.map(([k,v])=>`<i class="${v>=ZL(k)?'z':v>0?'g':''}" title="${k.split('-').reverse().join('.')}: ${v}"></i>`).join('')}</div><p class="small">${t('pr_kal_t')}</p></div>
   <div class="card" style="margin-top:12px"><h3>🧭 ${t('pr_weg')}</h3>
    <p><b>${t('pr_ziel')}:</b> ${zt?t(zt):'–'}</p><p><b>${t('pr_bereich')}:</b> ${t('b_'+(S.bereich||'andere'))}</p>
    <p><b>${t('pr_niveau')}:</b> ${esc(S.niveau||'A1')}</p><p><b>${t('pr_termin')}:</b> ${S.pruefung?esc(S.pruefung.split('-').reverse().join('.')):t('pr_kein')}</p>
@@ -4812,9 +4965,8 @@ function profil(){const s=profilStats();const zt={z1:'o_z1',z2:'o_z2',z3:'o_z3',
   ${zertKarte()}
   ${freundeHTML()}
   <div class="card" style="margin-top:12px"><h3>🏅 ${t('pr_badges')}</h3><p class="small">${t('b_n',BADGES.filter(b=>S.badges[b[0]]).length,BADGES.length)}</p>
-   <div class="badges">${BADGES.map(b=>{const has=!!S.badges[b[0]],L=BLANG(b);return `<div class="badge${has?' has':''}" title="${esc(L[1])}"><span class="bico">${b[1]}</span><b>${esc(L[0])}</b></div>`}).join('')}</div></div>
-  <div class="card" style="margin-top:12px" id="kalle"><h3>👔 ${tx('o_h')}</h3><p class="small">${tx('o_t')}</p><div class="oscr">${OUTFITS.map(o=>{const f=OFREI(o),sel=(S.outfit||'')===o[0];if(o[1]==='x'&&!f) return '';return `<button type="button" class="obtn${sel?' sel':''}" data-outfit="${o[0]}"${f?'':' disabled'} aria-pressed="${sel}">${KALLE('',o[0])}<span>${tx(o[0]?'o_'+o[0]:'o_0')}</span>${f?'':`<span class="small">🔒 ${o[1]==='p10'?tx('o_perf').replace('{0}',(S.perf||0)+'/10'):tx('lv')+' '+o[1]}</span>`}</button>`}).join('')}</div></div>
-  <details class="card sodet" style="margin-top:12px"><summary><b>📤 ${tx('pr_mehr')}</b></summary>
+   <div class="badges">${BADGES.map(BADGEHTML).join('')}</div></div>
+    <details class="card sodet" style="margin-top:12px"><summary><b>📤 ${tx('pr_mehr')}</b></summary>
   <div class="card" style="margin-top:12px"><h3>📤 ${t('pr_teil_h')}</h3><p>${t('pr_teil_t')}</p><pre class="pteil">${esc(teilText())}</pre>
    <div class="row">${navigator.share?`<button class="a" id="pshare">${t('pr_teil_btn')}</button>`:''}<a class="mini pbtn" id="pwa" href="https://wa.me/?text=${encodeURIComponent(teilText())}" target="_blank" rel="noopener">${t('pr_wa')}</a></div></div>
   <div class="card" style="margin-top:12px"><h3>💾 ${t('pr_sich_h')}</h3><p>${t('pr_sich_t')}</p>
@@ -4852,7 +5004,7 @@ function freundSeite(code){const f=freundLesen(code||'');
   history.replaceState(null,'',S.ok&&S.minuten&&S.bereich?'#profil':'#start');route()});
 }
 function freundeHTML(){const F=Object.values(S.freunde||{});const me=profilStats();
- return `<div class="card" style="margin-top:12px" id="freunde"><h3>👥 ${t('fr_h')}</h3><p>${t('fr_t')}</p>
+ return `<div class="card" style="margin-top:12px" id="freunde"><h3>👥 ${t('fr_h')}</h3><p>${t('fr_t')}</p><p><a href="#challenge">🏆 ${tx('wc_h')} ›</a></p>
   <div class="row">${navigator.share?`<button class="a" id="frshare">${t('fr_einladen')}</button>`:''}<a class="mini pbtn" target="_blank" rel="noopener" href="${waLink(t('fr_msg_einladen',meinLink()))}">${navigator.share?t('pr_wa'):t('fr_einladen')+' · WhatsApp'}</a></div>
   ${F.length?`<div class="frlist">${F.sort((a,b)=>b.st-a.st).map(f=>`<div class="fr"><span class="frava">${esc(f.a)}</span><div class="frinfo"><b>${esc(f.n||'?')}</b> <span class="small">${esc(f.v)}</span>
     <div class="small">🔥 ${f.s} · ★ ${f.st} · 📚 ${f.w}${f.p!=null?' · 📝 '+f.p+' %':''}</div><div class="small">${t('fr_stand',f.d.split('-').reverse().join('.'))} · ${me.sterne>=f.st?t('fr_vorn'):esc(t('fr_hinten',f.n||'?'))}</div></div>
@@ -4933,6 +5085,32 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+kz_h:{de:"Kalles Zuhause",en:"Kalle's home",hi:"काले का घर",ml:"കാലെയുടെ വീട്",ta:"காலேவின் வீடு",te:"కాలే ఇల్లు",kn:"ಕಾಲೆಯ ಮನೆ",ur:"کالے کا گھر"},
+kz_pk:{de:"Streicheln, einkleiden, Deko kaufen",en:"Pet, dress up, buy decorations",hi:"सहलाएँ, कपड़े पहनाएँ, सजावट खरीदें",ml:"തലോടൂ, വസ്ത്രം ധരിപ്പിക്കൂ, അലങ്കാരം വാങ്ങൂ",ta:"தடவுங்கள், உடை அணிவியுங்கள், அலங்காரம் வாங்குங்கள்",te:"నిమరండి, బట్టలు వేయండి, అలంకరణ కొనండి",kn:"ಸವರಿ, ಬಟ್ಟೆ ತೊಡಿಸಿ, ಅಲಂಕಾರ ಖರೀದಿಸಿ",ur:"سہلائیں، کپڑے پہنائیں، سجاوٹ خریدیں"},
+kz_pet:{de:"Kalle streicheln",en:"Pet Kalle",hi:"काले को सहलाएँ",ml:"കാലെയെ തലോടൂ",ta:"காலேவைத் தடவுங்கள்",te:"కాలేని నిమరండి",kn:"ಕಾಲೆಯನ್ನು ಸವರಿ",ur:"کالے کو سہلائیں"},
+kz_st:{de:"Lernsterne",en:"Learning stars",hi:"लर्निंग स्टार",ml:"പഠന നക്ഷത്രങ്ങൾ",ta:"கற்றல் நட்சத்திரங்கள்",te:"లెర్నింగ్ స్టార్లు",kn:"ಕಲಿಕೆ ನಕ್ಷತ್ರಗಳು",ur:"لرننگ اسٹار"},
+kz_st_t:{de:"Für je 10 XP bekommst du 1 Lernstern ⭐. Damit kaufst du Sachen für Kalle.",en:"For every 10 XP you get 1 learning star ⭐. Use them to buy things for Kalle.",hi:"हर 10 XP पर 1 लर्निंग स्टार ⭐ मिलता है। इनसे काले के लिए चीज़ें खरीदें।",ml:"ഓരോ 10 XP-ക്കും 1 പഠന നക്ഷത്രം ⭐. ഇതുകൊണ്ട് കാലെയ്ക്ക് സാധനങ്ങൾ വാങ്ങൂ.",ta:"ஒவ்வொரு 10 XP-க்கும் 1 கற்றல் நட்சத்திரம் ⭐. இதைக் கொண்டு காலேவுக்குப் பொருட்கள் வாங்குங்கள்.",te:"ప్రతి 10 XP కి 1 లెర్నింగ్ స్టార్ ⭐. వాటితో కాలే కోసం వస్తువులు కొనండి.",kn:"ಪ್ರತಿ 10 XP ಗೆ 1 ಕಲಿಕೆ ನಕ್ಷತ್ರ ⭐. ಅವುಗಳಿಂದ ಕಾಲೆಗೆ ವಸ್ತುಗಳನ್ನು ಖರೀದಿಸಿ.",ur:"ہر 10 XP پر 1 لرننگ اسٹار ⭐ ملتا ہے۔ ان سے کالے کے لیے چیزیں خریدیں۔"},
+kz_schrank:{de:"Kleiderschrank",en:"Wardrobe",hi:"अलमारी",ml:"വസ്ത്ര അലമാര",ta:"உடை அலமாரி",te:"బట్టల అల్మారా",kn:"ಬಟ್ಟೆ ಅಲಮಾರು",ur:"الماری"},
+kz_deko:{de:"Deko für die Scholle",en:"Decorations for the ice floe",hi:"बर्फ़ की चट्टान के लिए सजावट",ml:"മഞ്ഞുകട്ടയ്ക്കുള്ള അലങ്കാരം",ta:"பனிக்கட்டிக்கான அலங்காரம்",te:"మంచు ముక్కకు అలంకరణ",kn:"ಮಂಜುಗಡ್ಡೆಗೆ ಅಲಂಕಾರ",ur:"برف کے تودے کی سجاوٹ"},
+kz_beruf:{de:"Berufs-Outfits",en:"Work outfits",hi:"काम के कपड़े",ml:"ജോലി വസ്ത്രങ്ങൾ",ta:"வேலை உடைகள்",te:"పని దుస్తులు",kn:"ಕೆಲಸದ ಉಡುಪುಗಳು",ur:"کام کے کپڑے"},
+kz_beruf_t:{de:"Gibt es als Belohnung: Kasack, Kittel, Helm und Krawatte nach dem A2-Kurs. Stethoskop und Lorbeerkranz nach dem B2-Kurs oder einer bestandenen Probeprüfung.",en:"Earned as rewards: scrubs, coat, helmet and tie after the A2 course. Stethoscope and laurel wreath after the B2 course or a passed mock exam.",hi:"इनाम के रूप में: A2 कोर्स के बाद स्क्रब, कोट, हेलमेट और टाई। B2 कोर्स या पास की गई मॉक परीक्षा के बाद स्टेथोस्कोप और लॉरेल मुकुट।",ml:"സമ്മാനമായി: A2 കോഴ്സിന് ശേഷം സ്ക്രബ്, കോട്ട്, ഹെൽമെറ്റ്, ടൈ. B2 കോഴ്സിനോ മോക്ക് പരീക്ഷ ജയിച്ചതിനോ ശേഷം സ്റ്റെതസ്കോപ്പും ലോറൽ കിരീടവും.",ta:"பரிசாக: A2 பாடத்திற்குப் பிறகு ஸ்க்ரப், கோட், ஹெல்மெட், டை. B2 பாடம் அல்லது தேர்ச்சி பெற்ற மாதிரித் தேர்வுக்குப் பிறகு ஸ்டெதஸ்கோப், லாரல் கிரீடம்.",te:"బహుమతిగా: A2 కోర్సు తర్వాత స్క్రబ్స్, కోటు, హెల్మెట్, టై. B2 కోర్సు లేదా పాసైన మాక్ పరీక్ష తర్వాత స్టెతస్కోప్, లారెల్ కిరీటం.",kn:"ಬಹುಮಾನವಾಗಿ: A2 ಕೋರ್ಸ್ ನಂತರ ಸ್ಕ್ರಬ್, ಕೋಟ್, ಹೆಲ್ಮೆಟ್, ಟೈ. B2 ಕೋರ್ಸ್ ಅಥವಾ ಉತ್ತೀರ್ಣ ಮಾದರಿ ಪರೀಕ್ಷೆಯ ನಂತರ ಸ್ಟೆತೋಸ್ಕೋಪ್, ಲಾರೆಲ್ ಕಿರೀಟ.",ur:"انعام کے طور پر: A2 کورس کے بعد اسکرب، کوٹ، ہیلمٹ اور ٹائی۔ B2 کورس یا پاس شدہ موک امتحان کے بعد اسٹیتھوسکوپ اور لاریل تاج۔"},
+kz_scholle:{de:"Deine Scholle wächst mit jedem Level (jetzt Level {0}).",en:"Your ice floe grows with every level (now level {0}).",hi:"आपकी बर्फ़ की चट्टान हर लेवल के साथ बढ़ती है (अभी लेवल {0})।",ml:"ഓരോ ലെവലിലും നിങ്ങളുടെ മഞ്ഞുകട്ട വലുതാകും (ഇപ്പോൾ ലെവൽ {0}).",ta:"ஒவ்வொரு லெவலிலும் உங்கள் பனிக்கட்டி பெரிதாகும் (இப்போது லெவல் {0}).",te:"ప్రతి లెవెల్‌తో మీ మంచు ముక్క పెరుగుతుంది (ఇప్పుడు లెవెల్ {0}).",kn:"ಪ್ರತಿ ಲೆವೆಲ್‌ನೊಂದಿಗೆ ನಿಮ್ಮ ಮಂಜುಗಡ್ಡೆ ಬೆಳೆಯುತ್ತದೆ (ಈಗ ಲೆವೆಲ್ {0}).",ur:"آپ کا برف کا تودہ ہر لیول کے ساتھ بڑھتا ہے (ابھی لیول {0})۔"},
+kz_teilen:{de:"Kalle teilen",en:"Share Kalle",hi:"काले को शेयर करें",ml:"കാലെയെ ഷെയർ ചെയ്യൂ",ta:"காலேவைப் பகிருங்கள்",te:"కాలేని షేర్ చేయండి",kn:"ಕಾಲೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ",ur:"کالے کو شیئر کریں"},
+kz_teil_txt:{de:"Das ist meine Robbe Kalle! Ich lerne Deutsch mit B2 Startklar:",en:"This is my seal Kalle! I am learning German with B2 Startklar:",hi:"यह मेरी सील काले है! मैं B2 Startklar से जर्मन सीख रहा/रही हूँ:",ml:"ഇതാണ് എന്റെ സീൽ കാലെ! ഞാൻ B2 Startklar ഉപയോഗിച്ച് ജർമ്മൻ പഠിക്കുന്നു:",ta:"இது என் சீல் காலே! நான் B2 Startklar மூலம் ஜெர்மன் கற்கிறேன்:",te:"ఇది నా సీల్ కాలే! నేను B2 Startklar తో జర్మన్ నేర్చుకుంటున్నాను:",kn:"ಇದು ನನ್ನ ಸೀಲ್ ಕಾಲೆ! ನಾನು B2 Startklar ನೊಂದಿಗೆ ಜರ್ಮನ್ ಕಲಿಯುತ್ತಿದ್ದೇನೆ:",ur:"یہ میری سیل کالے ہے! میں B2 Startklar سے جرمن سیکھ رہا/رہی ہوں:"},
+kz_kauf:{de:"{0} für {1} ⭐ kaufen?",en:"Buy {0} for {1} ⭐?",hi:"{0} को {1} ⭐ में खरीदें?",ml:"{0} {1} ⭐-ന് വാങ്ങണോ?",ta:"{0}-ஐ {1} ⭐-க்கு வாங்கவா?",te:"{0} ని {1} ⭐ కి కొనాలా?",kn:"{0} ಅನ್ನು {1} ⭐ ಗೆ ಖರೀದಿಸುವುದೇ?",ur:"{0} کو {1} ⭐ میں خریدیں؟"},
+kz_fehlt:{de:"Dir fehlen noch {0} ⭐. Lern weiter, dann klappt es!",en:"You need {0} more ⭐. Keep learning!",hi:"आपको {0} ⭐ और चाहिए। सीखते रहें!",ml:"{0} ⭐ കൂടി വേണം. പഠനം തുടരൂ!",ta:"இன்னும் {0} ⭐ தேவை. கற்றுக்கொண்டே இருங்கள்!",te:"ఇంకా {0} ⭐ కావాలి. నేర్చుకుంటూ ఉండండి!",kn:"ಇನ್ನೂ {0} ⭐ ಬೇಕು. ಕಲಿಯುತ್ತಿರಿ!",ur:"آپ کو {0} ⭐ اور چاہییں۔ سیکھتے رہیں!"},
+kz_b1:{de:"nach dem A2-Kurs",en:"after the A2 course",hi:"A2 कोर्स के बाद",ml:"A2 കോഴ്സിന് ശേഷം",ta:"A2 பாடத்திற்குப் பிறகு",te:"A2 కోర్సు తర్వాత",kn:"A2 ಕೋರ್ಸ್ ನಂತರ",ur:"A2 کورس کے بعد"},
+kz_b2:{de:"nach dem B2-Kurs",en:"after the B2 course",hi:"B2 कोर्स के बाद",ml:"B2 കോഴ്സിന് ശേഷം",ta:"B2 பாடத்திற்குப் பிறகு",te:"B2 కోర్సు తర్వాత",kn:"B2 ಕೋರ್ಸ್ ನಂತರ",ur:"B2 کورس کے بعد"},
+km_schlaf:{de:"Zzz … Ich schlafe. Lernen kannst du trotzdem!",en:"Zzz … I'm sleeping. You can still learn!",hi:"Zzz … मैं सो रहा हूँ। फिर भी आप सीख सकते हैं!",ml:"Zzz … ഞാൻ ഉറങ്ങുകയാണ്. എന്നാലും നിങ്ങൾക്ക് പഠിക്കാം!",ta:"Zzz … நான் தூங்குகிறேன். நீங்கள் கற்கலாம்!",te:"Zzz … నేను నిద్రపోతున్నాను. అయినా మీరు నేర్చుకోవచ్చు!",kn:"Zzz … ನಾನು ಮಲಗಿದ್ದೇನೆ. ಆದರೂ ನೀವು ಕಲಿಯಬಹುದು!",ur:"Zzz … میں سو رہا ہوں۔ پھر بھی آپ سیکھ سکتے ہیں!"},
+km_traurig:{de:"Ich hab dich vermisst! Lernen wir heute zusammen?",en:"I missed you! Shall we learn together today?",hi:"मुझे आपकी याद आई! आज साथ सीखें?",ml:"എനിക്ക് നിങ്ങളെ മിസ് ചെയ്തു! ഇന്ന് ഒരുമിച്ച് പഠിക്കാമോ?",ta:"உங்களை மிஸ் செய்தேன்! இன்று சேர்ந்து கற்கலாமா?",te:"మిమ్మల్ని మిస్ అయ్యాను! ఈరోజు కలిసి నేర్చుకుందామా?",kn:"ನಿಮ್ಮನ್ನು ಮಿಸ್ ಮಾಡಿಕೊಂಡೆ! ಇಂದು ಒಟ್ಟಿಗೆ ಕಲಿಯೋಣವೇ?",ur:"مجھے آپ کی یاد آئی! آج ساتھ سیکھیں؟"},
+kp_1:{de:"Hihi, das kitzelt!",en:"Hehe, that tickles!",hi:"हीही, गुदगुदी होती है!",ml:"ഹിഹി, ഇക്കിളിയാകുന്നു!",ta:"ஹிஹி, கூச்சமாக இருக்கிறது!",te:"హిహి, చక్కిలిగింతగా ఉంది!",kn:"ಹಿಹಿ, ಕಚಗುಳಿ ಆಗುತ್ತಿದೆ!",ur:"ہی ہی، گدگدی ہوتی ہے!"},
+kp_2:{de:"Danke! Ich hab dich lieb.",en:"Thank you! I like you a lot.",hi:"धन्यवाद! आप मुझे बहुत पसंद हैं।",ml:"നന്ദി! എനിക്ക് നിങ്ങളെ ഒരുപാട് ഇഷ്ടമാണ്.",ta:"நன்றி! எனக்கு உங்களை ரொம்பப் பிடிக்கும்.",te:"ధన్యవాదాలు! మీరంటే నాకు చాలా ఇష్టం.",kn:"ಧನ್ಯವಾದ! ನೀವು ನನಗೆ ತುಂಬಾ ಇಷ್ಟ.",ur:"شکریہ! آپ مجھے بہت پسند ہیں۔"},
+kp_3:{de:"Mehr, mehr!",en:"More, more!",hi:"और, और!",ml:"ഇനിയും, ഇനിയും!",ta:"இன்னும், இன்னும்!",te:"ఇంకా, ఇంకా!",kn:"ಇನ್ನೂ, ಇನ್ನೂ!",ur:"اور، اور!"},
+kp_4:{de:"Jetzt hab ich Lust zu lernen!",en:"Now I feel like learning!",hi:"अब मेरा सीखने का मन है!",ml:"ഇപ്പോൾ എനിക്ക് പഠിക്കാൻ തോന്നുന്നു!",ta:"இப்போது கற்க ஆசையாக இருக்கிறது!",te:"ఇప్పుడు నేర్చుకోవాలని ఉంది!",kn:"ಈಗ ಕಲಿಯಲು ಮನಸ್ಸಾಗಿದೆ!",ur:"اب میرا سیکھنے کا دل ہے!"},
+kt_1:{de:"Nicht schlimm! Fehler gehören zum Lernen.",en:"No problem! Mistakes are part of learning.",hi:"कोई बात नहीं! गलतियाँ सीखने का हिस्सा हैं।",ml:"സാരമില്ല! തെറ്റുകൾ പഠനത്തിന്റെ ഭാഗമാണ്.",ta:"பரவாயில்லை! தவறுகள் கற்றலின் ஒரு பகுதி.",te:"పర్వాలేదు! తప్పులు నేర్చుకోవడంలో భాగం.",kn:"ಪರವಾಗಿಲ್ಲ! ತಪ್ಪುಗಳು ಕಲಿಕೆಯ ಭಾಗ.",ur:"کوئی بات نہیں! غلطیاں سیکھنے کا حصہ ہیں۔"},
+kt_2:{de:"Weiter so, du schaffst das!",en:"Keep going, you've got this!",hi:"लगे रहो, आप कर सकते हैं!",ml:"തുടരൂ, നിങ്ങൾക്ക് കഴിയും!",ta:"தொடருங்கள், உங்களால் முடியும்!",te:"కొనసాగించండి, మీరు చేయగలరు!",kn:"ಮುಂದುವರಿಸಿ, ನಿಮ್ಮಿಂದ ಸಾಧ್ಯ!",ur:"لگے رہو، آپ کر سکتے ہیں!"},
+kt_3:{de:"Tief durchatmen. Der Nächste klappt!",en:"Take a deep breath. The next one will work!",hi:"गहरी साँस लें। अगला सही होगा!",ml:"ആഴത്തിൽ ശ്വസിക്കൂ. അടുത്തത് ശരിയാകും!",ta:"ஆழமாக மூச்சு விடுங்கள். அடுத்தது சரியாகும்!",te:"లోతుగా శ్వాస తీసుకోండి. తర్వాతిది సరిగ్గా వస్తుంది!",kn:"ಆಳವಾಗಿ ಉಸಿರಾಡಿ. ಮುಂದಿನದು ಸರಿಯಾಗುತ್ತದೆ!",ur:"گہری سانس لیں۔ اگلا ٹھیک ہوگا!"},
+bd_geheim:{de:"Geheimes Abzeichen",en:"Secret badge",hi:"गुप्त बैज",ml:"രഹസ്യ ബാഡ്ജ്",ta:"ரகசிய பேட்ஜ்",te:"రహస్య బ్యాడ్జ్",kn:"ರಹಸ್ಯ ಬ್ಯಾಡ್ಜ್",ur:"خفیہ بیج"},
 pg_h:{"de": "Prüfungsgenerator", "en": "Exam generator", "hi": "परीक्षा जनरेटर", "ml": "പരീക്ഷാ ജനറേറ്റർ", "ta": "தேர்வு உருவாக்கி", "te": "పరీక్ష జనరేటర్", "kn": "ಪರೀಕ್ಷೆ ಜನರೇಟರ್", "ur": "امتحان جنریٹر"},
 pg_t:{"de": "Jedes Mal eine neue Probeprüfung mit Lese- und Höraufgaben. Wähle dein Niveau.", "en": "A new practice exam every time, with reading and listening tasks. Choose your level.", "hi": "हर बार पढ़ने और सुनने के कार्यों वाली एक नई अभ्यास परीक्षा। अपना स्तर चुनें।", "ml": "ഓരോ തവണയും വായനയും കേൾവിയുമുള്ള പുതിയ പരിശീലന പരീക്ഷ. നിങ്ങളുടെ നില തിരഞ്ഞെടുക്കൂ.", "ta": "ஒவ்வொரு முறையும் வாசிப்பு, கேட்டல் பணிகளுடன் புதிய பயிற்சித் தேர்வு. உங்கள் நிலையைத் தேர்ந்தெடுங்கள்.", "te": "ప్రతిసారీ చదవడం, వినడం పనులతో కొత్త అభ్యాస పరీక్ష. మీ స్థాయిని ఎంచుకోండి.", "kn": "ಪ್ರತಿ ಬಾರಿ ಓದು ಮತ್ತು ಆಲಿಸುವ ಕಾರ್ಯಗಳೊಂದಿಗೆ ಹೊಸ ಅಭ್ಯಾಸ ಪರೀಕ್ಷೆ. ನಿಮ್ಮ ಮಟ್ಟವನ್ನು ಆರಿಸಿ.", "ur": "ہر بار پڑھنے اور سننے کے کاموں کے ساتھ نیا مشقی امتحان۔ اپنی سطح چنیں۔"},
 abs_h:{"de": "Abschlussprüfung", "en": "Final test", "hi": "अंतिम परीक्षा", "ml": "അവസാന പരീക്ഷ", "ta": "இறுதித் தேர்வு", "te": "చివరి పరీక్ష", "kn": "ಅಂತಿಮ ಪರೀಕ್ಷೆ", "ur": "آخری امتحان"},
@@ -4979,6 +5157,28 @@ zt_teilen:{"de": "Teilen", "en": "Share", "hi": "साझा करें", "ml
 zt_name:{"de": "Dein Name auf dem Zertifikat", "en": "Your name on the certificate", "hi": "प्रमाणपत्र पर आपका नाम", "ml": "സർട്ടിഫിക്കറ്റിലെ നിങ്ങളുടെ പേര്", "ta": "சான்றிதழில் உங்கள் பெயர்", "te": "సర్టిఫికెట్‌పై మీ పేరు", "kn": "ಪ್ರಮಾಣಪತ್ರದಲ್ಲಿ ನಿಮ್ಮ ಹೆಸರು", "ur": "سرٹیفکیٹ پر آپ کا نام"},
 zt_hinw:{"de": "Übungsnachweis der App, kein offizielles Sprachzertifikat.", "en": "Practice certificate from the app, not an official language certificate.", "hi": "ऐप का अभ्यास प्रमाणपत्र, आधिकारिक भाषा प्रमाणपत्र नहीं।", "ml": "ആപ്പിന്റെ പരിശീലന സർട്ടിഫിക്കറ്റ്, ഔദ്യോഗിക ഭാഷാ സർട്ടിഫിക്കറ്റ് അല്ല.", "ta": "செயலியின் பயிற்சிச் சான்றிதழ், அதிகாரப்பூர்வ மொழிச் சான்றிதழ் அல்ல.", "te": "యాప్ సాధన సర్టిఫికెట్, అధికారిక భాషా సర్టిఫికెట్ కాదు.", "kn": "ಆ್ಯಪ್‌ನ ಅಭ್ಯಾಸ ಪ್ರಮಾಣಪತ್ರ, ಅಧಿಕೃತ ಭಾಷಾ ಪ್ರಮಾಣಪತ್ರವಲ್ಲ.", "ur": "ایپ کا مشقی سرٹیفکیٹ، سرکاری زبان کا سرٹیفکیٹ نہیں۔"},
 zt_msg:{"de": "Ich habe in der Deutsch-App B2 Startklar „{0}“ geschafft! 🎉 Lerne auch Deutsch:", "en": "I achieved “{0}” in the German app B2 Startklar! 🎉 Learn German too:", "hi": "मैंने जर्मन ऐप B2 Startklar में „{0}“ हासिल किया! 🎉 आप भी जर्मन सीखें:", "ml": "ജർമ്മൻ ആപ്പ് B2 Startklar-ൽ ഞാൻ „{0}“ നേടി! 🎉 നിങ്ങളും ജർമ്മൻ പഠിക്കൂ:", "ta": "ஜெர்மன் செயலி B2 Startklar இல் „{0}“ சாதித்தேன்! 🎉 நீங்களும் ஜெர்மன் கற்றுக்கொள்ளுங்கள்:", "te": "జర్మన్ యాప్ B2 Startklarలో „{0}“ సాధించాను! 🎉 మీరూ జర్మన్ నేర్చుకోండి:", "kn": "ಜರ್ಮನ್ ಆ್ಯಪ್ B2 Startklar ನಲ್ಲಿ „{0}“ ಸಾಧಿಸಿದೆ! 🎉 ನೀವೂ ಜರ್ಮನ್ ಕಲಿಯಿರಿ:", "ur": "میں نے جرمن ایپ B2 Startklar میں „{0}“ حاصل کیا! 🎉 آپ بھی جرمن سیکھیں:"},
+wc_h:{"de": "Wochen-Challenge", "en": "Weekly challenge", "hi": "साप्ताहिक चैलेंज", "ml": "പ്രതിവാര ചലഞ്ച്", "ta": "வாராந்திர சவால்", "te": "వారపు ఛాలెంజ్", "kn": "ವಾರದ ಸವಾಲು", "ur": "ہفتہ وار چیلنج"},
+wc_k:{"de": "Wochenziel schaffen und mit Freunden um Platz 1 kämpfen", "en": "Reach the weekly goal and compete with friends for first place", "hi": "साप्ताहिक लक्ष्य पूरा करें और दोस्तों से पहले स्थान के लिए मुकाबला करें", "ml": "പ്രതിവാര ലക്ഷ്യം നേടി സുഹൃത്തുക്കളുമായി ഒന്നാം സ്ഥാനത്തിനായി മത്സരിക്കൂ", "ta": "வாராந்திர இலக்கை அடைந்து நண்பர்களுடன் முதலிடத்துக்குப் போட்டியிடுங்கள்", "te": "వారపు లక్ష్యం చేరుకుని స్నేహితులతో మొదటి స్థానం కోసం పోటీ పడండి", "kn": "ವಾರದ ಗುರಿ ತಲುಪಿ ಸ್ನೇಹಿತರೊಂದಿಗೆ ಮೊದಲ ಸ್ಥಾನಕ್ಕಾಗಿ ಸ್ಪರ್ಧಿಸಿ", "ur": "ہفتہ وار ہدف پورا کریں اور دوستوں کے ساتھ پہلی پوزیشن کے لیے مقابلہ کریں"},
+wc_ziel:{"de": "Dein Wochenziel", "en": "Your weekly goal", "hi": "आपका साप्ताहिक लक्ष्य", "ml": "നിങ്ങളുടെ പ്രതിവാര ലക്ഷ്യം", "ta": "உங்கள் வாராந்திர இலக்கு", "te": "మీ వారపు లక్ష్యం", "kn": "ನಿಮ್ಮ ವಾರದ ಗುರಿ", "ur": "آپ کا ہفتہ وار ہدف"},
+wc_tage:{"de": "Lerntage", "en": "Learning days", "hi": "सीखने के दिन", "ml": "പഠന ദിവസങ്ങൾ", "ta": "கற்ற நாட்கள்", "te": "నేర్చుకున్న రోజులు", "kn": "ಕಲಿತ ದಿನಗಳು", "ur": "سیکھنے کے دن"},
+wc_rest:{"de": "Noch {0} Tage", "en": "{0} days left", "hi": "{0} दिन बाकी", "ml": "{0} ദിവസം ബാക്കി", "ta": "இன்னும் {0} நாட்கள்", "te": "ఇంకా {0} రోజులు", "kn": "ಇನ್ನೂ {0} ದಿನಗಳು", "ur": "{0} دن باقی"},
+wc_bonus:{"de": "Belohnung: +100 XP", "en": "Reward: +100 XP", "hi": "इनाम: +100 XP", "ml": "സമ്മാനം: +100 XP", "ta": "பரிசு: +100 XP", "te": "బహుమతి: +100 XP", "kn": "ಬಹುಮಾನ: +100 XP", "ur": "انعام: +100 XP"},
+wc_geschafft:{"de": "Challenge geschafft! 🏆", "en": "Challenge done! 🏆", "hi": "चैलेंज पूरा! 🏆", "ml": "ചലഞ്ച് പൂർത്തിയായി! 🏆", "ta": "சவால் முடிந்தது! 🏆", "te": "ఛాలెంజ్ పూర్తయింది! 🏆", "kn": "ಸವಾಲು ಪೂರ್ಣ! 🏆", "ur": "چیلنج مکمل! 🏆"},
+wc_siege:{"de": "{0}× geschafft", "en": "{0}× completed", "hi": "{0}× पूरा", "ml": "{0}× പൂർത്തിയായി", "ta": "{0}× முடிந்தது", "te": "{0}× పూర్తి", "kn": "{0}× ಪೂರ್ಣ", "ur": "{0}× مکمل"},
+wc_rang:{"de": "Rangliste diese Woche", "en": "This week's ranking", "hi": "इस सप्ताह की रैंकिंग", "ml": "ഈ ആഴ്ചയിലെ റാങ്കിംഗ്", "ta": "இந்த வார தரவரிசை", "te": "ఈ వారపు ర్యాంకింగ్", "kn": "ಈ ವಾರದ ಶ್ರೇಯಾಂಕ", "ur": "اس ہفتے کی رینکنگ"},
+wc_leer:{"de": "Noch keine Freunde dabei. Schick deinen Einladungslink, dann erscheinen sie hier.", "en": "No friends yet. Send your invite link and they will appear here.", "hi": "अभी कोई दोस्त नहीं। अपना निमंत्रण लिंक भेजें, फिर वे यहाँ दिखेंगे।", "ml": "ഇതുവരെ സുഹൃത്തുക്കളില്ല. ക്ഷണ ലിങ്ക് അയക്കൂ, അപ്പോൾ അവർ ഇവിടെ കാണും.", "ta": "இன்னும் நண்பர்கள் இல்லை. அழைப்பு இணைப்பை அனுப்புங்கள், பிறகு அவர்கள் இங்கே தோன்றுவார்கள்.", "te": "ఇంకా స్నేహితులు లేరు. ఆహ్వాన లింక్ పంపండి, అప్పుడు వారు ఇక్కడ కనిపిస్తారు.", "kn": "ಇನ್ನೂ ಸ್ನೇಹಿತರಿಲ್ಲ. ಆಹ್ವಾನ ಲಿಂಕ್ ಕಳುಹಿಸಿ, ನಂತರ ಅವರು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತಾರೆ.", "ur": "ابھی کوئی دوست نہیں۔ اپنا دعوتی لنک بھیجیں، پھر وہ یہاں نظر آئیں گے۔"},
+wc_so:{"de": "So funktioniert's: Jeder schickt seinen Link per WhatsApp in die Gruppe. Wer den Link öffnet, sieht deinen aktuellen Stand. Schick ihn öfter, damit die Rangliste aktuell bleibt.", "en": "How it works: everyone sends their link to the group via WhatsApp. Whoever opens the link sees your current score. Send it often to keep the ranking up to date.", "hi": "ऐसे काम करता है: हर कोई अपना लिंक WhatsApp ग्रुप में भेजता है। जो लिंक खोलता है, वह आपका ताज़ा स्कोर देखता है। रैंकिंग ताज़ा रखने के लिए इसे बार-बार भेजें।", "ml": "ഇങ്ങനെയാണ്: എല്ലാവരും അവരുടെ ലിങ്ക് WhatsApp ഗ്രൂപ്പിൽ അയക്കുന്നു. ലിങ്ക് തുറക്കുന്നവർ നിങ്ങളുടെ നിലവിലെ സ്കോർ കാണും. റാങ്കിംഗ് പുതുക്കാൻ ഇടയ്ക്കിടെ അയക്കൂ.", "ta": "இப்படி வேலை செய்கிறது: ஒவ்வொருவரும் தங்கள் இணைப்பை WhatsApp குழுவில் அனுப்புகிறார்கள். இணைப்பைத் திறப்பவர் உங்கள் தற்போதைய மதிப்பெண்ணைப் பார்ப்பார். தரவரிசையைப் புதுப்பிக்க அடிக்கடி அனுப்புங்கள்.", "te": "ఇలా పని చేస్తుంది: అందరూ తమ లింక్‌ను WhatsApp గ్రూప్‌లో పంపుతారు. లింక్ తెరిచినవారు మీ ప్రస్తుత స్కోర్ చూస్తారు. ర్యాంకింగ్ తాజాగా ఉండాలంటే తరచుగా పంపండి.", "kn": "ಹೀಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ: ಎಲ್ಲರೂ ತಮ್ಮ ಲಿಂಕ್ ಅನ್ನು WhatsApp ಗುಂಪಿಗೆ ಕಳುಹಿಸುತ್ತಾರೆ. ಲಿಂಕ್ ತೆರೆಯುವವರು ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಅಂಕ ನೋಡುತ್ತಾರೆ. ಶ್ರೇಯಾಂಕ ಹೊಸದಾಗಿರಲು ಆಗಾಗ ಕಳುಹಿಸಿ.", "ur": "ایسے کام کرتا ہے: ہر کوئی اپنا لنک WhatsApp گروپ میں بھیجتا ہے۔ جو لنک کھولتا ہے، وہ آپ کا تازہ اسکور دیکھتا ہے۔ رینکنگ تازہ رکھنے کے لیے اسے بار بار بھیجیں۔"},
+wc_send:{"de": "Meinen Stand senden", "en": "Send my score", "hi": "मेरा स्कोर भेजें", "ml": "എന്റെ സ്കോർ അയക്കൂ", "ta": "என் மதிப்பெண்ணை அனுப்பு", "te": "నా స్కోర్ పంపండి", "kn": "ನನ್ನ ಅಂಕ ಕಳುಹಿಸಿ", "ur": "میرا اسکور بھیجیں"},
+wc_msg:{"de": "Wochen-Challenge in B2 Startklar: Ich habe diese Woche {0} XP. Schaffst du mehr? 💪 Öffne meinen Link und mach mit: {1}", "en": "Weekly challenge in B2 Startklar: I have {0} XP this week. Can you beat me? 💪 Open my link and join: {1}", "hi": "B2 Startklar साप्ताहिक चैलेंज: इस हफ़्ते मेरे {0} XP हैं। क्या तुम ज़्यादा कर सकते हो? 💪 मेरा लिंक खोलो और जुड़ो: {1}", "ml": "B2 Startklar പ്രതിവാര ചലഞ്ച്: ഈ ആഴ്ച എനിക്ക് {0} XP ഉണ്ട്. നിനക്ക് കൂടുതൽ നേടാമോ? 💪 എന്റെ ലിങ്ക് തുറന്ന് ചേരൂ: {1}", "ta": "B2 Startklar வாராந்திர சவால்: இந்த வாரம் எனக்கு {0} XP. நீ அதிகம் எடுப்பாயா? 💪 என் இணைப்பைத் திறந்து சேர்: {1}", "te": "B2 Startklar వారపు ఛాలెంజ్: ఈ వారం నాకు {0} XP. నువ్వు ఎక్కువ చేయగలవా? 💪 నా లింక్ తెరిచి చేరు: {1}", "kn": "B2 Startklar ವಾರದ ಸವಾಲು: ಈ ವಾರ ನನಗೆ {0} XP. ನೀನು ಹೆಚ್ಚು ಮಾಡಬಲ್ಲೆಯಾ? 💪 ನನ್ನ ಲಿಂಕ್ ತೆರೆದು ಸೇರು: {1}", "ur": "B2 Startklar ہفتہ وار چیلنج: اس ہفتے میرے {0} XP ہیں۔ کیا تم زیادہ کر سکتے ہو؟ 💪 میرا لنک کھولو اور شامل ہو: {1}"},
+wc_letzte:{"de": "Letzte Woche: Platz {0} mit {1} XP", "en": "Last week: place {0} with {1} XP", "hi": "पिछला हफ़्ता: {1} XP के साथ स्थान {0}", "ml": "കഴിഞ്ഞ ആഴ്ച: {1} XP യോടെ {0}-ാം സ്ഥാനം", "ta": "கடந்த வாரம்: {1} XP உடன் {0}-ஆம் இடம்", "te": "గత వారం: {1} XPతో {0}వ స్థానం", "kn": "ಕಳೆದ ವಾರ: {1} XP ಯೊಂದಿಗೆ {0}ನೇ ಸ್ಥಾನ", "ur": "پچھلا ہفتہ: {1} XP کے ساتھ {0} پوزیشن"},
+wc_stand:{"de": "Stand", "en": "as of", "hi": "स्थिति", "ml": "നില", "ta": "நிலை", "te": "స్థితి", "kn": "ಸ್ಥಿತಿ", "ur": "صورتحال"},
+vk_karte:{"de": "Karte {0} von {1}", "en": "Card {0} of {1}", "hi": "कार्ड {0} / {1}", "ml": "കാർഡ് {0} / {1}", "ta": "அட்டை {0} / {1}", "te": "కార్డు {0} / {1}", "kn": "ಕಾರ್ಡ್ {0} / {1}", "ur": "کارڈ {0} / {1}"},
+vk_fertig:{"de": "Runde geschafft!", "en": "Round done!", "hi": "राउंड पूरा!", "ml": "റൗണ്ട് പൂർത്തിയായി!", "ta": "சுற்று முடிந்தது!", "te": "రౌండ్ పూర్తయింది!", "kn": "ಸುತ್ತು ಮುಗಿಯಿತು!", "ur": "راؤنڈ مکمل!"},
+vk_erg:{"de": "{0} von {1} Karten sofort gewusst", "en": "Knew {0} of {1} cards straight away", "hi": "{1} में से {0} कार्ड तुरंत पता थे", "ml": "{1}-ൽ {0} കാർഡുകൾ ഉടനെ അറിയാമായിരുന്നു", "ta": "{1} இல் {0} அட்டைகள் உடனே தெரிந்தன", "te": "{1}లో {0} కార్డులు వెంటనే తెలుసు", "kn": "{1}ರಲ್ಲಿ {0} ಕಾರ್ಡ್‌ಗಳು ತಕ್ಷಣ ಗೊತ್ತಿದ್ದವು", "ur": "{1} میں سے {0} کارڈ فوراً معلوم تھے"},
+vk_noch:{"de": "Noch eine Runde", "en": "One more round", "hi": "एक और राउंड", "ml": "ഒരു റൗണ്ട് കൂടി", "ta": "இன்னொரு சுற்று", "te": "ఇంకో రౌండ్", "kn": "ಇನ್ನೊಂದು ಸುತ್ತು", "ur": "ایک اور راؤنڈ"},
+vk_genug:{"de": "Fertig für heute", "en": "Done for today", "hi": "आज के लिए बस", "ml": "ഇന്നത്തേക്ക് മതി", "ta": "இன்றைக்கு போதும்", "te": "ఈరోజుకు చాలు", "kn": "ಇಂದಿಗೆ ಸಾಕು", "ur": "آج کے لیے کافی"},
+vk_stand:{"de": "Wortschatz sicher gelernt: {0} % · heute gelernt: {1} Karten", "en": "Vocabulary learned: {0} % · cards today: {1}", "hi": "शब्दावली सीखी: {0} % · आज के कार्ड: {1}", "ml": "പദസമ്പത്ത് പഠിച്ചത്: {0} % · ഇന്നത്തെ കാർഡുകൾ: {1}", "ta": "கற்ற சொற்கள்: {0} % · இன்றைய அட்டைகள்: {1}", "te": "నేర్చుకున్న పదజాలం: {0} % · ఈరోజు కార్డులు: {1}", "kn": "ಕಲಿತ ಪದಸಂಪತ್ತು: {0} % · ಇಂದಿನ ಕಾರ್ಡ್‌ಗಳು: {1}", "ur": "سیکھا ذخیرۂ الفاظ: {0} % · آج کے کارڈ: {1}"},
+vk_tipp:{"de": "Kleine Runden mit 15 Karten. Danach entscheidest du, ob du weitermachst.", "en": "Small rounds of 15 cards. Afterwards you decide whether to continue.", "hi": "15 कार्ड के छोटे राउंड। उसके बाद आप तय करें कि आगे करना है या नहीं।", "ml": "15 കാർഡുകളുടെ ചെറിയ റൗണ്ടുകൾ. പിന്നെ തുടരണോ എന്ന് നിങ്ങൾ തീരുമാനിക്കൂ.", "ta": "15 அட்டைகள் கொண்ட சிறிய சுற்றுகள். பிறகு தொடர வேண்டுமா என்று நீங்கள் முடிவு செய்யுங்கள்.", "te": "15 కార్డుల చిన్న రౌండ్లు. తర్వాత కొనసాగించాలా వద్దా మీరే నిర్ణయించండి.", "kn": "15 ಕಾರ್ಡ್‌ಗಳ ಸಣ್ಣ ಸುತ್ತುಗಳು. ನಂತರ ಮುಂದುವರಿಸಬೇಕೇ ಎಂದು ನೀವೇ ನಿರ್ಧರಿಸಿ.", "ur": "15 کارڈز کے چھوٹے راؤنڈ۔ اس کے بعد آپ فیصلہ کریں کہ جاری رکھنا ہے یا نہیں۔"},
 ab_h:{de:"Artikel-Blitz",en:"Article blitz",hi:"आर्टिकल ब्लिट्ज़",ml:"ആർട്ടിക്കിൾ ബ്ലിറ്റ്സ്",ta:"ஆர்டிக்கிள் பிளிட்ஸ்",te:"ఆర్టికల్ బ్లిట్జ్",kn:"ಆರ್ಟಿಕಲ್ ಬ್ಲಿಟ್ಜ್",ur:"آرٹیکل بلٹز"},
 ab_k:{de:"der, die oder das? So viele wie möglich in 45 Sekunden.",en:"der, die or das? As many as you can in 45 seconds.",hi:"der, die या das? 45 सेकंड में जितने हो सकें।",ml:"der, die അല്ലെങ്കിൽ das? 45 സെക്കൻഡിൽ കഴിയുന്നത്ര.",ta:"der, die அல்லது das? 45 வினாடிகளில் முடிந்தவரை.",te:"der, die లేదా das? 45 సెకన్లలో వీలైనన్ని.",kn:"der, die ಅಥವಾ das? 45 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಸಾಧ್ಯವಾದಷ್ಟು.",ur:"der، die یا das؟ 45 سیکنڈ میں جتنے ہو سکیں۔"},
 ab_rek:{de:"Rekord",en:"Record",hi:"रिकॉर्ड",ml:"റെക്കോർഡ്",ta:"சாதனை",te:"రికార్డ్",kn:"ದಾಖಲೆ",ur:"ریکارڈ"},
@@ -5376,21 +5576,25 @@ let KMEHR=false;
 function wortschatzKarten(tabs,wire){
   let kat=sessionStorage.getItem('b2kat')||'Alle',extra=false,nivAus=false;if(!KATS().includes(kat)) kat='Alle';
   const kats=KATS();
-  const pool=()=>VOKABELN.map((v,i)=>[v,i]).filter(([v,i])=>VSICHT(i)&&(kat==='Alle'||v[0]===kat)&&(extra||faellig(i))&&(nivAus||wOk(i))).sort((a,b)=>(S.vok[a[1]]||0)-(S.vok[b[1]]||0)||Math.random()-.5);
-  const nivPruef=()=>{nivAus=false;const ok=VOKABELN.filter((v,i)=>VSICHT(i)&&(kat==='Alle'||v[0]===kat)&&wOk(i));if(ok.length<10) nivAus=true};nivPruef();let q=pool(),auf=false;
+  const pool=()=>VOKABELN.map((v,i)=>[v,i]).filter(([v,i])=>VSICHT(i)&&(kat==='Alle'||v[0]===kat)&&(extra||faellig(i))&&(nivAus||wOk(i))).sort((a,b)=>(S.due[a[1]]!=null?0:1)-(S.due[b[1]]!=null?0:1)||(S.vok[a[1]]||0)-(S.vok[b[1]]||0)||Math.random()-.5);
+  const HAP=15;let N=0,ok1=0,fertig=false,fehl=new Set();const runde=()=>{const p=pool().slice(0,HAP);N=p.length;ok1=0;fertig=false;fehl=new Set();return p};
+  const nivPruef=()=>{nivAus=false;const ok=VOKABELN.filter((v,i)=>VSICHT(i)&&(kat==='Alle'||v[0]===kat)&&wOk(i));if(ok.length<10) nivAus=true};nivPruef();let q=runde(),auf=false;
   const draw=()=>{
     const head=`<h2>${t('m_wortschatz')}</h2>${tabs}
      <div class="row kchips">${(KMEHR?kats:kats.slice(0,8).concat(kats.slice(0,8).includes(kat)?[]:[kat])).map(c=>`<button class="${c===kat?'p':''}" data-k="${c}">${t('k_'+c)}</button>`).join('')}${kats.length>8?`<button type="button" class="kmehr" data-kmehr="1">${KMEHR?'−':'＋'} ${tx('v_themen')}</button>`:''}</div>
      <div class="row"><span class="small">${t('vorderseite')}</span><button class="${S.richtung==='de'?'p':''}" data-r="de">Deutsch</button><button class="${S.richtung==='en'?'p':''}" data-r="en">${TRNAME()}</button></div>`;
-    const foot=`<div class="bar"><i style="width:${vokPct()}%"></i></div><p class="small">${t('vok_stand',vokPct(),faelligZahl())}</p>`;
-    if(!q.length){
+    const foot=`<div class="bar"><i style="width:${vokPct()}%"></i></div><p class="small">${tx('vk_stand').replace('{0}',vokPct()).replace('{1}',TAG().vok||0)}</p>`;
+    if(!q.length&&fertig){
+      app.innerHTML=`<div class="wrap">${head}<div class="card qres" style="text-align:center">${KALLE(ok1>=N*.8?'jubel':'')}<h2>🎉 ${tx('vk_fertig')}</h2><p class="dlpct">${ok1} / ${N}</p><p class="small">${tx('vk_erg').replace('{0}',ok1).replace('{1}',N)}</p><div class="row" style="justify-content:center"><button class="a" id="vknoch">🔁 ${tx('vk_noch')}</button><a class="mini pbtn" href="#start">✓ ${tx('vk_genug')}</a></div></div>${foot}</div>`;
+      try{ton('feier')}catch(e){}$('#vknoch').addEventListener('click',()=>{q=runde();if(!q.length){extra=true;q=runde()}auf=false;draw()});
+    } else if(!q.length){
       app.innerHTML=`<div class="wrap">${head}<div class="text"><div class="result">${t('alleswdh')}</div><p>${t('alleswdh_t')}</p><button id="mehr">${t('trotzdem')}</button></div>${foot}</div>`;
-      $('#mehr').addEventListener('click',()=>{extra=true;q=pool();draw()});
+      $('#mehr').addEventListener('click',()=>{extra=true;q=runde();draw()});
     } else {
     const [v,i]=q[0];const box=S.vok[i]||0;const tr=uebers(i);
     const vorne=S.richtung==='en'?tr:v[1], hinten=S.richtung==='en'?v[1]:tr;
     app.innerHTML=`<div class="wrap">${head}
-     <p class="small">${t('karten_runde',q.length)}</p>
+     <p class="small">${tx('vk_karte').replace('{0}',Math.min(N,N-q.length+1)).replace('{1}',N)}${N-q.length===0&&!fehl.size?' · '+tx('vk_tipp'):''}</p><div class="qbar" style="height:8px;margin:2px 0 10px"><i style="display:block;height:8px;width:${Math.round((N-q.length)/Math.max(1,N)*100)}%"></i></div>
      <div class="flash" id="card" role="button" tabindex="0" aria-label="${t('kartenu')}">${esc(auf?hinten:vorne)}<small>${auf?esc(vorne):esc(t('k_'+v[0]))+' · '+t('stufe')+' '+box+'/4'}</small></div>
      <div class="fbtns${auf?'':' zu'}"><button id="no"${auf?'':' disabled'}>✗ ${t('nochmal')}</button><button class="p" id="yes"${auf?'':' disabled'}>✓ ${t('gewusst')}</button></div>
      <div class="row" style="margin-top:4px"><button id="say">${t('aussprache')}</button><span class="small" id="sayst"></span></div>
@@ -5404,11 +5608,11 @@ function wortschatzKarten(tabs,wire){
     cd.addEventListener('click',()=>{if(zog){zog=false;return}flip()});
     cd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}else if(auf&&e.key==='ArrowRight') $('#yes').click();else if(auf&&e.key==='ArrowLeft') $('#no').click()});
     const plan=n=>{const d=new Date();d.setDate(d.getDate()+STUFEN[n]);return heute(d)};
-    $('#yes').addEventListener('click',()=>{if(!auf){flip();return}const n=Math.min(4,box+1);S.vok[i]=n;S.due[i]=plan(n);try{ton('ok')}catch(e){}punkt();q.shift();auf=false;draw()});
-    $('#no').addEventListener('click',()=>{if(!auf){flip();return}try{ton('bad')}catch(e){}S.vok[i]=0;S.due[i]=heute();punkt();q.push(q.shift());auf=false;draw()});
+    $('#yes').addEventListener('click',()=>{if(!auf){flip();return}const n=Math.min(4,box+1);S.vok[i]=n;S.due[i]=plan(n);try{ton('ok')}catch(e){}punkt();if(!fehl.has(i)) ok1++;q.shift();if(!q.length) fertig=true;auf=false;draw()});
+    $('#no').addEventListener('click',()=>{if(!auf){flip();return}try{ton('bad')}catch(e){}S.vok[i]=0;S.due[i]=heute();punkt();fehl.add(i);q.push(q.shift());auf=false;draw()});
     $('#say').addEventListener('click',()=>{if(!sayDE(v[1])) $('#sayst').textContent=t('keintts')});
     }
-    app.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{kat=b.dataset.k;try{sessionStorage.setItem('b2kat',kat)}catch(e){};nivPruef();q=pool();auf=false;draw()}));
+    app.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{kat=b.dataset.k;try{sessionStorage.setItem('b2kat',kat)}catch(e){};nivPruef();q=runde();auf=false;draw()}));
     app.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{S.richtung=b.dataset.r;save();auf=false;draw()}));wire();
     app.querySelectorAll('[data-kmehr]').forEach(b=>b.addEventListener('click',()=>{KMEHR=!KMEHR;draw()}));
   };draw();
@@ -5797,6 +6001,7 @@ try{hdrAva()}catch(e){}
   else if(b==='abschluss'){const mk='ab_'+id;if(id&&MODI[mk]) lauf(mk,S.prun&&S.prun.mk===mk?S.prun:null);else probe()}
   else if(b==='ueben'){ueben();dlKarte()}
   else if(b==='zertifikat') id?zertSeite(id):zertListe();
+  else if(b==='challenge') challenge();
   else if(b==='fehler') id==='training'?fehlerTraining():fehlerheft();
   else if(b==='einstufung') einstufung(false);
   else if(b==='einstellungen'){einstellungen();if(id) setTimeout(()=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},60)}
@@ -5804,13 +6009,14 @@ try{hdrAva()}catch(e){}
   else if(b==='quiz') quizArena(id);
   else if(b==='dialog'){let sx=id&&/^satz(A1|A2|B1|B2)$/.test(id)?satzSet(id.slice(4)):id==='zahlen'?zahlSet():null;if(sx&&sx.dialog.length<2) sx=null;const o=id&&kursAlle().find(o=>o.x.id===id),hx=id&&!o&&HDLG().find(h=>h.id===id);sx?dialogUeben(sx):hx?dialogUeben(hx):o&&(o.x.dialog||[]).length?dialogUeben(o.x):dialogListe()}
   else if(b==='profil') profil();
+  else if(b==='zuhause') zuhause();
   else if(b==='kurs'){const o=id&&kursAlle().find(o=>o.x.id===id);o?lektion(o.x,o.niv):kurs()}
   else if(b==='setup') welcome(2);
   else if(b==='wege') wege();
   else S.ok&&S.minuten&&S.bereich?start():welcome(S.ok?2:1);
   app.style.setProperty('--c',modOf(b));app.classList.toggle('modpage',!!META[b]);
   try{xmasAn()}catch(e){}
-  try{track('$pageview',{seite:b||'start',teil:id||''});setTimeout(statFrage,1500)}catch(e){}
+  try{wcCheck()}catch(e){}try{track('$pageview',{seite:b||'start',teil:id||''});setTimeout(statFrage,1500)}catch(e){}
   window.scrollTo(0,zur&&!id?zur:0);
 }
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const t='#'+g.dataset.go;if(location.hash===t)route();else location.hash=t}});
