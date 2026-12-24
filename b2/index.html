@@ -4702,7 +4702,12 @@ function einstufung(w){const PRO=5,OK=4,t0=Date.now();let li=0,n=0,r=0,nr=0;cons
  $('#esgo').addEventListener('click',zeig)}
 /* ---------- Fehler-Training: Fehlerheft als Übungsrunde, 2× richtig = gemeistert ---------- */
 const FTRAIN=()=>(S.fehler||[]).filter(e=>e&&e.q&&e.a!=null&&!/^(lesen|hoeren)-/.test(e.go||''));
-function ftOpts(e){const a=String(e.a);if(Array.isArray(e.o)&&e.o.length>=2&&e.o.includes(a)) return mischen([...new Set(e.o)]);
+function ftQuelle(e){const g=String(e.go||''),q=String(e.q);let L=[];
+ try{if(g.startsWith('kurs-')){const o=kursAlle().find(o=>'kurs-'+o.x.id===g);L=o?o.x.uebung||[]:[]}
+  else if(g.startsWith('grammatik-')){const x=GRAMMATIK.find(x=>'grammatik-'+x.id===g);L=x?x.items||[]:[]}}catch(x){}
+ const it=L.find(i=>i&&i[0]===q);return it&&Array.isArray(it[1])?it[1].map(z=>String(Array.isArray(z)?z[0]:z)):null}
+function ftOpts(e){const a=String(e.a);if(!(Array.isArray(e.o)&&e.o.length>=2)){const o=ftQuelle(e);if(o&&o.length>=2&&o.includes(a)){e.o=o;try{save()}catch(x){}}}
+ if(Array.isArray(e.o)&&e.o.length>=2&&e.o.includes(a)) return mischen([...new Set(e.o)]);
  if(e.go==='wortschatz'){const i=VOKABELN.findIndex(v=>v[1]===e.q);if(i>=0){const d=[...new Set(mischen(VOKABELN.map((v,j)=>j).filter(j=>j!==i&&VOKABELN[j][0]===VOKABELN[i][0]&&VSICHT(j))).map(j=>String(uebers(j))).filter(x=>x!==a))].slice(0,3);if(d.length>=2) return mischen([a,...d])}}
  return null}
 function fehlerTraining(){const L=mischen(FTRAIN()).sort((x,y)=>(x.k||0)-(y.k||0)).slice(0,10);if(!L.length){fehlerheft();return}
@@ -4717,7 +4722,7 @@ function fehlerTraining(){const L=mischen(FTRAIN()).sort((x,y)=>(x.k||0)-(y.k||0
   const b=$('#ftneu');b&&b.addEventListener('click',fehlerTraining)};
  const zeig=()=>{if(n>=L.length) return ende();const e=L[n],o=ftOpts(e),de=e.go!=='wortschatz'||/^___ /.test(String(e.q));
   app.innerHTML=`<div class="wrap"><p><a href="#fehler">${t('zurueck')}</a></p><div class="qtop"><b>${n+1}/${L.length}</b><div class="qbar"><i style="width:${n/L.length*100}%"></i></div><b>✅ ${r}</b></div>
-   <p class="small">${esc(e.titel||'')}${e.k?' · ✔︎ 1/2':''}</p><div class="flash qfrage" style="cursor:default" lang="de">${esc(e.q)}</div>
+   <p class="small">📍 ${tx('ft_aus').replace('{0}',esc(e.titel||''))}${e.k?' · ✔︎ 1/2':''}</p><p><b>${tx(o?(String(e.q).includes('___')?'ft_luecke':'ft_wahl'):(String(e.q).includes('___')?'ft_lueckeo':'ft_denk'))}</b></p><div class="flash qfrage" style="cursor:default" lang="de">${esc(e.q)}</div>
    ${o?`<div class="opts col">${o.map((x,k)=>`<button data-fo="${k}"${de?' lang="de"':''}>${esc(x)}</button>`).join('')}</div>`:`<div class="row" style="justify-content:center"><button class="p" id="fzeig">${tx('ft_zeig')}</button></div>`}<div id="ffb"></div></div>`;
   if(o) app.querySelectorAll('[data-fo]').forEach(b=>b.addEventListener('click',()=>{if(app.querySelector('.right')) return;const ok=o[+b.dataset.fo]===String(e.a);
    app.querySelector(`[data-fo="${o.indexOf(String(e.a))}"]`).classList.add('right');if(!ok) b.classList.add('wrong');werte(e,ok);sag(e);
@@ -5782,7 +5787,7 @@ function quiz(x, bereich, probe){
     let r=0;
     x.fragen.forEach((f,qi)=>{
       const opts=optsFor(f), right=opts.findIndex(o=>o[1]===korrekt(f));
-      if(ans[qi]===right) r++; else if(!probe) fehlerAdd(bereich+'-'+x.id,x.titel,f[0],opts[right][0]);
+      if(ans[qi]===right) r++; else if(!probe) fehlerAdd(bereich+'-'+x.id,x.titel,f[0],opts[right][0],opts.map(o=>o[0]));
       app.querySelectorAll(`[data-q="${qi}"]`).forEach((o,oi)=>{o.classList.remove('sel');if(oi===right)o.classList.add('right');else if(oi===ans[qi])o.classList.add('wrong')});
     });
     const p=Math.round(r/x.fragen.length*100);
@@ -6366,6 +6371,11 @@ ft_h:{"de": "Fehler-Training", "en": "Mistake training", "hi": "गलतिय�
 ft_btn:{"de": "Fehler-Training starten", "en": "Start mistake training", "hi": "गलतियों का अभ्यास शुरू करें", "ml": "തെറ്റുകളുടെ പരിശീലനം തുടങ്ങൂ", "ta": "தவறுகள் பயிற்சியைத் தொடங்குங்கள்", "te": "తప్పుల సాధన ప్రారంభించండి", "kn": "ತಪ್ಪುಗಳ ಅಭ್ಯಾಸ ಆರಂಭಿಸಿ", "ur": "غلطیوں کی مشق شروع کریں"},
 ft_t:{"de": "Deine Fehler als Übungsrunde. Zweimal richtig = gemeistert, dann verschwindet der Fehler.", "en": "Your mistakes as a practice round. Right twice = mastered, then the mistake disappears.", "hi": "आपकी गलतियाँ एक अभ्यास राउंड में। दो बार सही = पक्का, फिर गलती हट जाती है।", "ml": "നിങ്ങളുടെ തെറ്റുകൾ ഒരു പരിശീലന റൗണ്ടായി. രണ്ടുതവണ ശരി = പഠിച്ചു, പിന്നെ തെറ്റ് മാഞ്ഞുപോകും.", "ta": "உங்கள் தவறுகள் ஒரு பயிற்சிச் சுற்றாக. இரண்டு முறை சரி = கற்றுக்கொண்டீர்கள், பிறகு தவறு மறையும்.", "te": "మీ తప్పులు ఒక సాధన రౌండ్‌గా. రెండుసార్లు సరి = నేర్చుకున్నారు, తర్వాత తప్పు మాయమవుతుంది.", "kn": "ನಿಮ್ಮ ತಪ್ಪುಗಳು ಒಂದು ಅಭ್ಯಾಸ ಸುತ್ತಾಗಿ. ಎರಡು ಬಾರಿ ಸರಿ = ಕಲಿತಿರಿ, ನಂತರ ತಪ್ಪು ಮಾಯವಾಗುತ್ತದೆ.", "ur": "آپ کی غلطیاں ایک مشقی راؤنڈ میں۔ دو بار درست = سیکھ لیا، پھر غلطی ہٹ جاتی ہے۔"},
 ft_k:{"de": "{0} Fehler zum Üben", "en": "{0} mistakes to practise", "hi": "अभ्यास के लिए {0} गलतियाँ", "ml": "പരിശീലിക്കാൻ {0} തെറ്റുകൾ", "ta": "பயிற்சிக்கு {0} தவறுகள்", "te": "సాధనకు {0} తప్పులు", "kn": "ಅಭ್ಯಾಸಕ್ಕೆ {0} ತಪ್ಪುಗಳು", "ur": "مشق کے لیے {0} غلطیاں"},
+ft_aus:{"de": "Aus: {0}", "en": "From: {0}", "hi": "स्रोत: {0}", "ml": "ഇതിൽ നിന്ന്: {0}", "ta": "இதிலிருந்து: {0}", "te": "దీని నుండి: {0}", "kn": "ಇದರಿಂದ: {0}", "ur": "ماخذ: {0}"},
+ft_luecke:{"de": "Welches Wort passt in die Lücke? Tippe es an.", "en": "Which word fits in the gap? Tap it.", "hi": "खाली जगह में कौन-सा शब्द आएगा? उस पर टैप करें।", "ml": "വിട്ടുപോയ സ്ഥലത്ത് ഏത് വാക്ക് ചേരും? അതിൽ ടാപ്പ് ചെയ്യൂ.", "ta": "இடைவெளியில் எந்தச் சொல் பொருந்தும்? அதைத் தட்டவும்.", "te": "ఖాళీలో ఏ పదం సరిపోతుంది? దాన్ని నొక్కండి.", "kn": "ಖಾಲಿ ಜಾಗಕ್ಕೆ ಯಾವ ಪದ ಸರಿ? ಅದನ್ನು ಒತ್ತಿ.", "ur": "خالی جگہ میں کون سا لفظ آئے گا؟ اس پر ٹیپ کریں۔"},
+ft_wahl:{"de": "Wähle die richtige Antwort.", "en": "Choose the correct answer.", "hi": "सही उत्तर चुनें।", "ml": "ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കൂ.", "ta": "சரியான விடையைத் தேர்ந்தெடுக்கவும்.", "te": "సరైన జవాబును ఎంచుకోండి.", "kn": "ಸರಿಯಾದ ಉತ್ತರ ಆರಿಸಿ.", "ur": "صحیح جواب چنیں۔"},
+ft_lueckeo:{"de": "Welches Wort fehlt? Überlege kurz und tippe dann auf „Lösung zeigen“.", "en": "Which word is missing? Think briefly, then tap “Show answer”.", "hi": "कौन-सा शब्द छूटा है? थोड़ा सोचें, फिर „उत्तर दिखाएँ“ दबाएँ।", "ml": "ഏത് വാക്കാണ് വിട്ടുപോയത്? ആലോചിച്ച ശേഷം „ഉത്തരം കാണിക്കൂ“ അമർത്തൂ.", "ta": "எந்தச் சொல் விடுபட்டுள்ளது? யோசித்து „விடையைக் காட்டு“ தட்டவும்.", "te": "ఏ పదం లేదు? ఆలోచించి „జవాబు చూపించు“ నొక్కండి.", "kn": "ಯಾವ ಪದ ಕಾಣೆಯಾಗಿದೆ? ಯೋಚಿಸಿ „ಉತ್ತರ ತೋರಿಸಿ“ ಒತ್ತಿ.", "ur": "کون سا لفظ غائب ہے؟ سوچیں، پھر „جواب دکھائیں“ دبائیں۔"},
+ft_denk:{"de": "Überlege die Antwort und tippe dann auf „Lösung zeigen“.", "en": "Think of the answer, then tap “Show answer”.", "hi": "उत्तर सोचें, फिर „उत्तर दिखाएँ“ दबाएँ।", "ml": "ഉത്തരം ആലോചിച്ച ശേഷം „ഉത്തരം കാണിക്കൂ“ അമർത്തൂ.", "ta": "விடையை யோசித்து „விடையைக் காட்டு“ தட்டவும்.", "te": "జవాబు ఆలోచించి „జవాబు చూపించు“ నొక్కండి.", "kn": "ಉತ್ತರ ಯೋಚಿಸಿ „ಉತ್ತರ ತೋರಿಸಿ“ ಒತ್ತಿ.", "ur": "جواب سوچیں، پھر „جواب دکھائیں“ دبائیں۔"},
 ft_zeig:{"de": "Lösung zeigen", "en": "Show answer", "hi": "उत्तर दिखाएँ", "ml": "ഉത്തരം കാണിക്കൂ", "ta": "விடையைக் காட்டு", "te": "జవాబు చూపించు", "kn": "ಉತ್ತರ ತೋರಿಸಿ", "ur": "جواب دکھائیں"},
 ft_ja:{"de": "Wusste ich", "en": "I knew it", "hi": "मुझे पता था", "ml": "എനിക്കറിയാമായിരുന്നു", "ta": "எனக்குத் தெரியும்", "te": "నాకు తెలుసు", "kn": "ನನಗೆ ಗೊತ್ತಿತ್ತು", "ur": "مجھے معلوم تھا"},
 ft_nein:{"de": "Noch nicht", "en": "Not yet", "hi": "अभी नहीं", "ml": "ഇതുവരെ ഇല്ല", "ta": "இன்னும் இல்லை", "te": "ఇంకా లేదు", "kn": "ಇನ್ನೂ ಇಲ್ಲ", "ur": "ابھی نہیں"},
