@@ -342,6 +342,10 @@ button.qmode{width:100%;text-align:left;font:inherit;cursor:pointer}
 .z5stern{font-size:1.1rem}
 .z5eigen{margin-top:18px}.z5eigen summary{cursor:pointer}
 .z5wbl{margin:6px 0 0}
+#plbar{position:fixed;left:8px;right:8px;bottom:12px;z-index:6;max-width:520px;margin:0 auto;padding:8px 10px 10px;border-radius:18px;background:#1b2470;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.35)}@media(max-width:700px){#plbar{bottom:calc(72px + env(safe-area-inset-bottom))}}body.plauf{padding-bottom:180px}
+.plinfo{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:700;opacity:.9;margin:0 2px 6px}.plx{background:none;border:0;color:#fff;font-size:1.1rem;min-height:32px;min-width:36px;cursor:pointer}
+.plbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.plbtns button{min-height:48px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-size:1.25rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:1px}.plbtns button small{font-size:.65rem;font-weight:800}.plbtns .plpp{background:#f5a524;color:#1b2470;font-size:1.4rem}
+.z7ton{margin-left:4px;vertical-align:middle}
 .seg.vseg{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:8px;background:none;border:0;padding:0;margin:6px 0 10px}.seg.vseg button{min-height:62px;padding:6px 4px;border:2px solid rgba(127,127,127,.4);border-radius:14px;background:light-dark(#fff,#1a2050);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;line-height:1.15;text-align:center;box-shadow:none}.seg.vseg .vi{font-size:1.35rem}.seg.vseg button.on{background:var(--c,#2e9e5b)!important;border-color:var(--c,#2e9e5b)!important;color:#fff!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.seg.vseg button>span:last-child{overflow-wrap:anywhere;font-size:.92rem;max-width:100%}.seg.vseg button:not(.on):hover{border-color:var(--c,#2e9e5b)}
 .z6samm{padding:12px 16px}.z6samm .bar{margin-top:8px}.z6drei{grid-template-columns:1fr}.z6drei button{min-height:56px}
 .z5inp{min-height:48px;border-radius:12px;border:1px solid #cfd5ea;padding:8px 12px;background:#fff;color:#14183a;box-sizing:border-box}
@@ -4567,7 +4571,7 @@ function ton(a){try{comboZaehl(a)}catch(e){}try{kReakt(a)}catch(e){}if(!TONAN())
  if(c.state==='running') spiel();else c.resume().then(spiel).catch(()=>{})}
 (()=>{let w=0,r=0,tm=0;try{new MutationObserver(ms=>{for(const m of ms){const el=m.target,old=m.oldValue||'';if(!el.classList) continue;if(el.classList.contains('wrong')&&!/\bwrong\b/.test(old)) w=1;else if(el.classList.contains('right')&&!/\bright\b/.test(old)) r=1}
   if(w||r){ton(w?'bad':'ok');w=r=0}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true})}catch(e){}})();
-const tonSetHTML=()=>`<div class="card" style="margin-top:12px"><h3>🔔 ${tx('t_set')}</h3><div class="opts">${[['',tx('t_an')],['aus',tx('t_aus')]].map(([v,l])=>`<button class="opt${(TONAN()?'':'aus')===v?' sel':''}" data-ton="${v}">${l}</button>`).join('')}</div><div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px"><button class="mini pbtn" type="button" data-tontest="ok">${tx('t_test')} ✅</button><button class="mini pbtn" type="button" data-tontest="bad">${tx('t_test')} ❌</button></div><p class="small" style="margin-top:8px">🔊 ${tx('t_hint')}</p></div>`;
+const tonSetHTML=()=>`<div class="card" style="margin-top:12px"><h3>🔔 ${tx('t_set')}</h3><div class="opts">${[['',tx('t_an')],['aus',tx('t_aus')]].map(([v,l])=>`<button class="opt${(TONAN()?'':'aus')===v?' sel':''}" data-ton="${v}">${l}</button>`).join('')}</div><div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px"><button class="mini pbtn" type="button" data-tontest="ok">${tx('t_test')} ✅</button><button class="mini pbtn" type="button" data-tontest="bad">${tx('t_test')} ❌</button></div><p class="small" style="margin-top:8px">🚌 ${tx('pl_ton_t')}</p><p class="small" style="margin-top:4px">🔊 ${tx('t_hint')}</p></div>`;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tontest]');if(!b) return;TONLAST=0;const alt=localStorage.getItem('b2.ton');if(alt==='aus'){try{localStorage.removeItem('b2.ton')}catch(x){}}ton(b.dataset.tontest);if(alt==='aus'){try{localStorage.setItem('b2.ton','aus')}catch(x){}}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ton]');if(!b) return;try{localStorage.setItem('b2.ton',b.dataset.ton)}catch(x){}b.parentNode.querySelectorAll('[data-ton]').forEach(x=>x.classList.toggle('sel',x===b));if(b.dataset.ton!=='aus') ton('ok')});
 function introCheck(){if(S.gIntro||!S.ok||!S.bereich||(location.hash&&location.hash!=='#start')||document.querySelector('.gfeier')) return;setTimeout(()=>{if(!S.gIntro&&!document.querySelector('.gfeier')) introZeigen(0)},900)}
@@ -4618,7 +4622,7 @@ function quizArena(id){gInit();const z=QZST();
  if(id==='schwach'&&SCHWACH().length>=1) return qSpiel({modus:'schwach',seed:Math.floor(Math.random()*1e9)});
  const sw=SCHWACH().length;
  const heuteOk=z.tag===heute();
- app.innerHTML=`<div class="wrap"><h2>🎮 ${tx('qa_h')}</h2><p>${tx('qa_t')}</p><div class="qhub">
+ app.innerHTML=`<div class="wrap"><h2>🎮 ${tx('qa_h')}</h2><p>${tx('qa_t')} <button type="button" class="mini pbtn z7ton" id="z7ton">${TONAN()?'🔔 '+tx('pl_ton_an'):'🔕 '+tx('pl_ton_aus')}</button></p><div class="qhub">
   ${z5Arena()}
   ${z6Samm()}
   <a class="card qmode" href="#simulation" style="--qc:#0ea5a4"><span class="qic">🎭</span><span class="qmid"><b>${tx('si_h')}</b><span class="small">${tx('si_k')}</span></span><span class="qtag">›</span></a>
@@ -5041,7 +5045,7 @@ const z5Arena=()=>{const g=Z5SDT(),fertig=S.z5sdt===heute();
  return `<a class="card qmode z5sdt" href="#quiz-${g[0]}" style="--qc:#f5a524"><span class="qic">${g[2]}</span><span class="qmid"><small class="z5lbl">🌟 ${tx('z5_sdt_h')}</small><b>${tx(g[3])}</b><span class="small">${fertig?tx('q_heute'):tx('z5_sdt_t')}</span></span><span class="qtag">${fertig?'✅':'⭐'}</span></a>
   <button type="button" class="card qmode z5zuf" id="z5zuf" style="--qc:#2f6fec"><span class="qic">🎲</span><span class="qmid"><b>${tx('z5_zuf')}</b><span class="small">${tx('z5_zuf_t')}</span></span><span class="qtag">›</span></button>`};
 const z5Karten=()=>[['raten','🔡','z5_ra_h','z5_ra_k','spr','#e5484d'],['uhr','🕒','z5_uh_h','z5_uh_k','spu','#0ea5a4'],['sprint','⌨️','z5_sp_h','z5_sp_k','spt','#f5a524'],['sortier','🗂️','z5_so_h','z5_so_k','spk','#2fbf71'],['konj','🔁','z5_ko_h','z5_ko_k','spv','#7c5cff']].map(([id,ic,h,k,st,c])=>`<a class="card qmode" href="#quiz-${id}" style="--qc:${c}"><span class="qic">${ic}</span><span class="qmid"><b>${tx(h)}</b><span class="small">${tx(k)}${id==='sprint'&&S.z5spB?' · 🏆 '+S.z5spB:''}</span></span><span class="qtag">${S.stars[st]?starHTML(S.stars[st]):'›'}</span></a>`).join('');
-function z5Wire(){const b=document.getElementById('z5zuf');if(b) b.addEventListener('click',()=>{const g=Z5SPIELE[Math.floor(Math.random()*Z5SPIELE.length)];location.hash='#quiz-'+g[0]})}
+function z5Wire(){const tb=document.getElementById('z7ton');if(tb) tb.addEventListener('click',()=>{const an=!TONAN();try{an?localStorage.removeItem('b2.ton'):localStorage.setItem('b2.ton','aus')}catch(e){}tb.textContent=an?'🔔 '+tx('pl_ton_an'):'🔕 '+tx('pl_ton_aus');toast(tb.textContent)});const b=document.getElementById('z5zuf');if(b) b.addEventListener('click',()=>{const g=Z5SPIELE[Math.floor(Math.random()*Z5SPIELE.length)];location.hash='#quiz-'+g[0]})}
 /* Wörterbuch + Merkliste + eigene Wörter */
 const Z5M=()=>{if(!Array.isArray(S.merk)) S.merk=[];return S.merk};
 const Z5E=()=>{if(!Array.isArray(S.eigen)) S.eigen=[];return S.eigen};
@@ -5630,7 +5634,7 @@ function einstellungen(){
    <div class="card" style="margin-top:12px"><h3>${t('o_zeit_q')}</h3><div class="opts">${[30,60,120,240].map(m=>`<button class="opt${S.minuten===m?' sel':''}" data-m="${m}">${ZEITTXT(m)}</button>`).join('')}</div><p class="small">${t('o_proTag',ZEITTXT(S.minuten||60),ZIEL*10)}</p></div>
    <div class="card" style="margin-top:12px"><h3>${t('termin')}</h3><input type="date" id="sdate" value="${esc(S.pruefung)}" style="min-height:48px;border-radius:12px;border:1px solid #cfd5ea;padding:8px 12px;font:inherit"> <a href="#probe-anm">${t('a_wo')}</a></div>
    ${erinHTML()}
-   <details class="card sodet" style="margin-top:12px"><summary><b>${tx('set_mehr')}</b></summary>${stimHTML()}${tonSetHTML()}${xmasSetHTML()}${statSetHTML()}
+   ${tonSetHTML()}<details class="card sodet" style="margin-top:12px"><summary><b>${tx('set_mehr')}</b></summary>${stimHTML()}${xmasSetHTML()}${statSetHTML()}
    <div class="card" style="margin-top:12px"><h3>${t('set_hilfe')}</h3>${t('set_hilfe_t').split('|').map(s=>`<p>${s}</p>`).join('')}</div></details>
    ${instHTML()}
    ${fbHTML()}
@@ -6117,6 +6121,16 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+pl_h:{de:"Audio-Player",en:"Audio player",hi:"ऑडियो प्लेयर",ml:"ഓഡിയോ പ്ലേയർ",ta:"ஆடியோ பிளேயர்",te:"ఆడియో ప్లేయర్",kn:"ಆಡಿಯೋ ಪ್ಲೇಯರ್",ur:"آڈیو پلیئر"},
+pl_zu:{de:"Schließen",en:"Close",hi:"बंद करें",ml:"അടയ്ക്കുക",ta:"மூடு",te:"మూసివేయండి",kn:"ಮುಚ್ಚಿ",ur:"بند کریں"},
+pl_satz:{de:"Satz",en:"Sentence",hi:"वाक्य",ml:"വാക്യം",ta:"வாக்கியம்",te:"వాక్యం",kn:"ವಾಕ್ಯ",ur:"جملہ"},
+pl_satz_z:{de:"Vorheriger Satz",en:"Previous sentence",hi:"पिछला वाक्य",ml:"മുമ്പത്തെ വാക്യം",ta:"முந்தைய வாக்கியம்",te:"మునుపటి వాక్యం",kn:"ಹಿಂದಿನ ವಾಕ್ಯ",ur:"پچھلا جملہ"},
+pl_satz_v:{de:"Nächster Satz",en:"Next sentence",hi:"अगला वाक्य",ml:"അടുത്ത വാക്യം",ta:"அடுத்த வாக்கியம்",te:"తదుపరి వాక్యం",kn:"ಮುಂದಿನ ವಾಕ್ಯ",ur:"اگلا جملہ"},
+pl_10z:{de:"10 Sekunden zurück",en:"Back 10 seconds",hi:"10 सेकंड पीछे",ml:"10 സെക്കൻഡ് പിന്നോട്ട്",ta:"10 விநாடி பின்னால்",te:"10 సెకన్లు వెనక్కి",kn:"10 ಸೆಕೆಂಡು ಹಿಂದೆ",ur:"10 سیکنڈ پیچھے"},
+pl_10v:{de:"10 Sekunden vor",en:"Forward 10 seconds",hi:"10 सेकंड आगे",ml:"10 സെക്കൻഡ് മുന്നോട്ട്",ta:"10 விநாடி முன்னால்",te:"10 సెకన్లు ముందుకు",kn:"10 ಸೆಕೆಂಡು ಮುಂದೆ",ur:"10 سیکنڈ آگے"},
+pl_ton_t:{de:"Für Bus und Bahn: Mit „Aus“ spielst du ganz ohne Signaltöne und Vibration. Die Sprachaufnahmen laufen weiter.",en:"For bus and train: with “Off” you play without any signal sounds or vibration. The voice recordings still play.",hi:"बस और ट्रेन के लिए: „बंद“ से बिना सिग्नल ध्वनि और कंपन के खेलें। आवाज़ की रिकॉर्डिंग चलती रहती है।",ml:"ബസിലും ട്രെയിനിലും: „ഓഫ്“ ആക്കിയാൽ സിഗ്നൽ ശബ്ദവും വൈബ്രേഷനും ഇല്ല. സംഭാഷണ റെക്കോർഡിംഗുകൾ തുടരും.",ta:"பேருந்து, ரயிலுக்கு: „அணை“ என்றால் சமிக்ஞை ஒலியும் அதிர்வும் இல்லை. குரல் பதிவுகள் தொடரும்.",te:"బస్సు, రైలులో: „ఆఫ్“ తో సిగ్నల్ శబ్దాలు, వైబ్రేషన్ లేకుండా ఆడండి. వాయిస్ రికార్డింగ్‌లు కొనసాగుతాయి.",kn:"ಬಸ್ ಮತ್ತು ರೈಲಿಗೆ: „ಆಫ್“ ಮಾಡಿದರೆ ಸಂಕೇತ ಶಬ್ದ ಮತ್ತು ಕಂಪನ ಇಲ್ಲ. ಧ್ವನಿ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಮುಂದುವರಿಯುತ್ತವೆ.",ur:"بس اور ٹرین کے لیے: „آف“ سے سگنل کی آوازوں اور وائبریشن کے بغیر کھیلیں۔ آواز کی ریکارڈنگ چلتی رہتی ہے۔"},
+pl_ton_an:{de:"Signaltöne an",en:"Signal sounds on",hi:"सिग्नल ध्वनि चालू",ml:"സിഗ്നൽ ശബ്ദം ഓൺ",ta:"சமிக்ஞை ஒலி இயக்கு",te:"సిగ్నల్ శబ్దాలు ఆన్",kn:"ಸಂಕೇತ ಶಬ್ದ ಆನ್",ur:"سگنل آوازیں آن"},
+pl_ton_aus:{de:"Signaltöne aus",en:"Signal sounds off",hi:"सिग्नल ध्वनि बंद",ml:"സിഗ്നൽ ശബ്ദം ഓഫ്",ta:"சமிக்ஞை ஒலி அணை",te:"సిగ్నల్ శబ్దాలు ఆఫ్",kn:"ಸಂಕೇತ ಶಬ್ದ ಆಫ್",ur:"سگنل آوازیں آف"},
 z6_pl_h:{de:"Plural-Profi",en:"Plural pro",hi:"बहुवचन प्रो",ml:"ബഹുവചനം പ്രോ",ta:"பன்மை நிபுணர்",te:"బహువచనం ప్రో",kn:"ಬಹುವಚನ ಪ್ರೊ",ur:"جمع کا ماہر"},
 z6_pl_t:{de:"Wie heißt die Mehrzahl?",en:"What is the plural?",hi:"बहुवचन क्या है?",ml:"ബഹുവചനം എന്താണ്?",ta:"பன்மை என்ன?",te:"బహువచనం ఏమిటి?",kn:"ಬಹುವಚನ ಏನು?",ur:"جمع کیا ہے؟"},
 z6_pl_k:{de:"der Tisch → die Tische: Mehrzahl üben",en:"der Tisch → die Tische: practise plurals",hi:"der Tisch → die Tische: बहुवचन का अभ्यास",ml:"der Tisch → die Tische: ബഹുവചനം പരിശീലിക്കൂ",ta:"der Tisch → die Tische: பன்மைப் பயிற்சி",te:"der Tisch → die Tische: బహువచనం అభ్యాసం",kn:"der Tisch → die Tische: ಬಹುವಚನ ಅಭ್ಯಾಸ",ur:"der Tisch → die Tische: جمع کی مشق"},
@@ -6623,7 +6637,7 @@ let DLG=[];
 const ZEILEN=(d,namen)=>`<p class="small">🔊 ${tx('h_tipp')}</p>${d.map(([w,s],i)=>`<p class="zeile" data-zeile="${i}" lang="de"><b>${esc(namen?.[w]||w)}:</b> ${esc(s)}</p>`).join('')}`;
 document.addEventListener('click',e=>{
   const tb=e.target.closest('[data-tempo]');if(tb){try{localStorage.setItem('b2.tempo',tb.dataset.tempo)}catch(_){}document.querySelectorAll('[data-tempo]').forEach(b=>b.classList.toggle('on',b.dataset.tempo===tb.dataset.tempo));return}
-  const z=e.target.closest('[data-zeile]');if(z&&DLG[+z.dataset.zeile]){document.querySelectorAll('.zeile.spielt').forEach(x=>x.classList.remove('spielt'));z.classList.add('spielt');setTimeout(()=>z.classList.remove('spielt'),2500);speak([DLG[+z.dataset.zeile]])}
+  const z=e.target.closest('[data-zeile]');if(z&&DLG[+z.dataset.zeile]){document.querySelectorAll('.zeile.spielt').forEach(x=>x.classList.remove('spielt'));z.classList.add('spielt');setTimeout(()=>z.classList.remove('spielt'),2500);if(PL.d&&PL.liste&&document.getElementById('plbar')) plSpiel(+z.dataset.zeile,0);else speak([DLG[+z.dataset.zeile]])}
 });
 /* ---------- Stimmen: natürlichste deutsche Stimme wählen ---------- */
 const STIMMEN=()=>{let v=[];try{v=speechSynthesis.getVoices().filter(x=>/^de([-_]|$)/i.test(x.lang))}catch(e){}
@@ -6646,15 +6660,49 @@ function audSpiel(h,lauf){return new Promise(res=>{if(lauf!==AUDLAUF) return res
   a.onended=()=>res(true);a.onerror=()=>res(null);a.play().catch(()=>res(null))})}
 function ttsSatz(who,t,n,lauf){return new Promise(res=>{if(lauf!==AUDLAUF) return res(false);try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=TEMPO();const i={A:0,B:1,C:2}[who]||0,v=stimme(i);if(v) u.voice=v;u.pitch=n>i?1:[1,.92,1.08][i];
   u.onend=()=>res(true);u.onerror=()=>res(true);setTimeout(()=>res(true),3000+t.length*110);speechSynthesis.speak(u)}catch(e){res(true)}})}
+/* Audio-Player: Play/Pause, Satz vor/zurück, 10 s vor/zurück */
+const PL={d:null,i:0,pause:false,mp3:false,ende:false};
 function speak(dialog){
   if(AI.tts){AI.tts.speak(dialog.map(([w,t])=>({text:t,voice:w==='A'?'airy':w==='C'?'buttery':'rounded',language:'de'}))).catch(()=>{});return}
-  try{
-    speechSynthesis.cancel();audStop();
-    const n=STIMMEN().length,lauf=AUDLAUF;
-    /* Satz für Satz: fertige Audiodatei, wenn vorhanden, sonst Handy-Stimme (gleiche Stimmen-Logik wie bisher) */
-    audIndex().then(async ix=>{if(lauf!==AUDLAUF) return;if(!dialog.some(l=>ix.has(AHASH(l[1])))){dialog.forEach(([who,t])=>ttsSatz(who,t,n,lauf));return}for(const [who,t] of dialog){if(lauf!==AUDLAUF) return;const h=AHASH(t);let ok=ix.has(h)?await audSpiel(h,lauf):null;if(ok===false) return;if(ok===null) await ttsSatz(who,t,n,lauf)}});
-  }catch(e){}
+  try{speechSynthesis.cancel()}catch(e){}audStop();
+  PL.d=dialog;PL.liste=dialog===DLG;plSpiel(0,0);
 }
+function plAudio(h,lauf,off){return new Promise(res=>{if(lauf!==AUDLAUF) return res(false);const a=new Audio('audio/'+h+'.mp3');AUDEL=a;a.playbackRate=TEMPO();try{a.preservesPitch=true}catch(e){}
+  if(off>0) a.addEventListener('loadedmetadata',()=>{try{a.currentTime=Math.min(off,Math.max(0,(a.duration||off)-.3))}catch(e){}},{once:true});
+  a.onended=()=>res(true);a.onerror=()=>res(null);a.play().catch(()=>res(null))})}
+async function plSpiel(i,off){if(!PL.d||!PL.d.length) return;audStop();try{speechSynthesis.cancel()}catch(e){}const lauf=AUDLAUF,n=STIMMEN().length;
+  PL.i=Math.max(0,Math.min(PL.d.length-1,i));PL.pause=false;PL.ende=false;plZeig();
+  const ix=await audIndex().catch(()=>new Set());
+  for(let k=PL.i;k<PL.d.length;k++){if(lauf!==AUDLAUF) return;PL.i=k;const [who,t]=PL.d[k],h=AHASH(t);PL.mp3=ix.has(h);plZeig();
+    let ok=PL.mp3?await plAudio(h,lauf,k===i?off:0):null;if(ok===false||lauf!==AUDLAUF) return;
+    if(ok===null){PL.mp3=false;plZeig();await ttsSatz(who,t,n,lauf)}if(lauf!==AUDLAUF) return}
+  PL.ende=true;PL.pause=true;plZeig();
+}
+function plPause(){if(!PL.d) return;if(PL.ende){plSpiel(0,0);return}
+  if(!PL.pause){PL.pause=true;if(PL.mp3&&AUDEL){try{AUDEL.pause()}catch(e){}}else{AUDLAUF++;try{speechSynthesis.cancel()}catch(e){}}}
+  else{if(PL.mp3&&AUDEL&&!AUDEL.ended){PL.pause=false;AUDEL.play().catch(()=>plSpiel(PL.i,0))}else plSpiel(PL.i,0)}
+  plZeig()}
+function plSprung(s){if(!PL.d) return;const a=PL.mp3&&AUDEL?AUDEL:null;
+  if(!a||PL.ende){plSpiel(s<0?Math.max(0,PL.i-(PL.ende?0:1)):PL.i+1,0);return}
+  const t=a.currentTime+s;if(t<0){if(PL.i>0) plSpiel(PL.i-1,0);else a.currentTime=0}else if(a.duration&&t>=a.duration){if(PL.i<PL.d.length-1) plSpiel(PL.i+1,0);else a.currentTime=Math.max(0,a.duration-.2)}else a.currentTime=t}
+function plSatz(d){if(!PL.d) return;const a=PL.mp3&&AUDEL?AUDEL:null;
+  if(d<0&&a&&a.currentTime>2&&!PL.ende) return plSpiel(PL.i,0);
+  const j=PL.i+d;if(j<0) return plSpiel(0,0);if(j>=PL.d.length) return;plSpiel(j,0)}
+function plZu(){audStop();try{speechSynthesis.cancel()}catch(e){}PL.d=null;const b=document.getElementById('plbar');if(b) b.remove();document.body.classList.remove('plauf');document.querySelectorAll('.zeile.spielt').forEach(x=>x.classList.remove('spielt'))}
+function plZeig(){if(!PL.d) return;if(PL.d.length<2){const b=document.getElementById('plbar');if(b) b.remove();document.body.classList.remove('plauf');return}
+  let b=document.getElementById('plbar');
+  if(!b){b=document.createElement('div');b.id='plbar';b.setAttribute('role','region');b.setAttribute('aria-label',tx('pl_h'));
+    b.innerHTML=`<div class="plinfo"><span id="plpos"></span><button type="button" class="plx" data-pl="zu" aria-label="${esc(tx('pl_zu'))}">✕</button></div><div class="plbtns">
+      <button type="button" data-pl="vor-1" aria-label="${esc(tx('pl_satz_z'))}">⏮</button><button type="button" data-pl="spr-10" aria-label="${esc(tx('pl_10z'))}">↺<small>10</small></button>
+      <button type="button" class="plpp" data-pl="pp" aria-label="Play/Pause"></button>
+      <button type="button" data-pl="spr10" aria-label="${esc(tx('pl_10v'))}">↻<small>10</small></button><button type="button" data-pl="vor1" aria-label="${esc(tx('pl_satz_v'))}">⏭</button></div>`;
+    document.body.appendChild(b);document.body.classList.add('plauf');
+    b.addEventListener('click',e=>{const k=e.target.closest('[data-pl]');if(!k) return;const v=k.dataset.pl;
+      if(v==='zu') plZu();else if(v==='pp') plPause();else if(v==='spr-10') plSprung(-10);else if(v==='spr10') plSprung(10);else if(v==='vor-1') plSatz(-1);else if(v==='vor1') plSatz(1)})}
+  b.querySelector('.plpp').textContent=PL.pause?'▶':'❚❚';
+  b.querySelector('#plpos').textContent=`🔊 ${tx('pl_satz')} ${PL.i+1}/${PL.d.length}${PL.ende?' · ✓':''}`;
+  if(PL.liste){document.querySelectorAll('.zeile.spielt').forEach(x=>x.classList.remove('spielt'));const z=document.querySelector(`.zeile[data-zeile="${PL.i}"]`);if(z&&!PL.ende) z.classList.add('spielt')}}
+
 
 let tick=null;
 function timer(el,min){
@@ -7203,7 +7251,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.opts button');i
 function route(){if(UPD&&updSicher()){updLaden();return}try{schutzCheck();hchip();introCheck()}catch(e){}
 try{hdrAva()}catch(e){}
   zweig();applyLang();STERNID=null;
-  clearInterval(tick);clearInterval(probeTick);try{dlStopAlles()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{audStop()}catch(e){}try{AI.tts&&AI.tts.stop()}catch(e){}try{AI.dict&&AI.dict.stop().catch(()=>{})}catch(e){}
+  clearInterval(tick);clearInterval(probeTick);try{dlStopAlles()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{plZu()}catch(e){}try{audStop()}catch(e){}try{AI.tts&&AI.tts.stop()}catch(e){}try{AI.dict&&AI.dict.stop().catch(()=>{})}catch(e){}
   const h=(location.hash||'#start').slice(1);
   if(CURH!=null&&CURH!==h) POS[CURH]=scrollY;
   let zur=null;if(CURH!==h){if(HIST.length>1&&HIST[HIST.length-2]===h){HIST.pop();zur=POS[h]}else HIST.push(h)}CURH=h;
