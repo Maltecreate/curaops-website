@@ -340,6 +340,10 @@ button.qmode{width:100%;text-align:left;font:inherit;cursor:pointer}
 .z5eigen{margin-top:18px}.z5eigen summary{cursor:pointer}
 .z5wbl{margin:6px 0 0}
 .z5inp{min-height:48px;border-radius:12px;border:1px solid #cfd5ea;padding:8px 12px;background:#fff;color:#14183a;box-sizing:border-box}
+.hallo{padding-top:14px}
+@media (max-width:599px){.hchip{display:flex;min-height:40px;padding:0 8px;font-size:13px;gap:4px}.brand .lang{max-width:96px;padding:4px 4px}.brand{gap:6px;padding-left:12px;padding-right:12px}}
+@media (max-width:389px){.logo{font-size:0;gap:0}.logo b{font-size:20px}.hchip .hcs{display:none}}
+.hchip{flex:none}.hchip span{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -4486,7 +4490,7 @@ const QZ=()=>{if(!S.qt||typeof S.qt!=='object'||S.qt.d!==heute()) S.qt={d:heute(
 const QLIST=()=>{const q=QZ(),tg=TAG(),z=S.days[heute()]||0;return [['q_1',Math.min(tg.vok||0,20),20],['q_2',Math.min(q.ue,2),2],['q_3',Math.min(Math.floor(z),Math.ceil(ZIEL*1.5)),Math.ceil(ZIEL*1.5)]]};
 function questCheck(){const q=QZ();let neu=0;QLIST().forEach(([k,v,m],i)=>{if(v>=m&&!q.ok[i]){q.ok[i]=1;neu++;S.xp+=20;S.wx.x+=20;setTimeout(()=>toast('✅ '+tx('q_ok')+' +20 XP'),400+i*300)}});
  if(neu&&q.ok.every(Boolean)&&!q.alle){q.alle=1;S.xp+=50;S.wx.x+=50;setTimeout(()=>{xpFlug(50);toast('🎯 '+tx('q_alle')+' +50 XP')},1300)}}
-function hchip(){try{gInit();const a=document.getElementById('hchip'),v=document.getElementById('hava'),n=serie();if(a) a.textContent=`🔥 ${n}  ⚡ ${S.xp}`;if(v){if(n>0) v.setAttribute('data-s',n);else v.removeAttribute('data-s')}}catch(e){}}
+function hchip(){try{gInit();const a=document.getElementById('hchip'),v=document.getElementById('hava'),n=serie();if(a) a.innerHTML=`<span class="hcs">🔥 ${n}</span><span>⚡ ${S.xp}</span>`;if(v){if(n>0) v.setAttribute('data-s',n);else v.removeAttribute('data-s')}}catch(e){}}
 let GQ=[];
 function gFeier(titel,zeile){const F=['#f5a524','#ff7a3d','#5b6ef5','#2fbf71','#ff5c8a','#ffd84d'];
  const o=document.createElement('div');o.className='gfeier';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',titel);
