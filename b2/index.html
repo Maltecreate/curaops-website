@@ -38,6 +38,22 @@
 .kregen{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999}.kregen i{position:absolute;top:-20px;border-radius:2px;animation:kregenfall linear forwards}@keyframes kregenfall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
 .abrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.abb{min-height:64px;font-size:1.35rem;font-weight:800;border-radius:16px}.ab-der{--ac:#2f6fec}.ab-die{--ac:#e5484d}.ab-das{--ac:#2fbf71}.abb{border:3px solid var(--ac)}
 .wfrow{grid-template-columns:1fr 1fr}.wf-ja{--ac:#2fbf71}.wf-nein{--ac:#e5484d}
+.kpet,.kzpet{position:relative;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.kzpet{display:block;width:100%}.kzsvg{display:block;width:100%;height:auto;border-radius:18px}
+.kwack .kalle,.kwack .kzsvg{animation:kwack .5s ease}@keyframes kwack{0%,100%{transform:none}25%{transform:rotate(-4deg) scale(1.04)}75%{transform:rotate(4deg) scale(1.04)}}
+.kherz{position:absolute;bottom:40%;font-size:22px;pointer-events:none;animation:kherz 1.6s ease-out forwards}@keyframes kherz{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px) scale(1.2)}}
+.kzlink{display:block;margin-top:6px;font-weight:700;font-size:.9em}
+.kzbox{text-align:center}.kzst{display:inline-block;margin-bottom:10px;padding:6px 14px;border-radius:999px;background:light-dark(#fff4dc,#3a2f12);font-size:1.05em}
+.kzbub{margin:10px auto 4px;max-width:420px;padding:10px 14px;border-radius:14px;background:light-dark(#eef1ff,#232a5c);font-weight:600}
+a.card.kzcard{display:flex;flex-direction:row;margin-bottom:12px;align-items:center;gap:12px;text-decoration:none;color:inherit;background:linear-gradient(135deg,light-dark(#e6f6ff,#16305a),light-dark(#fff4dc,#3a2f12));border:2px solid #8fd3ff}
+.kzcard .kalle{width:96px}.kzmid{display:flex;flex-direction:column;gap:3px;flex:1}.kzmid b{font-size:1.15em}.kzchip{align-self:flex-start;padding:3px 10px;border-radius:999px;background:light-dark(#fff,#1d2247);font-weight:700;font-size:.9em}
+.kdprev{width:64px;height:56px}.obtn[aria-disabled="true"]{opacity:.55}.obtn[aria-disabled="true"] .kalle{filter:grayscale(1)}
+.kmoewe{animation:kflieg 6s ease-in-out infinite alternate}@keyframes kflieg{from{transform:translate(0,0)}to{transform:translate(40px,-6px)}}
+.ktoast{display:flex;align-items:center;gap:10px;text-align:left}.ktoast .kalle{width:46px;animation:none}
+.badge:not(.has){opacity:1;filter:none}.badge:not(.has) .bico{filter:grayscale(1);opacity:.55}.badge:not(.has) b{opacity:.75}
+.bhint{font-size:.78em;line-height:1.3;opacity:.8}.bbar{display:block;width:90%;height:6px;border-radius:9px;background:light-dark(#e6e8f2,#2a3160);overflow:hidden}.bbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#ff7a3d);border-radius:9px}.bnum{font-size:.75em;font-weight:700;opacity:.75}
+.badge.geheim{border-style:dashed}
+@media (prefers-reduced-motion:reduce){.kherz,.kwack .kalle,.kwack .kzsvg,.kmoewe{animation:none}}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -3591,7 +3607,12 @@ function schutzCheck(){gInit();if(S.schutzTag===heute()) return;S.schutzTag=heut
  while(miss.length<3&&!(S.days[heute(d)]>=ZL(heute(d)))&&!S.schutz[heute(d)]){miss.push(heute(d));d.setDate(d.getDate()-1)}
  if(miss.length&&miss.length<=S.schild&&(S.days[heute(d)]>=ZL(heute(d))||S.schutz[heute(d)])){miss.forEach(k=>S.schutz[k]=1);S.schild-=miss.length;setTimeout(()=>toast('🛡️ '+tx('g_gerettet')),900)}
  save()}
-const KALLE=(m,ok)=>`<svg class="kalle" viewBox="0 0 120 112" aria-hidden="true"><ellipse cx="60" cy="102" rx="38" ry="7" fill="rgba(0,0,0,.12)"/><path d="M18 96 Q14 52 60 40 Q106 52 102 96 Q60 106 18 96Z" fill="#9db0c4"/>${m==='jubel'?'<path d="M26 74 Q8 58 12 44 Q22 56 36 68Z" fill="#8296ab"/><path d="M94 74 Q112 58 108 44 Q98 56 84 68Z" fill="#8296ab"/>':'<path d="M24 84 Q10 92 14 100 Q24 96 34 88Z" fill="#8296ab"/><path d="M96 84 Q110 92 106 100 Q96 96 86 88Z" fill="#8296ab"/>'}<ellipse cx="60" cy="84" rx="24" ry="15" fill="#d3dee8"/><circle cx="60" cy="40" r="27" fill="#9db0c4"/><path d="M36 60 Q60 72 84 60 L84 67 Q60 79 36 67Z" fill="#f5a524"/><path d="M72 66 l9 17 l-8 2 l-6 -16Z" fill="#ff7a3d"/><circle cx="49" cy="35" r="5.5" fill="#1b2470"/><circle cx="71" cy="35" r="5.5" fill="#1b2470"/><circle cx="51" cy="33" r="1.9" fill="#fff"/><circle cx="73" cy="33" r="1.9" fill="#fff"/><ellipse cx="60" cy="47" rx="8" ry="5.5" fill="#e4ebf2"/><ellipse cx="60" cy="44.5" rx="3.2" ry="2.3" fill="#1b2470"/><path d="${m==='jubel'?'M54 50 Q60 57 66 50':'M56 50 Q60 53 64 50'}" stroke="#1b2470" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M50 47 l-12 -2 M50 49 l-12 2 M70 47 l12 -2 M70 49 l12 2" stroke="#5d6f84" stroke-width="1.2" stroke-linecap="round"/><circle cx="43" cy="44" r="3.5" fill="#ff9aa8" opacity=".5"/><circle cx="77" cy="44" r="3.5" fill="#ff9aa8" opacity=".5"/>${ok!==undefined?(OUTFITS.find(x=>x[0]===ok)||[0,0,""])[2]:OSVG(S.outfit||"")}</svg>`;
+const KHZ=(x,y,r=1)=>`<path d="M${x} ${y+5*r} l${-6*r} ${-6*r} a${3.3*r} ${3.3*r} 0 0 1 ${6*r} ${-4*r} a${3.3*r} ${3.3*r} 0 0 1 ${6*r} ${4*r}Z" fill="#ff4d6d"/>`;
+const KALLE=(m,ok)=>{const hoch=m==='jubel'||m==='herz';
+ const aug=m==='schlaf'?'<path d="M43 36 Q49 41 55 36 M65 36 Q71 41 77 36" stroke="#1b2470" stroke-width="2.4" fill="none" stroke-linecap="round"/>':m==='herz'?KHZ(49,33,1.1)+KHZ(71,33,1.1):'<circle cx="49" cy="35" r="5.5" fill="#1b2470"/><circle cx="71" cy="35" r="5.5" fill="#1b2470"/><circle cx="51" cy="33" r="1.9" fill="#fff"/><circle cx="73" cy="33" r="1.9" fill="#fff"/>';
+ const mund=hoch?'M54 50 Q60 57 66 50':m==='traurig'?'M55 54 Q60 49 65 54':m==='schlaf'?'M58 51 Q60 53 62 51':'M56 50 Q60 53 64 50';
+ const extra=m==='traurig'?'<path d="M42 26 l9 4 M78 26 l-9 4" stroke="#1b2470" stroke-width="2" stroke-linecap="round"/><path d="M44 42 q-2.5 5 0 7 q2.5 -2 0 -7Z" fill="#6cc4ff"/>':m==='schlaf'?'<text x="86" y="24" font-size="14" font-weight="700" fill="#5b6ef5" font-family="sans-serif">z</text><text x="97" y="13" font-size="10" font-weight="700" fill="#5b6ef5" font-family="sans-serif">z</text>':'';
+ return `<svg class="kalle" viewBox="0 0 120 112" aria-hidden="true"><ellipse cx="60" cy="102" rx="38" ry="7" fill="rgba(0,0,0,.12)"/><path d="M18 96 Q14 52 60 40 Q106 52 102 96 Q60 106 18 96Z" fill="#9db0c4"/>${hoch?'<path d="M26 74 Q8 58 12 44 Q22 56 36 68Z" fill="#8296ab"/><path d="M94 74 Q112 58 108 44 Q98 56 84 68Z" fill="#8296ab"/>':'<path d="M24 84 Q10 92 14 100 Q24 96 34 88Z" fill="#8296ab"/><path d="M96 84 Q110 92 106 100 Q96 96 86 88Z" fill="#8296ab"/>'}<ellipse cx="60" cy="84" rx="24" ry="15" fill="#d3dee8"/><circle cx="60" cy="40" r="27" fill="#9db0c4"/><path d="M36 60 Q60 72 84 60 L84 67 Q60 79 36 67Z" fill="#f5a524"/><path d="M72 66 l9 17 l-8 2 l-6 -16Z" fill="#ff7a3d"/>${aug}<ellipse cx="60" cy="47" rx="8" ry="5.5" fill="#e4ebf2"/><ellipse cx="60" cy="44.5" rx="3.2" ry="2.3" fill="#1b2470"/><path d="${mund}" stroke="#1b2470" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M50 47 l-12 -2 M50 49 l-12 2 M70 47 l12 -2 M70 49 l12 2" stroke="#5d6f84" stroke-width="1.2" stroke-linecap="round"/><circle cx="43" cy="44" r="3.5" fill="#ff9aa8" opacity="${m==='traurig'?'.2':'.5'}"/><circle cx="77" cy="44" r="3.5" fill="#ff9aa8" opacity="${m==='traurig'?'.2':'.5'}"/>${extra}${ok!==undefined?KSVG(ok):KWEAR()}</svg>`};
 const OUTFITS=[['',0,''],['hut',3,'<path d="M33 19 L60 8 L87 19 L60 29Z" fill="#1b2470"/><path d="M48 22 v8 q12 5 24 0 v-8" fill="#1b2470"/><path d="M85 19 v11" stroke="#f5a524" stroke-width="2"/><circle cx="85" cy="31" r="2.6" fill="#f5a524"/>'],
  ['brille',5,'<rect x="39" y="29" width="19" height="12" rx="5" fill="#15183a"/><rect x="62" y="29" width="19" height="12" rx="5" fill="#15183a"/><path d="M58 33 h4" stroke="#15183a" stroke-width="2.5"/><path d="M43 32 l5 -1" stroke="#fff" stroke-width="1.5" opacity=".6"/><path d="M66 32 l5 -1" stroke="#fff" stroke-width="1.5" opacity=".6"/>'],
  ['medaille','p10','<path d="M54 68 l6 10 l6 -10" stroke="#5b6ef5" stroke-width="3.5" fill="none"/><circle cx="60" cy="83" r="7.5" fill="#ffc14d" stroke="#d48a00" stroke-width="1.5"/><path d="M60 79 l1.3 2.7 3 .4 -2.2 2 .6 3 -2.7 -1.5 -2.7 1.5 .6 -3 -2.2 -2 3 -.4Z" fill="#d48a00"/>'],
@@ -3623,7 +3644,7 @@ function tonCtx(){try{if(!ACX){const C=window.AudioContext||window.webkitAudioCo
 let TONOUT=null,TONLAST=0;
 function tonEntsperren(){const c=tonCtx();if(!c) return;try{const bf=c.createBuffer(1,1,22050),sr=c.createBufferSource();sr.buffer=bf;sr.connect(c.destination);sr.start(0)}catch(e){}}
 ['pointerdown','touchend','keydown','click'].forEach(ev=>addEventListener(ev,()=>{if(!ACX||ACX.state!=='running') tonEntsperren()},{capture:true,passive:true}));
-function ton(a){try{comboZaehl(a)}catch(e){}if(!TONAN()) return;const jetzt=Date.now();if(a!=='feier'&&jetzt-TONLAST<120) return;TONLAST=jetzt;
+function ton(a){try{comboZaehl(a)}catch(e){}try{kReakt(a)}catch(e){}if(!TONAN()) return;const jetzt=Date.now();if(a!=='feier'&&jetzt-TONLAST<120) return;TONLAST=jetzt;
  try{if(navigator.vibrate) navigator.vibrate(a==='bad'?[90,50,90]:a==='feier'?[40,60,40,60,80]:30)}catch(e){}
  const c=tonCtx();if(!c) return;
  const spiel=()=>{try{const t0=c.currentTime+.01;
@@ -3883,7 +3904,7 @@ function gramListe(AG){const ich=MEINNIV(),L=AG.slice().sort((a,b)=>NIV.indexOf(
 /* ---------- Runde 5: Combo, Tagestruhe, Sätze nachsprechen ---------- */
 let COMBO=0,COMBOT=0;
 function comboZaehl(a){const j=Date.now();if(j-COMBOT<150) return;COMBOT=j;if(a==='bad'){COMBO=0;return}if(a!=='ok') return;COMBO++;
- if(COMBO===3||COMBO===5||COMBO%10===0){if(COMBO>(S.comboMax||0)){S.comboMax=COMBO;save()}try{toast('🔥 '+tx('cb_t').replace('{0}',COMBO))}catch(e){}}}
+ if(COMBO===3||COMBO===5||COMBO%10===0){if(COMBO>(S.comboMax||0)){S.comboMax=COMBO;save()}try{toast(`<span class="ktoast">${KALLE('jubel')}<span>🔥 ${tx('cb_t').replace('{0}',COMBO)}</span></span>`)}catch(e){}}}
 function truheHTML(z){if(z<ZIEL||S.truhe===heute()) return '';
  setTimeout(()=>{const b=document.getElementById('gtruhe');b&&b.addEventListener('click',()=>{if(S.truhe===heute()) return;const x=10+QSEED('truhe'+heute())%5*10;S.truhe=heute();S.xp+=x;if(S.wx) S.wx.x+=x;save();try{xpFlug(x);ton('feier')}catch(e){}b.outerHTML=`<p class="gtruhe ok">🎁 ${tx('tr_ok').replace('{0}',x)}</p>`;try{badgeCheck()}catch(e){}})},0);
  return `<button class="p gtruhe" type="button" id="gtruhe">🎁 ${tx('tr_btn')}</button>`}
@@ -4028,6 +4049,113 @@ function wfBlitz(){const P=mischen(spPool()).filter(i=>String(uebers(i)||'').len
  clearInterval(tick);tick=setInterval(()=>{const e=document.getElementById('qt');if(!e){clearInterval(tick);return}const z=zeit();e.textContent=z;const b=document.getElementById('qb');if(b) b.style.width=(z/ENDE*100)+'%';if(z<=0) ende()},250);
  zeig()}
 
+/* ---------- Kalle: Zuhause, Kleiderschrank, Streicheln, Abzeichen-Fortschritt ---------- */
+const KO=k=>(OUTFITS.find(x=>x[0]===k)||[0,0,''])[2];
+const KL=[['hut','k',3,KO('hut')],['brille','g',5,KO('brille')],['medaille','h','p10',KO('medaille')],['kapitaen','k',8,KO('kapitaen')],['krone','k',12,KO('krone')],['muetze','k','x',KO('muetze')],
+ ['schal','h',{p:40},'<path d="M35 60 Q60 73 85 60 L85 68 Q60 81 35 68Z" fill="#e5484d"/><path d="M70 69 l6 20 l-8 1 l-4 -19Z" fill="#c9343a"/><path d="M71 76 h7 M73 82 h6" stroke="#fff" stroke-width="2"/>','der Schal'],
+ ['fliege','h',{p:25},'<path d="M60 66 L47 58 L47 74Z M60 66 L73 58 L73 74Z" fill="#5b6ef5"/><circle cx="60" cy="66" r="3.6" fill="#3b4bd0"/>','die Fliege'],
+ ['lesebrille','g',{p:30},'<circle cx="49" cy="35" r="8" fill="rgba(255,255,255,.25)" stroke="#7a4b1e" stroke-width="2.2"/><circle cx="71" cy="35" r="8" fill="rgba(255,255,255,.25)" stroke="#7a4b1e" stroke-width="2.2"/><path d="M57 35 h6" stroke="#7a4b1e" stroke-width="2.2"/>','die Lesebrille'],
+ ['herzbrille','g',{p:45},KHZ(49,30,1.7).replace('#ff4d6d','#ff5c8a')+KHZ(71,30,1.7).replace('#ff4d6d','#ff5c8a')+'<path d="M56 33 h8" stroke="#c2185b" stroke-width="2"/>','die Herzbrille'],
+ ['partyhut','k',{p:30},'<path d="M48 17 L60 -2 L72 17Z" fill="#ff5c8a"/><circle cx="56" cy="10" r="1.8" fill="#ffd21f"/><circle cx="63" cy="5" r="1.6" fill="#5b6ef5"/><circle cx="64" cy="13" r="1.8" fill="#2fbf71"/><circle cx="60" cy="-1" r="3" fill="#ffd21f"/>','der Partyhut'],
+ ['blumen','k',{p:50},[[38,22,'#ff5c8a'],[47,15,'#ffd21f'],[60,12,'#5b6ef5'],[73,15,'#ff9f43'],[82,22,'#2fbf71']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="4.6" fill="${c}"/><circle cx="${x}" cy="${y}" r="1.7" fill="#fff8d6"/>`).join(''),'der Blumenkranz'],
+ ['suedwester','k',{p:70},'<path d="M38 23 Q42 2 60 2 Q78 2 82 23Z" fill="#ffd21f"/><path d="M27 22 Q60 28 93 22 L88 28 Q60 33 32 28Z" fill="#ffc400"/><path d="M40 18 Q60 23 80 18" stroke="#e0a800" stroke-width="1.5" fill="none"/>','der Südwester'],
+ ['kopfhoerer','k',{p:60},'<path d="M34 38 Q32 8 60 8 Q88 8 86 38" stroke="#2a2f4a" stroke-width="4" fill="none"/><rect x="27" y="30" width="11" height="17" rx="5" fill="#5b6ef5"/><rect x="82" y="30" width="11" height="17" rx="5" fill="#5b6ef5"/>','die Kopfhörer'],
+ ['rettungsring','b',{p:90},'<circle cx="60" cy="84" r="19" fill="none" stroke="#fff" stroke-width="8"/><circle cx="60" cy="84" r="19" fill="none" stroke="#e5484d" stroke-width="8" stroke-dasharray="14.9 14.9"/>','der Rettungsring'],
+ ['kasack','b','b1','<path d="M21 95 Q18 68 38 61 L60 75 L82 61 Q102 68 99 95 Q60 105 21 95Z" fill="#26a69a"/><path d="M38 61 L60 75 L82 61" stroke="#1d8278" stroke-width="2" fill="none"/><rect x="69" y="80" width="13" height="9" rx="2" fill="#1d8278"/><path d="M73 77 v6" stroke="#fff" stroke-width="1.8"/>','der Kasack'],
+ ['kittel','b','b1','<path d="M21 95 Q18 68 38 61 L60 80 L82 61 Q102 68 99 95 Q60 105 21 95Z" fill="#fbfdff" stroke="#c9d3e0" stroke-width="1.5"/><path d="M38 61 L52 86 M82 61 L68 86" stroke="#c9d3e0" stroke-width="2"/><circle cx="60" cy="88" r="1.6" fill="#9aa8bb"/><circle cx="60" cy="95" r="1.6" fill="#9aa8bb"/>','der Arztkittel'],
+ ['bauhelm','k','b1','<path d="M34 24 Q34 4 60 4 Q86 4 86 24Z" fill="#ffc400"/><rect x="28" y="22" width="64" height="6" rx="3" fill="#e0a800"/><path d="M60 5 v17" stroke="#e0a800" stroke-width="3"/>','der Bauhelm'],
+ ['krawatte','h','b1','<path d="M49 61 L60 70 L71 61 L67 58 L60 64 L53 58Z" fill="#fff"/><path d="M57 70 h6 l2 4 l-3 20 l-2 3 l-2 -3 l-3 -20Z" fill="#1b2470"/>','die Krawatte'],
+ ['stetho','h','b2','<path d="M43 62 Q39 86 56 90 Q62 91 63 86" stroke="#55606e" stroke-width="2.6" fill="none"/><path d="M77 62 Q81 78 70 84" stroke="#55606e" stroke-width="2.6" fill="none"/><circle cx="66" cy="86" r="4.6" fill="#c0c8d2" stroke="#55606e" stroke-width="2"/>','das Stethoskop'],
+ ['lorbeer','k','b2','<path d="M37 30 Q33 10 57 5 M83 30 Q87 10 63 5" stroke="#b8860b" stroke-width="2.4" fill="none"/>'+[[37,25,-70],[39,17,-45],[45,10,-25],[52,6,-8]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="2.4" fill="#e0b21b" transform="rotate(${r} ${x} ${y})"/><ellipse cx="${120-x}" cy="${y}" rx="5" ry="2.4" fill="#e0b21b" transform="rotate(${-r} ${120-x} ${y})"/>`).join(''),'der Lorbeerkranz']];
+const KDEKO=[['moewen',{p:30},60,20,'<path d="M0 8 Q7 0 14 8 Q21 0 28 8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M34 18 Q39 12 44 18 Q49 12 54 18" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>','die Möwen'],
+ ['fischeimer',{p:40},24,26,'<path d="M6 4 q3 -8 7 -2 M12 3 q4 -7 7 0" stroke="#ff9f43" stroke-width="3" fill="none"/><path d="M2 8 L22 8 L19 26 L5 26Z" fill="#8a9bb0"/><ellipse cx="12" cy="8" rx="10" ry="2.6" fill="#6b7a8c"/>','der Fischeimer'],
+ ['fahne',{p:50},32,50,'<path d="M2 0 v50" stroke="#555" stroke-width="2.5"/><path d="M3 2 L31 9 L3 17Z" fill="#c8db7a"/><path d="M3 2 L31 9 L3 9Z" fill="#013324" opacity=".25"/>','die Fahne'],
+ ['schneemann',{p:60},28,48,'<circle cx="14" cy="35" r="12" fill="#fff" stroke="#cfe0ee"/><circle cx="14" cy="16" r="8.5" fill="#fff" stroke="#cfe0ee"/><circle cx="11" cy="14" r="1.3" fill="#222"/><circle cx="17" cy="14" r="1.3" fill="#222"/><path d="M14 17 l7 2 l-7 1Z" fill="#ff7a3d"/><path d="M5 9 h18 v-3 h-3 v-7 h-12 v7 h-3Z" fill="#222"/>','der Schneemann'],
+ ['strandkorb',{p:80},48,52,'<path d="M2 52 L2 16 Q24 -2 46 16 L46 52Z" fill="#f2e2b8" stroke="#c9a96a" stroke-width="2"/><path d="M7 22 Q24 10 41 22 L41 38 L7 38Z" fill="#2b6cb0"/><path d="M7 27 h34 M7 32 h34" stroke="#fff" stroke-width="2"/><rect x="0" y="38" width="48" height="14" fill="#e8d3a0" stroke="#c9a96a" stroke-width="2"/>','der Strandkorb'],
+ ['leuchtturm',{p:120},60,96,'<path d="M0 96 Q12 78 28 80 Q46 76 60 96Z" fill="#6b7a8c"/><path d="M20 82 L24 22 L38 22 L42 82Z" fill="#fff"/><path d="M22 58 L40 58 L41 68 L21 68Z M23 36 L39 36 L39.5 46 L22.5 46Z" fill="#e5484d"/><rect x="22" y="10" width="18" height="12" fill="#ffd21f"/><path d="M19 10 L31 0 L43 10Z" fill="#e5484d"/>','der Leuchtturm'],
+ ['iglu',6,68,36,'<path d="M0 36 Q0 0 34 0 Q68 0 68 36Z" fill="#f4fbff" stroke="#bcd6ea" stroke-width="2"/><path d="M24 36 Q24 21 34 21 Q44 21 44 36Z" fill="#7fa6c4"/><path d="M8 18 h52 M3 28 h62 M20 9 h28" stroke="#bcd6ea" stroke-width="1.5"/>','das Iglu']];
+const KNAME=it=>it[4]||tx('o_'+it[0]);
+function KINIT(){gInit();if(!S.kw||typeof S.kw!=='object'||Array.isArray(S.kw)){S.kw={k:'',g:'',h:'',b:''};const o=KL.find(x=>x[0]===S.outfit);if(o) S.kw[o[1]]=o[0]}
+ if(!Array.isArray(S.kb)) S.kb=[];if(!Array.isArray(S.kd)) S.kd=[];if(typeof S.kst!=='number'||!isFinite(S.kst)) S.kst=0;if(typeof S.kpetN!=='number') S.kpetN=0}
+const KSTERNE=()=>{KINIT();return Math.max(0,Math.floor((S.xp||0)/10)-S.kst)};
+const KNIVP=n=>{const l=(typeof KURS!=='undefined'&&KURS[n])||[];return l.length?l.filter(x=>S.stars[x.id]).length/l.length:0};
+const KPROBE=()=>Array.isArray(S.probe)&&S.probe.some(x=>x&&x.p>=60);
+const KBED=c=>c==='b1'?KNIVP('A2')>=.8||KNIVP('B1')>=.5||KNIVP('B2')>=.3||KPROBE():c==='b2'?KNIVP('B2')>=.8||KPROBE():false;
+function KFREI(it){const c=it[2];if(c&&typeof c==='object') return S.kb.includes(it[0]);if(c==='b1'||c==='b2') return KBED(c);return OFREI([it[0],c])}
+const KSVG=k=>{const it=KL.find(x=>x[0]===k);return it?it[3]:''};
+const KWEAR=()=>{try{KINIT();return ['b','h','g','k'].map(sl=>{const it=KL.find(x=>x[0]===S.kw[sl]);return it&&KFREI(it)?it[3]:''}).join('')}catch(e){return ''}};
+function KMOOD(){const h=new Date().getHours();if(h>=22||h<6) return 'schlaf';const z=(S.days||{})[heute()]||0;if(z>=ZIEL) return 'jubel';
+ if(z===0&&Object.keys(S.days||{}).length){const d=new Date();d.setDate(d.getDate()-1);const a=S.days[heute(d)]||0;d.setDate(d.getDate()-1);if(!a&&!(S.days[heute(d)]||0)) return 'traurig'}return ''}
+function KBUB(z){const m=KMOOD();if(m==='schlaf') return tx('km_schlaf');if(m==='traurig') return tx('km_traurig');return tx(z>=ZIEL?'g_m3':z>0?'g_m2':'g_m1')}
+function kStreicheln(btn){KINIT();if(!S.kpet||S.kpet.d!==heute()) S.kpet={d:heute(),n:0};S.kpet.n++;S.kpetN++;
+ if(S.kpet.n===1){S.xp+=5;if(S.wx) S.wx.x+=5;try{xpFlug(5)}catch(e){}}save();
+ try{ton('ok');COMBO=Math.max(0,COMBO-1)}catch(e){}
+ const alt=btn.innerHTML;btn.querySelector('.kalle')&&(btn.querySelector('.kalle').outerHTML=KALLE('herz'));btn.classList.remove('kwack');void btn.offsetWidth;btn.classList.add('kwack');
+ for(let i=0;i<5;i++){const h=document.createElement('span');h.className='kherz';h.textContent=['💛','❤️','💕','💗','🩷'][i];h.style.left=(20+Math.random()*60)+'%';h.style.animationDelay=(i*.12)+'s';btn.appendChild(h);setTimeout(()=>h.remove(),1800)}
+ const bub=btn.parentElement&&btn.parentElement.querySelector('.gbub,.kzbub');if(bub){const f=bub.firstChild;const tt=tx('kp_'+(1+S.kpetN%4));if(f&&f.nodeType===3) f.textContent=tt;else bub.insertBefore(document.createTextNode(tt),bub.firstChild)}
+ clearTimeout(btn._kt);btn._kt=setTimeout(()=>{const k=btn.querySelector('.kalle');if(k) k.outerHTML=KALLE(KMOOD())},1500);try{badgeCheck()}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-kpet]');if(b){e.preventDefault();kStreicheln(b)}});
+let KFEHL=0,KTL=0;
+function kReakt(a){if(a==='ok'){KFEHL=0;const h=new Date().getHours();if((h>=22||h<4)&&!S.eule){S.eule=1;save()}if(h>=4&&h<7&&!S.frueh){S.frueh=1;save()}return}
+ if(a!=='bad') return;KFEHL++;const j=Date.now();if(KFEHL>=2&&j-KTL>40000){KTL=j;KFEHL=0;try{toast(`<span class="ktoast">${KALLE('')}<span>${tx('kt_'+(1+Math.floor(j/1000)%3))}</span></span>`)}catch(e){}}}
+const KFW=()=>Math.min(175,120+LVL(S.xp||0)*5);
+function kSzene(teilen){KINIT();const KM=teilen&&KMOOD()==='traurig'?'jubel':KMOOD();const h=new Date().getHours(),nacht=h>=20||h<6,FW=KFW(),ry=Math.round(FW*.22),cx=180,cy=184,hat=k=>S.kd.includes(k)&&(KDEKO.find(x=>x[0]===k));
+ const d=(k,x,y)=>{const it=hat(k);return it?`<g transform="translate(${Math.round(x)} ${Math.round(y)})">${it[4]}</g>`:''};
+ const st=nacht?[[30,20],[80,44],[120,16],[200,30],[250,12],[330,36],[160,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join(''):'';
+ return `<svg ${teilen?'xmlns="http://www.w3.org/2000/svg" width="720" height="480" ':'class="kzsvg" '}viewBox="0 0 360 240" role="img" aria-label="Kalle"><defs><linearGradient id="kzh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${nacht?'#1b2470':'#8fd3ff'}"/><stop offset="1" stop-color="${nacht?'#4152b8':'#e6f6ff'}"/></linearGradient></defs>
+  <rect width="360" height="125" fill="url(#kzh)"/>${st}<circle cx="52" cy="40" r="16" fill="${nacht?'#f4f1c9':'#ffd21f'}"/>${nacht?'<circle cx="59" cy="35" r="14" fill="#2a3a9a"/>':''}
+  ${hat('moewen')&&!nacht?`<g class="kmoewe">${d('moewen',110,40)}</g>`:''}
+  <rect y="120" width="360" height="120" fill="${nacht?'#1f5f96':'#3aa0d8'}"/><path d="M0 140 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 M0 215 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>
+  ${d('leuchtturm',268,52)}${hat('leuchtturm')&&nacht?'<path d="M308 68 L360 52 L360 86Z" fill="#ffe680" opacity=".45"/>':''}
+  <ellipse cx="${cx}" cy="${cy+7}" rx="${FW}" ry="${ry}" fill="#9cc9e4"/><ellipse cx="${cx}" cy="${cy}" rx="${FW}" ry="${ry}" fill="#f4fbff"/>
+  ${d('iglu',cx-FW*.78,cy-ry*.55-34)}${d('fahne',cx-FW*.42,cy-ry*.5-48)}${d('strandkorb',cx-FW*.9,cy-50)}${d('schneemann',cx+FW*.6,cy-ry*.3-46)}
+  ${KALLE(KM).replace('<svg class="kalle"',`<svg x="${cx-55}" y="${cy-96}" width="110" height="103"`)}
+  ${d('fischeimer',cx+48,cy-16)}</svg>`}
+function kTeilen(){const svg=kSzene(true),img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1080;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,1080);gr.addColorStop(0,'#1b2470');gr.addColorStop(1,'#5b6ef5');g.fillStyle=gr;g.fillRect(0,0,1080,1080);
+  g.fillStyle='#fff';g.textAlign='center';g.font='bold 64px sans-serif';g.fillText((S.name?S.name+' & ':'')+'Kalle',540,120);
+  g.font='40px sans-serif';g.fillText('Level '+LVL(S.xp||0)+(serie()>0?'  ·  '+serie()+' 🔥':''),540,185);
+  g.save();g.beginPath();g.roundRect?g.roundRect(60,230,960,640,40):g.rect(60,230,960,640);g.clip();g.drawImage(img,60,230,960,640);g.restore();
+  g.font='bold 44px sans-serif';g.fillText('B2 Startklar',540,960);g.font='32px sans-serif';g.fillStyle='#d9e0ff';g.fillText('curaops-gesundheitsberufe.de/b2',540,1015);
+  c.toBlob(async b=>{if(!b) return;const fl=new File([b],'kalle.png',{type:'image/png'}),txt=tx('kz_teil_txt')+' https://www.curaops-gesundheitsberufe.de/b2/';
+   try{if(navigator.canShare&&navigator.canShare({files:[fl]})){await navigator.share({files:[fl],text:txt});return}}catch(e){if(e&&e.name==='AbortError') return}
+   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kalle.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('📥 kalle.png')},'image/png')};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+function kKauf(id,deko){KINIT();const L=deko?KDEKO:KL,it=L.find(x=>x[0]===id);if(!it) return;const c=deko?it[1]:it[2],name=deko?it[5]:KNAME(it);try{sayDE(name)}catch(e){}
+ if(c&&typeof c==='object'&&!S.kb.includes(id)){const st=KSTERNE();if(st<c.p){toast(tx('kz_fehlt').replace('{0}',c.p-st));return}
+  if(!confirm(tx('kz_kauf').replace('{0}',name).replace('{1}',c.p))) return;S.kst+=c.p;S.kb.push(id);try{ton('feier')}catch(e){}if(deko) S.kd.push(id);else S.kw[it[1]]=id;save();try{badgeCheck()}catch(e){}return zuhause()}
+ const frei=deko?(typeof c==='number'?LVL(S.xp||0)>=c:S.kb.includes(id)):KFREI(it);
+ if(!frei){toast('🔒 '+(c==='b1'?tx('kz_b1'):c==='b2'?tx('kz_b2'):c==='p10'?tx('o_perf').replace('{0}',(S.perf||0)+'/10'):tx('lv')+' '+c));return}
+ if(deko){S.kd=S.kd.includes(id)?S.kd.filter(x=>x!==id):[...S.kd,id]}else{S.kw[it[1]]=S.kw[it[1]]===id?'':id;S.outfit=S.kw.k||S.kw.g||S.kw.h||''}
+ save();zuhause()}
+function zuhause(){KINIT();const y=scrollY,st=KSTERNE(),Lv=LVL(S.xp||0);
+ const kb=(it)=>{const c=it[2],f=KFREI(it),an=Object.values(S.kw).includes(it[0]);if(c==='x'&&!f) return '';const preis=c&&typeof c==='object'&&!f;
+  return `<button type="button" class="obtn${an?' sel':''}" data-kk="${it[0]}"${!f&&!preis?' aria-disabled="true"':''}>${KALLE('',it[0])}<span lang="${it[4]?'de':''}">${esc(KNAME(it))}</span><span class="small">${an?'✓':preis?'⭐ '+c.p:f?'':'🔒 '+(c==='b1'?tx('kz_b1'):c==='b2'?tx('kz_b2'):c==='p10'?(S.perf||0)+'/10 ★★★':tx('lv')+' '+c)}</span></button>`};
+ const db=it=>{const c=it[1],f=typeof c==='number'?Lv>=c:S.kb.includes(it[0]),an=S.kd.includes(it[0]);
+  return `<button type="button" class="obtn${an?' sel':''}" data-kd="${it[0]}"><svg class="kdprev" viewBox="-6 -6 ${it[2]+12} ${it[3]+12}" aria-hidden="true"><rect x="-6" y="-6" width="${it[2]+12}" height="${it[3]+12}" rx="8" fill="#3aa0d8"/>${it[4]}</svg><span lang="de">${esc(it[5])}</span><span class="small">${an?'✓':f?'':typeof c==='number'?'🔒 '+tx('lv')+' '+c:'⭐ '+c.p}</span></button>`};
+ const beruf=KL.filter(x=>x[2]==='b1'||x[2]==='b2'),rest=KL.filter(x=>!beruf.includes(x));
+ app.innerHTML=`<div class="wrap"><p><a href="#profil">${t('zurueck')}</a></p><h2>🏠 ${tx('kz_h')}</h2>
+  <div class="card kzbox"><div class="kzst" title="${esc(tx('kz_st_t'))}">⭐ <b>${st}</b> ${tx('kz_st')}</div>
+   <button type="button" class="kzpet" data-kpet aria-label="${tx('kz_pet')}">${kSzene()}</button>
+   <div class="kzbub">${KBUB((S.days||{})[heute()]||0)}</div>
+   <div class="dlbar"><button type="button" class="mini pbtn" data-kpet2>💛 ${tx('kz_pet')}</button><button type="button" class="mini pbtn" id="kzteil">📤 ${tx('kz_teilen')}</button></div>
+   <p class="small">${tx('kz_scholle').replace('{0}',Lv)} ${tx('kz_st_t')}</p></div>
+  <div class="card" style="margin-top:12px"><h3>👔 ${tx('kz_schrank')}</h3><div class="oscr">${rest.map(kb).join('')}</div></div>
+  <div class="card" style="margin-top:12px"><h3>🩺 ${tx('kz_beruf')}</h3><p class="small">${tx('kz_beruf_t')}</p><div class="oscr">${beruf.map(kb).join('')}</div></div>
+  <div class="card" style="margin-top:12px"><h3>🏝️ ${tx('kz_deko')}</h3><div class="oscr">${KDEKO.map(db).join('')}</div></div></div>`;
+ app.querySelectorAll('[data-kk]').forEach(b=>b.addEventListener('click',()=>kKauf(b.dataset.kk,false)));
+ app.querySelectorAll('[data-kd]').forEach(b=>b.addEventListener('click',()=>kKauf(b.dataset.kd,true)));
+ $('[data-kpet2]').addEventListener('click',()=>kStreicheln(app.querySelector('.kzpet')));$('#kzteil').addEventListener('click',kTeilen);scrollTo(0,y)}
+BADGES.push(...[["b16", "🦉", {"de": ["Nachteule", "Lerne nach 22 Uhr."], "en": ["Night owl", "Learn after 10 pm."], "hi": ["रात का उल्लू", "रात 10 बजे के बाद सीखें।"], "ml": ["രാത്രി മൂങ്ങ", "രാത്രി 10 മണിക്ക് ശേഷം പഠിക്കൂ."], "ta": ["இரவு ஆந்தை", "இரவு 10 மணிக்குப் பிறகு கற்றுக்கொள்ளுங்கள்."], "te": ["రాత్రి గుడ్లగూబ", "రాత్రి 10 తర్వాత నేర్చుకోండి."], "kn": ["ರಾತ್ರಿ ಗೂಬೆ", "ರಾತ್ರಿ 10 ರ ನಂತರ ಕಲಿಯಿರಿ."], "ur": ["رات کا الو", "رات 10 بجے کے بعد سیکھیں۔"]}], ["b17", "🌅", {"de": ["Frühaufsteher", "Lerne vor 7 Uhr morgens."], "en": ["Early bird", "Learn before 7 am."], "hi": ["जल्दी उठने वाले", "सुबह 7 बजे से पहले सीखें।"], "ml": ["നേരത്തെ എഴുന്നേൽക്കുന്നവർ", "രാവിലെ 7 മണിക്ക് മുമ്പ് പഠിക്കൂ."], "ta": ["அதிகாலை எழுபவர்", "காலை 7 மணிக்கு முன் கற்றுக்கொள்ளுங்கள்."], "te": ["తొందరగా లేచేవారు", "ఉదయం 7 కి ముందు నేర్చుకోండి."], "kn": ["ಬೇಗ ಏಳುವವರು", "ಬೆಳಿಗ್ಗೆ 7 ರ ಮೊದಲು ಕಲಿಯಿರಿ."], "ur": ["جلدی اٹھنے والے", "صبح 7 بجے سے پہلے سیکھیں۔"]}], ["b18", "💛", {"de": ["Robbenfreund", "Streichle Kalle 10 Mal."], "en": ["Seal friend", "Pet Kalle 10 times."], "hi": ["सील का दोस्त", "काले को 10 बार सहलाएँ।"], "ml": ["സീലിന്റെ കൂട്ടുകാരൻ", "കാലെയെ 10 തവണ തലോടൂ."], "ta": ["சீலின் நண்பர்", "காலேவை 10 முறை தடவுங்கள்."], "te": ["సీల్ స్నేహితులు", "కాలేని 10 సార్లు నిమరండి."], "kn": ["ಸೀಲ್ ಸ್ನೇಹಿತ", "ಕಾಲೆಯನ್ನು 10 ಬಾರಿ ಸವರಿ."], "ur": ["سیل کا دوست", "کالے کو 10 بار سہلائیں۔"]}], ["b19", "👗", {"de": ["Modeprofi", "Kaufe 3 Sachen für Kalle."], "en": ["Fashion pro", "Buy 3 things for Kalle."], "hi": ["फ़ैशन प्रो", "काले के लिए 3 चीज़ें खरीदें।"], "ml": ["ഫാഷൻ പ്രോ", "കാലെയ്ക്ക് 3 സാധനങ്ങൾ വാങ്ങൂ."], "ta": ["ஃபேஷன் நிபுணர்", "காலேவுக்கு 3 பொருட்கள் வாங்குங்கள்."], "te": ["ఫ్యాషన్ ప్రో", "కాలే కోసం 3 వస్తువులు కొనండి."], "kn": ["ಫ್ಯಾಷನ್ ಪ್ರೊ", "ಕಾಲೆಗೆ 3 ವಸ್ತುಗಳನ್ನು ಖರೀದಿಸಿ."], "ur": ["فیشن پرو", "کالے کے لیے 3 چیزیں خریدیں۔"]}]]);
+const KGEHEIM=['b16','b17','b18','b19'];
+const _badgeHat1=badgeHat;badgeHat=function(id){const x={b16:!!S.eule,b17:!!S.frueh,b18:(S.kpetN||0)>=10,b19:Array.isArray(S.kb)&&S.kb.length>=3};return id in x?x[id]:_badgeHat1(id)};
+function BPROG(id){const z=(typeof S.qz==='object'&&S.qz)||{},ms=S.maxserie||0,st=sternSumme(),vk=Object.values(S.vok||{}).filter(v=>v>=3).length;
+ const m={b1:[st,1],b2:[st,25],b3:[st,75],b4:[ms,3],b5:[ms,7],b6:[vk,50],b8:[ROLLEN.filter(x=>S.stars[x.id]).length,3],b9:[Math.max(0,...(S.probe||[]).map(x=>+x.p||0)),60],b10:[z.best||0,15],b11:[z.siege||0,3],b12:[z.tage||0,7],b13:[(S.monAll||[]).length,1],b14:[S.xp||0,2000],b15:[ms,30]}[id];
+ return m?[Math.min(m[0],m[1]),m[1]]:null}
+function BADGEHTML(b){const has=!!S.badges[b[0]],L=BLANG(b);if(KGEHEIM.includes(b[0])&&!has) return `<div class="badge geheim"><span class="bico">❓</span><b>???</b><span class="bhint">${tx('bd_geheim')}</span></div>`;
+ let p='';if(!has){try{const r=BPROG(b[0]);if(r) p=`<span class="bbar"><i style="width:${Math.round(r[0]/r[1]*100)}%"></i></span><span class="bnum">${r[0]}${b[0]==='b9'?' %':''} / ${r[1]}${b[0]==='b9'?' %':''}</span>`}catch(e){}}
+ return `<div class="badge${has?' has':''}"><span class="bico">${b[1]}</span><b>${esc(L[0])}</b><span class="bhint">${esc(L[1])}</span>${p}</div>`}
+
 function gPunkt(n){gInit();const l0=LVL(S.xp),x=Math.round(n*10);S.xp+=x;S.wx.x+=x;const fr0=OUTFITS.filter(OFREI).length;if(n>=5){xpFlug(x);if(n===5){QZ().ue++;if(GLAST&&GLAST.n===3&&Date.now()-GLAST.t<3000){S.xp+=25;S.wx.x+=25;S.perf=(S.perf||0)+1;setTimeout(()=>toast('💯 '+tx('pf_ok')),500)}}}GLAST=null;questCheck();if(OUTFITS.filter(OFREI).length>fr0) setTimeout(()=>toast('👔 '+tx('o_neu')),1800);const l1=LVL(S.xp);if(l1>l0){const r=RANG(l1),f=()=>gFeier(tx('lv_auf'),`${r[0]} ${tx('lv')} ${l1} · ${tx(r[1])}`);setTimeout(()=>{if(document.querySelector('.gfeier')) GQ.push(f);else f()},700)}setTimeout(hchip,0)}
 function gZiel(){const s=serie();let neu=false;if(s>0&&s%7===0&&S.schild<2){S.schild++;neu=true}save();
  const F=['#f5a524','#ff7a3d','#5b6ef5','#2fbf71','#ff5c8a','#ffd84d'];
@@ -4043,7 +4171,7 @@ function gameHTML(){gInit();const z=S.days[heute()]||0,p=Math.min(100,Math.round
   const pl=1+Object.values(S.freunde||{}).filter(f=>f.wk===wa.w&&(+f.x||0)>wa.x).length;
   wrH=`<div class="gwr"><h4>📅 ${tx('wr_h')}</h4><div class="gwg"><div><b>⚡ ${wa.x}</b><span class="small">XP</span></div><div><b>${tg}/7</b><span class="small">${tx('wr_tage')}</span></div><div><b>${pl===1?'🥇':pl===2?'🥈':pl===3?'🥉':pl+'.'}</b><span class="small">${tx('wr_platz')}</span></div></div><button class="p" type="button" id="gwrok">${tx('wr_ok')}</button></div>`}
  setTimeout(()=>{const b=document.getElementById('gwrok');b&&b.addEventListener('click',()=>{S.wxGesehen=S.wxAlt.w;save();b.closest('.gwr').remove()})},0);
- return `<div class="card gcard">${gef?`<div class="ggef" role="status"><span>🔥</span><span>${tx('gef').replace('{0}',sr).replace('{1}',Math.round((ZIEL-z)*10))}</span></div>`:''}${wrH}<div class="gtop"><a href="#profil" aria-label="${tx('o_h')}" style="flex:none">${KALLE(z>=ZIEL?'jubel':'')}</a><div class="gbub">${tx(z>=ZIEL?'g_m3':z>0?'g_m2':'g_m1')}</div></div>
+ return `<div class="card gcard">${gef?`<div class="ggef" role="status"><span>🔥</span><span>${tx('gef').replace('{0}',sr).replace('{1}',Math.round((ZIEL-z)*10))}</span></div>`:''}${wrH}<div class="gtop"><button type="button" class="kpet" data-kpet aria-label="${tx('kz_pet')}" style="flex:none">${KALLE(KMOOD())}</button><div class="gbub">${KBUB(z)}<a class="kzlink" href="#zuhause">🏠 ${tx('kz_h')} ›</a></div></div>
   <div class="gstats gkurz"><div class="gst"><div class="ring" style="--p:${p}"><span>${p}%</span></div><div><b>${Math.round(Math.min(z,ZIEL)*10)} / ${ZIEL*10} XP</b><div class="small">${tx('g_heute')}</div></div></div>
    <div class="gst"><span class="gic">🔥</span><div><b>${serie()}</b><div class="small">${tx('g_serie')}</div></div></div></div>
   ${truheHTML(z)}
@@ -4449,6 +4577,7 @@ function profil(){const s=profilStats();const zt={z1:'o_z1',z2:'o_z2',z3:'o_z3',
  const tage=[];const d=new Date();d.setDate(d.getDate()-27);for(let i=0;i<28;i++){const k=heute(d);tage.push([k,S.days[k]||0]);d.setDate(d.getDate()+1)}
  const box=(v,l)=>`<div class="pst"><b>${v}</b><span class="small">${l}</span></div>`;
  app.innerHTML=`<div class="wrap"><h2>${S.ava||'🙂'} ${t('pr_h')}</h2>
+  <a class="card kzcard" id="kalle" href="#zuhause">${KALLE(KMOOD())}<span class="kzmid"><b>🏠 ${tx('kz_h')}</b><span class="small">${tx('kz_pk')}</span><span class="kzchip">⭐ ${KSTERNE()} ${tx('kz_st')}</span></span><span class="qtag">›</span></a>
   <div class="card"><label class="small" for="pname">${t('pr_name')}</label><input id="pname" maxlength="40" value="${esc(S.name||'')}" placeholder="${t('pr_name_ph')}" style="width:100%;min-height:48px;border-radius:12px;border:1px solid #cfd5ea;padding:8px 12px;font:inherit;margin:4px 0 12px">
    <div class="small">${t('pr_bild')}</div><div class="avas">${AVAS.map(a=>`<button class="ava${(S.ava||'🙂')===a?' sel':''}" data-ava="${a}" aria-label="${a}">${a}</button>`).join('')}</div></div>
   <div class="card" style="margin-top:12px"><h3>📊 ${t('pr_stat')}</h3><div class="pstats">
@@ -4460,9 +4589,8 @@ function profil(){const s=profilStats();const zt={z1:'o_z1',z2:'o_z2',z3:'o_z3',
    <p><a href="#setup">${t('o_anpassen')}</a> · <a href="#wege">${t('wg_h')}</a></p></div>
   ${freundeHTML()}
   <div class="card" style="margin-top:12px"><h3>🏅 ${t('pr_badges')}</h3><p class="small">${t('b_n',BADGES.filter(b=>S.badges[b[0]]).length,BADGES.length)}</p>
-   <div class="badges">${BADGES.map(b=>{const has=!!S.badges[b[0]],L=BLANG(b);return `<div class="badge${has?' has':''}" title="${esc(L[1])}"><span class="bico">${b[1]}</span><b>${esc(L[0])}</b></div>`}).join('')}</div></div>
-  <div class="card" style="margin-top:12px" id="kalle"><h3>👔 ${tx('o_h')}</h3><p class="small">${tx('o_t')}</p><div class="oscr">${OUTFITS.map(o=>{const f=OFREI(o),sel=(S.outfit||'')===o[0];if(o[1]==='x'&&!f) return '';return `<button type="button" class="obtn${sel?' sel':''}" data-outfit="${o[0]}"${f?'':' disabled'} aria-pressed="${sel}">${KALLE('',o[0])}<span>${tx(o[0]?'o_'+o[0]:'o_0')}</span>${f?'':`<span class="small">🔒 ${o[1]==='p10'?tx('o_perf').replace('{0}',(S.perf||0)+'/10'):tx('lv')+' '+o[1]}</span>`}</button>`}).join('')}</div></div>
-  <details class="card sodet" style="margin-top:12px"><summary><b>📤 ${tx('pr_mehr')}</b></summary>
+   <div class="badges">${BADGES.map(BADGEHTML).join('')}</div></div>
+    <details class="card sodet" style="margin-top:12px"><summary><b>📤 ${tx('pr_mehr')}</b></summary>
   <div class="card" style="margin-top:12px"><h3>📤 ${t('pr_teil_h')}</h3><p>${t('pr_teil_t')}</p><pre class="pteil">${esc(teilText())}</pre>
    <div class="row">${navigator.share?`<button class="a" id="pshare">${t('pr_teil_btn')}</button>`:''}<a class="mini pbtn" id="pwa" href="https://wa.me/?text=${encodeURIComponent(teilText())}" target="_blank" rel="noopener">${t('pr_wa')}</a></div></div>
   <div class="card" style="margin-top:12px"><h3>💾 ${t('pr_sich_h')}</h3><p>${t('pr_sich_t')}</p>
@@ -4581,6 +4709,32 @@ async function aiCheck(btn,out,prompt){
 }
 
 const TX={
+kz_h:{de:"Kalles Zuhause",en:"Kalle's home",hi:"काले का घर",ml:"കാലെയുടെ വീട്",ta:"காலேவின் வீடு",te:"కాలే ఇల్లు",kn:"ಕಾಲೆಯ ಮನೆ",ur:"کالے کا گھر"},
+kz_pk:{de:"Streicheln, einkleiden, Deko kaufen",en:"Pet, dress up, buy decorations",hi:"सहलाएँ, कपड़े पहनाएँ, सजावट खरीदें",ml:"തലോടൂ, വസ്ത്രം ധരിപ്പിക്കൂ, അലങ്കാരം വാങ്ങൂ",ta:"தடவுங்கள், உடை அணிவியுங்கள், அலங்காரம் வாங்குங்கள்",te:"నిమరండి, బట్టలు వేయండి, అలంకరణ కొనండి",kn:"ಸವರಿ, ಬಟ್ಟೆ ತೊಡಿಸಿ, ಅಲಂಕಾರ ಖರೀದಿಸಿ",ur:"سہلائیں، کپڑے پہنائیں، سجاوٹ خریدیں"},
+kz_pet:{de:"Kalle streicheln",en:"Pet Kalle",hi:"काले को सहलाएँ",ml:"കാലെയെ തലോടൂ",ta:"காலேவைத் தடவுங்கள்",te:"కాలేని నిమరండి",kn:"ಕಾಲೆಯನ್ನು ಸವರಿ",ur:"کالے کو سہلائیں"},
+kz_st:{de:"Lernsterne",en:"Learning stars",hi:"लर्निंग स्टार",ml:"പഠന നക്ഷത്രങ്ങൾ",ta:"கற்றல் நட்சத்திரங்கள்",te:"లెర్నింగ్ స్టార్లు",kn:"ಕಲಿಕೆ ನಕ್ಷತ್ರಗಳು",ur:"لرننگ اسٹار"},
+kz_st_t:{de:"Für je 10 XP bekommst du 1 Lernstern ⭐. Damit kaufst du Sachen für Kalle.",en:"For every 10 XP you get 1 learning star ⭐. Use them to buy things for Kalle.",hi:"हर 10 XP पर 1 लर्निंग स्टार ⭐ मिलता है। इनसे काले के लिए चीज़ें खरीदें।",ml:"ഓരോ 10 XP-ക്കും 1 പഠന നക്ഷത്രം ⭐. ഇതുകൊണ്ട് കാലെയ്ക്ക് സാധനങ്ങൾ വാങ്ങൂ.",ta:"ஒவ்வொரு 10 XP-க்கும் 1 கற்றல் நட்சத்திரம் ⭐. இதைக் கொண்டு காலேவுக்குப் பொருட்கள் வாங்குங்கள்.",te:"ప్రతి 10 XP కి 1 లెర్నింగ్ స్టార్ ⭐. వాటితో కాలే కోసం వస్తువులు కొనండి.",kn:"ಪ್ರತಿ 10 XP ಗೆ 1 ಕಲಿಕೆ ನಕ್ಷತ್ರ ⭐. ಅವುಗಳಿಂದ ಕಾಲೆಗೆ ವಸ್ತುಗಳನ್ನು ಖರೀದಿಸಿ.",ur:"ہر 10 XP پر 1 لرننگ اسٹار ⭐ ملتا ہے۔ ان سے کالے کے لیے چیزیں خریدیں۔"},
+kz_schrank:{de:"Kleiderschrank",en:"Wardrobe",hi:"अलमारी",ml:"വസ്ത്ര അലമാര",ta:"உடை அலமாரி",te:"బట్టల అల్మారా",kn:"ಬಟ್ಟೆ ಅಲಮಾರು",ur:"الماری"},
+kz_deko:{de:"Deko für die Scholle",en:"Decorations for the ice floe",hi:"बर्फ़ की चट्टान के लिए सजावट",ml:"മഞ്ഞുകട്ടയ്ക്കുള്ള അലങ്കാരം",ta:"பனிக்கட்டிக்கான அலங்காரம்",te:"మంచు ముక్కకు అలంకరణ",kn:"ಮಂಜುಗಡ್ಡೆಗೆ ಅಲಂಕಾರ",ur:"برف کے تودے کی سجاوٹ"},
+kz_beruf:{de:"Berufs-Outfits",en:"Work outfits",hi:"काम के कपड़े",ml:"ജോലി വസ്ത്രങ്ങൾ",ta:"வேலை உடைகள்",te:"పని దుస్తులు",kn:"ಕೆಲಸದ ಉಡುಪುಗಳು",ur:"کام کے کپڑے"},
+kz_beruf_t:{de:"Gibt es als Belohnung: Kasack, Kittel, Helm und Krawatte nach dem A2-Kurs. Stethoskop und Lorbeerkranz nach dem B2-Kurs oder einer bestandenen Probeprüfung.",en:"Earned as rewards: scrubs, coat, helmet and tie after the A2 course. Stethoscope and laurel wreath after the B2 course or a passed mock exam.",hi:"इनाम के रूप में: A2 कोर्स के बाद स्क्रब, कोट, हेलमेट और टाई। B2 कोर्स या पास की गई मॉक परीक्षा के बाद स्टेथोस्कोप और लॉरेल मुकुट।",ml:"സമ്മാനമായി: A2 കോഴ്സിന് ശേഷം സ്ക്രബ്, കോട്ട്, ഹെൽമെറ്റ്, ടൈ. B2 കോഴ്സിനോ മോക്ക് പരീക്ഷ ജയിച്ചതിനോ ശേഷം സ്റ്റെതസ്കോപ്പും ലോറൽ കിരീടവും.",ta:"பரிசாக: A2 பாடத்திற்குப் பிறகு ஸ்க்ரப், கோட், ஹெல்மெட், டை. B2 பாடம் அல்லது தேர்ச்சி பெற்ற மாதிரித் தேர்வுக்குப் பிறகு ஸ்டெதஸ்கோப், லாரல் கிரீடம்.",te:"బహుమతిగా: A2 కోర్సు తర్వాత స్క్రబ్స్, కోటు, హెల్మెట్, టై. B2 కోర్సు లేదా పాసైన మాక్ పరీక్ష తర్వాత స్టెతస్కోప్, లారెల్ కిరీటం.",kn:"ಬಹುಮಾನವಾಗಿ: A2 ಕೋರ್ಸ್ ನಂತರ ಸ್ಕ್ರಬ್, ಕೋಟ್, ಹೆಲ್ಮೆಟ್, ಟೈ. B2 ಕೋರ್ಸ್ ಅಥವಾ ಉತ್ತೀರ್ಣ ಮಾದರಿ ಪರೀಕ್ಷೆಯ ನಂತರ ಸ್ಟೆತೋಸ್ಕೋಪ್, ಲಾರೆಲ್ ಕಿರೀಟ.",ur:"انعام کے طور پر: A2 کورس کے بعد اسکرب، کوٹ، ہیلمٹ اور ٹائی۔ B2 کورس یا پاس شدہ موک امتحان کے بعد اسٹیتھوسکوپ اور لاریل تاج۔"},
+kz_scholle:{de:"Deine Scholle wächst mit jedem Level (jetzt Level {0}).",en:"Your ice floe grows with every level (now level {0}).",hi:"आपकी बर्फ़ की चट्टान हर लेवल के साथ बढ़ती है (अभी लेवल {0})।",ml:"ഓരോ ലെവലിലും നിങ്ങളുടെ മഞ്ഞുകട്ട വലുതാകും (ഇപ്പോൾ ലെവൽ {0}).",ta:"ஒவ்வொரு லெவலிலும் உங்கள் பனிக்கட்டி பெரிதாகும் (இப்போது லெவல் {0}).",te:"ప్రతి లెవెల్‌తో మీ మంచు ముక్క పెరుగుతుంది (ఇప్పుడు లెవెల్ {0}).",kn:"ಪ್ರತಿ ಲೆವೆಲ್‌ನೊಂದಿಗೆ ನಿಮ್ಮ ಮಂಜುಗಡ್ಡೆ ಬೆಳೆಯುತ್ತದೆ (ಈಗ ಲೆವೆಲ್ {0}).",ur:"آپ کا برف کا تودہ ہر لیول کے ساتھ بڑھتا ہے (ابھی لیول {0})۔"},
+kz_teilen:{de:"Kalle teilen",en:"Share Kalle",hi:"काले को शेयर करें",ml:"കാലെയെ ഷെയർ ചെയ്യൂ",ta:"காலேவைப் பகிருங்கள்",te:"కాలేని షేర్ చేయండి",kn:"ಕಾಲೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ",ur:"کالے کو شیئر کریں"},
+kz_teil_txt:{de:"Das ist meine Robbe Kalle! Ich lerne Deutsch mit B2 Startklar:",en:"This is my seal Kalle! I am learning German with B2 Startklar:",hi:"यह मेरी सील काले है! मैं B2 Startklar से जर्मन सीख रहा/रही हूँ:",ml:"ഇതാണ് എന്റെ സീൽ കാലെ! ഞാൻ B2 Startklar ഉപയോഗിച്ച് ജർമ്മൻ പഠിക്കുന്നു:",ta:"இது என் சீல் காலே! நான் B2 Startklar மூலம் ஜெர்மன் கற்கிறேன்:",te:"ఇది నా సీల్ కాలే! నేను B2 Startklar తో జర్మన్ నేర్చుకుంటున్నాను:",kn:"ಇದು ನನ್ನ ಸೀಲ್ ಕಾಲೆ! ನಾನು B2 Startklar ನೊಂದಿಗೆ ಜರ್ಮನ್ ಕಲಿಯುತ್ತಿದ್ದೇನೆ:",ur:"یہ میری سیل کالے ہے! میں B2 Startklar سے جرمن سیکھ رہا/رہی ہوں:"},
+kz_kauf:{de:"{0} für {1} ⭐ kaufen?",en:"Buy {0} for {1} ⭐?",hi:"{0} को {1} ⭐ में खरीदें?",ml:"{0} {1} ⭐-ന് വാങ്ങണോ?",ta:"{0}-ஐ {1} ⭐-க்கு வாங்கவா?",te:"{0} ని {1} ⭐ కి కొనాలా?",kn:"{0} ಅನ್ನು {1} ⭐ ಗೆ ಖರೀದಿಸುವುದೇ?",ur:"{0} کو {1} ⭐ میں خریدیں؟"},
+kz_fehlt:{de:"Dir fehlen noch {0} ⭐. Lern weiter, dann klappt es!",en:"You need {0} more ⭐. Keep learning!",hi:"आपको {0} ⭐ और चाहिए। सीखते रहें!",ml:"{0} ⭐ കൂടി വേണം. പഠനം തുടരൂ!",ta:"இன்னும் {0} ⭐ தேவை. கற்றுக்கொண்டே இருங்கள்!",te:"ఇంకా {0} ⭐ కావాలి. నేర్చుకుంటూ ఉండండి!",kn:"ಇನ್ನೂ {0} ⭐ ಬೇಕು. ಕಲಿಯುತ್ತಿರಿ!",ur:"آپ کو {0} ⭐ اور چاہییں۔ سیکھتے رہیں!"},
+kz_b1:{de:"nach dem A2-Kurs",en:"after the A2 course",hi:"A2 कोर्स के बाद",ml:"A2 കോഴ്സിന് ശേഷം",ta:"A2 பாடத்திற்குப் பிறகு",te:"A2 కోర్సు తర్వాత",kn:"A2 ಕೋರ್ಸ್ ನಂತರ",ur:"A2 کورس کے بعد"},
+kz_b2:{de:"nach dem B2-Kurs",en:"after the B2 course",hi:"B2 कोर्स के बाद",ml:"B2 കോഴ്സിന് ശേഷം",ta:"B2 பாடத்திற்குப் பிறகு",te:"B2 కోర్సు తర్వాత",kn:"B2 ಕೋರ್ಸ್ ನಂತರ",ur:"B2 کورس کے بعد"},
+km_schlaf:{de:"Zzz … Ich schlafe. Lernen kannst du trotzdem!",en:"Zzz … I'm sleeping. You can still learn!",hi:"Zzz … मैं सो रहा हूँ। फिर भी आप सीख सकते हैं!",ml:"Zzz … ഞാൻ ഉറങ്ങുകയാണ്. എന്നാലും നിങ്ങൾക്ക് പഠിക്കാം!",ta:"Zzz … நான் தூங்குகிறேன். நீங்கள் கற்கலாம்!",te:"Zzz … నేను నిద్రపోతున్నాను. అయినా మీరు నేర్చుకోవచ్చు!",kn:"Zzz … ನಾನು ಮಲಗಿದ್ದೇನೆ. ಆದರೂ ನೀವು ಕಲಿಯಬಹುದು!",ur:"Zzz … میں سو رہا ہوں۔ پھر بھی آپ سیکھ سکتے ہیں!"},
+km_traurig:{de:"Ich hab dich vermisst! Lernen wir heute zusammen?",en:"I missed you! Shall we learn together today?",hi:"मुझे आपकी याद आई! आज साथ सीखें?",ml:"എനിക്ക് നിങ്ങളെ മിസ് ചെയ്തു! ഇന്ന് ഒരുമിച്ച് പഠിക്കാമോ?",ta:"உங்களை மிஸ் செய்தேன்! இன்று சேர்ந்து கற்கலாமா?",te:"మిమ్మల్ని మిస్ అయ్యాను! ఈరోజు కలిసి నేర్చుకుందామా?",kn:"ನಿಮ್ಮನ್ನು ಮಿಸ್ ಮಾಡಿಕೊಂಡೆ! ಇಂದು ಒಟ್ಟಿಗೆ ಕಲಿಯೋಣವೇ?",ur:"مجھے آپ کی یاد آئی! آج ساتھ سیکھیں؟"},
+kp_1:{de:"Hihi, das kitzelt!",en:"Hehe, that tickles!",hi:"हीही, गुदगुदी होती है!",ml:"ഹിഹി, ഇക്കിളിയാകുന്നു!",ta:"ஹிஹி, கூச்சமாக இருக்கிறது!",te:"హిహి, చక్కిలిగింతగా ఉంది!",kn:"ಹಿಹಿ, ಕಚಗುಳಿ ಆಗುತ್ತಿದೆ!",ur:"ہی ہی، گدگدی ہوتی ہے!"},
+kp_2:{de:"Danke! Ich hab dich lieb.",en:"Thank you! I like you a lot.",hi:"धन्यवाद! आप मुझे बहुत पसंद हैं।",ml:"നന്ദി! എനിക്ക് നിങ്ങളെ ഒരുപാട് ഇഷ്ടമാണ്.",ta:"நன்றி! எனக்கு உங்களை ரொம்பப் பிடிக்கும்.",te:"ధన్యవాదాలు! మీరంటే నాకు చాలా ఇష్టం.",kn:"ಧನ್ಯವಾದ! ನೀವು ನನಗೆ ತುಂಬಾ ಇಷ್ಟ.",ur:"شکریہ! آپ مجھے بہت پسند ہیں۔"},
+kp_3:{de:"Mehr, mehr!",en:"More, more!",hi:"और, और!",ml:"ഇനിയും, ഇനിയും!",ta:"இன்னும், இன்னும்!",te:"ఇంకా, ఇంకా!",kn:"ಇನ್ನೂ, ಇನ್ನೂ!",ur:"اور، اور!"},
+kp_4:{de:"Jetzt hab ich Lust zu lernen!",en:"Now I feel like learning!",hi:"अब मेरा सीखने का मन है!",ml:"ഇപ്പോൾ എനിക്ക് പഠിക്കാൻ തോന്നുന്നു!",ta:"இப்போது கற்க ஆசையாக இருக்கிறது!",te:"ఇప్పుడు నేర్చుకోవాలని ఉంది!",kn:"ಈಗ ಕಲಿಯಲು ಮನಸ್ಸಾಗಿದೆ!",ur:"اب میرا سیکھنے کا دل ہے!"},
+kt_1:{de:"Nicht schlimm! Fehler gehören zum Lernen.",en:"No problem! Mistakes are part of learning.",hi:"कोई बात नहीं! गलतियाँ सीखने का हिस्सा हैं।",ml:"സാരമില്ല! തെറ്റുകൾ പഠനത്തിന്റെ ഭാഗമാണ്.",ta:"பரவாயில்லை! தவறுகள் கற்றலின் ஒரு பகுதி.",te:"పర్వాలేదు! తప్పులు నేర్చుకోవడంలో భాగం.",kn:"ಪರವಾಗಿಲ್ಲ! ತಪ್ಪುಗಳು ಕಲಿಕೆಯ ಭಾಗ.",ur:"کوئی بات نہیں! غلطیاں سیکھنے کا حصہ ہیں۔"},
+kt_2:{de:"Weiter so, du schaffst das!",en:"Keep going, you've got this!",hi:"लगे रहो, आप कर सकते हैं!",ml:"തുടരൂ, നിങ്ങൾക്ക് കഴിയും!",ta:"தொடருங்கள், உங்களால் முடியும்!",te:"కొనసాగించండి, మీరు చేయగలరు!",kn:"ಮುಂದುವರಿಸಿ, ನಿಮ್ಮಿಂದ ಸಾಧ್ಯ!",ur:"لگے رہو، آپ کر سکتے ہیں!"},
+kt_3:{de:"Tief durchatmen. Der Nächste klappt!",en:"Take a deep breath. The next one will work!",hi:"गहरी साँस लें। अगला सही होगा!",ml:"ആഴത്തിൽ ശ്വസിക്കൂ. അടുത്തത് ശരിയാകും!",ta:"ஆழமாக மூச்சு விடுங்கள். அடுத்தது சரியாகும்!",te:"లోతుగా శ్వాస తీసుకోండి. తర్వాతిది సరిగ్గా వస్తుంది!",kn:"ಆಳವಾಗಿ ಉಸಿರಾಡಿ. ಮುಂದಿನದು ಸರಿಯಾಗುತ್ತದೆ!",ur:"گہری سانس لیں۔ اگلا ٹھیک ہوگا!"},
+bd_geheim:{de:"Geheimes Abzeichen",en:"Secret badge",hi:"गुप्त बैज",ml:"രഹസ്യ ബാഡ്ജ്",ta:"ரகசிய பேட்ஜ்",te:"రహస్య బ్యాడ్జ్",kn:"ರಹಸ್ಯ ಬ್ಯಾಡ್ಜ್",ur:"خفیہ بیج"},
 gg_h:{de:"Gegenteile",en:"Opposites",hi:"विलोम",ml:"വിപരീതങ്ങൾ",ta:"எதிர்ச்சொற்கள்",te:"వ్యతిరేక పదాలు",kn:"ವಿರುದ್ಧ ಪದಗಳು",ur:"متضاد الفاظ"},
 gg_k:{de:"groß ↔ klein: Finde das Gegenteil.",en:"big ↔ small: find the opposite.",hi:"बड़ा ↔ छोटा: विलोम ढूँढें।",ml:"വലുത് ↔ ചെറുത്: വിപരീതം കണ്ടെത്തൂ.",ta:"பெரிய ↔ சிறிய: எதிர்ச்சொல்லைக் கண்டுபிடி.",te:"పెద్ద ↔ చిన్న: వ్యతిరేకం కనుగొనండి.",kn:"ದೊಡ್ಡ ↔ ಚಿಕ್ಕ: ವಿರುದ್ಧ ಪದ ಹುಡುಕಿ.",ur:"بڑا ↔ چھوٹا: متضاد تلاش کریں۔"},
 gg_t:{de:"Welches Wort ist das Gegenteil?",en:"Which word is the opposite?",hi:"कौन सा शब्द विलोम है?",ml:"ഏത് വാക്കാണ് വിപരീതം?",ta:"எந்தச் சொல் எதிர்ச்சொல்?",te:"ఏ పదం వ్యతిరేకం?",kn:"ಯಾವ ಪದ ವಿರುದ್ಧ?",ur:"کون سا لفظ متضاد ہے؟"},
@@ -5410,6 +5564,7 @@ try{hdrAva()}catch(e){}
   else if(b==='quiz') quizArena(id);
   else if(b==='dialog'){let sx=id&&/^satz(A1|A2|B1|B2)$/.test(id)?satzSet(id.slice(4)):id==='zahlen'?zahlSet():null;if(sx&&sx.dialog.length<2) sx=null;const o=id&&kursAlle().find(o=>o.x.id===id),hx=id&&!o&&HDLG().find(h=>h.id===id);sx?dialogUeben(sx):hx?dialogUeben(hx):o&&(o.x.dialog||[]).length?dialogUeben(o.x):dialogListe()}
   else if(b==='profil') profil();
+  else if(b==='zuhause') zuhause();
   else if(b==='kurs'){const o=id&&kursAlle().find(o=>o.x.id===id);o?lektion(o.x,o.niv):kurs()}
   else if(b==='setup') welcome(2);
   else if(b==='wege') wege();
