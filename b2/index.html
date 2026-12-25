@@ -6009,7 +6009,7 @@ async function netzSync(){if(!ON()) return;let e=[];try{e=await sbRpc('b2_eingan
  if(!S.onSeen||typeof S.onSeen!=='object') S.onSeen={};let neuP=false,t=0;
  for(const x of e){const k=(x.typ==='anfrage'?'a':'g')+x.von+'|'+x.erstellt;if(S.onSeen[k]) continue;S.onSeen[k]=1;
   if(x.typ==='gruss'&&x.art===7&&ONP().includes(x.von)) continue;
-  if(x.typ==='gruss'&&(x.art===0||x.art===7)&&!ONP().includes(x.von)){S.onp=[...ONP(),x.von];S.onAnf=ONANF().filter(c=>c!==x.von);neuP=true}
+  if(x.typ==='gruss'&&(x.art===0||x.art===7)&&!ONP().includes(x.von)&&(x.art===0||!ONWEG().includes(x.von))){onWegRaus(x.von);S.onp=[...ONP(),x.von];S.onAnf=ONANF().filter(c=>c!==x.von);if(!Array.isArray(S.onHi)) S.onHi=[];if(!S.onHi.includes(x.von)) S.onHi.push(x.von);neuP=true}
   const msg=x.typ==='anfrage'?tx('lp_neu_anfr').replace('{0}',x.name||'?'):x.art===0?tx('lp_angenommen').replace('{0}',x.name||'?'):(x.name||'?')+': '+(GRUSS[x.art]||'');
   setTimeout(()=>{try{toast(`<a href="#partner">${esc(msg)}</a>`)}catch(_){}},1500+t*2800);t++}
  if(neuP){try{ONPA=await sbRpc('b2_partner',{p_codes:ONP()})||ONPA}catch(_){}}
@@ -6026,7 +6026,7 @@ function findenHTML(){const such=!!S.onSuch,P=ONP(),R=(ONSU||[]).filter(p=>!P.in
   ${ONSU==null?'':R.length?`<div class="frlist" style="margin-top:10px">${R.map(p=>{const weg=ONANF().includes(p.code);return `<div class="fr"><span class="frava">${esc(p.ava||'🙂')}</span><div class="frinfo"><b>${esc(p.name)}</b> <span class="small">${esc(p.niveau||'')}</span><div class="small">${p.bereich?esc(t('b_'+p.bereich)):''} · 🔥 ${p.serie|0}</div></div><div class="fract"><button class="mini" data-lpanf="${esc(p.code)}"${weg?' disabled':''}>${weg?'✓ '+tx('lp_gesendet2'):'🤝 '+tx('lp_anfragen')}</button></div></div>`}).join('')}</div>`:`<p class="small" style="margin-top:10px">${tx('lp_keine')}</p>`}</div>`}
 function netzWire(){const neu=()=>partnerSeite(true);
  app.querySelectorAll('[data-lpja],[data-lpnein]').forEach(b=>b.addEventListener('click',()=>{const von=b.dataset.lpja||b.dataset.lpnein,ja=!!b.dataset.lpja;b.disabled=true;
-  sbRpc('b2_anfrage_antwort',{...onAuth(),p_von:von,p_ja:ja}).then(async()=>{ONEIN=(ONEIN||[]).filter(x=>!(x.typ==='anfrage'&&x.von===von));if(ja&&!ONP().includes(von)){S.onp=[...ONP(),von];save();try{ONPA=await sbRpc('b2_partner',{p_codes:ONP()})}catch(_){}}neu()}).catch(()=>{toast(tx('lp_fehler'));b.disabled=false})}));
+  sbRpc('b2_anfrage_antwort',{...onAuth(),p_von:von,p_ja:ja}).then(async()=>{ONEIN=(ONEIN||[]).filter(x=>!(x.typ==='anfrage'&&x.von===von));if(ja&&!ONP().includes(von)){onWegRaus(von);S.onp=[...ONP(),von];if(!Array.isArray(S.onHi)) S.onHi=[];if(!S.onHi.includes(von)) S.onHi.push(von);save();try{ONPA=await sbRpc('b2_partner',{p_codes:ONP()})}catch(_){}}neu()}).catch(()=>{toast(tx('lp_fehler'));b.disabled=false})}));
  app.querySelectorAll('[data-lpcheer]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.lpcheer,row=b.closest('.fr');const alt=app.querySelector('.lpcheer');if(alt){const w=alt.dataset.c;alt.remove();if(w===c) return}
   const d=document.createElement('div');d.className='lpcheer';d.dataset.c=c;d.innerHTML=GRUSS.slice(1,7).map((g,i)=>`<button class="mini" data-art="${i+1}" lang="de">${g}</button>`).join('');row.after(d);
   d.querySelectorAll('[data-art]').forEach(x=>x.addEventListener('click',()=>{d.querySelectorAll('button').forEach(y=>y.disabled=true);sbRpc('b2_gruss_neu',{...onAuth(),p_an:c,p_art:+x.dataset.art}).then(ok=>{toast(ok===false?esc(tx('lp_zuoft')):'✓ '+esc(x.textContent));d.remove()}).catch(()=>{toast(tx('lp_fehler'));d.remove()})}))}));
@@ -6038,6 +6038,7 @@ function netzWire(){const neu=()=>partnerSeite(true);
 const SBURL='https://oidejdohtgtsvihhgnpw.supabase.co',SBKEY='sb_publishable_kw_gmRRlgoSxoGU1iVqPqA_JvLptgWZ';
 const ON=()=>S.on&&typeof S.on==='object'&&/^[A-Z2-9]{6}$/.test(S.on.c||'')&&typeof S.on.g==='string'&&S.on.g.length>=24?S.on:null;
 const ONP=()=>Array.isArray(S.onp)?S.onp.filter(c=>/^[A-Z2-9]{6}$/.test(c)):[];
+const ONWEG=()=>Array.isArray(S.onWeg)?S.onWeg:[];const onWegRaus=c=>{if(ONWEG().includes(c)) S.onWeg=ONWEG().filter(x=>x!==c)};
 let ONT=0,ONDU=null,ONPA=null;
 async function sbRpc(fn,body,ka){const bd=JSON.stringify(body||{});const r=await fetch(SBURL+'/rest/v1/rpc/'+fn,{method:'POST',keepalive:!!ka&&bd.length<60000,headers:{apikey:SBKEY,'Content-Type':'application/json'},body:bd});if(!r.ok) throw new Error(fn+' '+r.status);const x=await r.text();return x?JSON.parse(x):null}
 const onAuth=()=>{const o=ON();return {p_code:o.c,p_geheim:o.g}};
@@ -6049,11 +6050,10 @@ async function onSync(force){if(!ON()) return;if(!force&&Date.now()-ONT<90000) r
  await netzSync();
  const [pa,du]=await Promise.all([ONP().length?sbRpc('b2_partner',{p_codes:ONP()}):[],sbRpc('b2_duelle',onAuth())]);ONPA=pa||[];ONDU=du||[];
  if(!S.onSeen||typeof S.onSeen!=='object') S.onSeen={};const me=ON().c;let neu=0;
- {const add=[...new Set(ONDU.map(d=>d.von===me?d.an:d.von))].filter(c=>c&&c!==me&&!ONP().includes(c));if(add.length){S.onp=[...ONP(),...add];save();try{ONPA=await sbRpc('b2_partner',{p_codes:ONP()})||ONPA}catch(_){}}}
+ {const add=[...new Set(ONDU.map(d=>d.von===me?d.an:d.von))].filter(c=>c&&c!==me&&!ONP().includes(c)&&!ONWEG().includes(c));if(add.length){S.onp=[...ONP(),...add];if(!Array.isArray(S.onHi)) S.onHi=[];add.forEach(c=>{if(!S.onHi.includes(c)) S.onHi.push(c)});save();try{ONPA=await sbRpc('b2_partner',{p_codes:ONP()})||ONPA}catch(_){}}}
  {if(!Array.isArray(S.onHi)) S.onHi=[];ONP().filter(c=>!S.onHi.includes(c)).slice(0,5).forEach(c=>sbRpc('b2_gruss_neu',{...onAuth(),p_an:c,p_art:7}).then(ok=>{if(ok&&!S.onHi.includes(c)){S.onHi.push(c);save()}}).catch(()=>{}))}
  for(const d of ONDU) if(d.an===me&&d.an_r==null&&!S.onSeen[d.id]){S.onSeen[d.id]=1;neu++;if(neu===1) setTimeout(()=>{try{toast(`<a href="#partner">${esc(tx('lp_neu_t').replace('{0}',d.gegner_name||'?'))}</a>`)}catch(e){}},900)}
  for(const k of Object.keys(S.onSeen)) if(/^[ag][A-Z2-9]{6}\|/.test(k)?ONEIN&&!ONEIN.some(x=>(x.typ==='anfrage'?'a':'g')+x.von+'|'+x.erstellt===k):!ONDU.some(d=>d.id===k)) delete S.onSeen[k];
- for(const d of ONDU) if(d.von!==me&&!ONP().includes(d.von)){S.onp=[...ONP(),d.von];}
  save()}
 function lpNoteHTML(){const o=ON();if(!o) return '';const d=(ONDU||[]).filter(x=>x.an===o.c&&x.an_r==null).length,a=(ONEIN||[]).filter(x=>x.typ==='anfrage').length;
  if(!d&&!a) return '';return `<a class="lpnote" href="#partner">${d?'⚔️ '+esc(tx('lp_note_d').replace('{0}',d)):''}${d&&a?' · ':''}${a?'🤝 '+esc(tx('lp_note_a').replace('{0}',a)):''} ›</a>`}
@@ -6064,7 +6064,7 @@ function onDuellFertig(o,r,t){if(!ON()) return;
  if(o.neu) sbRpc('b2_duell_neu',{...onAuth(),p_an:o.neu,p_seed:o.seed,p_r:r,p_t:Math.min(3600,t)}).then(()=>{toast(esc(tx('lp_gesendet').replace('{0}',o.name||'?')));ONT=0}).catch(()=>toast(tx('lp_fehler')));
  else if(o.id) sbRpc('b2_duell_antwort',{...onAuth(),p_id:o.id,p_r:r,p_t:Math.min(3600,t)}).then(()=>{ONT=0;onSync(true).catch(()=>{})}).catch(()=>toast(tx('lp_fehler')))}
 function partnerAdd(code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^[A-Z2-9]{6}$/.test(code)||!ON()) return Promise.resolve(false);if(code===ON().c) return Promise.resolve(false);
- return sbRpc('b2_partner',{p_codes:[code]}).then(l=>{if(!l||!l.length){toast(tx('lp_unbek'));return false}if(!ONP().includes(code)) S.onp=[...ONP(),code];save();toast(esc(tx('lp_hinzu').replace('{0}',l[0].name||code)));ONT=0;return true})}
+ return sbRpc('b2_partner',{p_codes:[code]}).then(l=>{if(!l||!l.length){toast(tx('lp_unbek'));return false}onWegRaus(code);if(!ONP().includes(code)) S.onp=[...ONP(),code];save();toast(esc(tx('lp_hinzu').replace('{0}',l[0].name||code)));ONT=0;return true})}
 function partnerSeite(nurNeu){const o=ON();
  if(!o){app.innerHTML=`<div class="wrap"><h2>🤝 ${tx('lp_h')}</h2><div class="card"><p>${tx('lp_t')}</p><p class="small">${tx('lp_teilt')} <a href="${WEBURL.replace('/b2/','/datenschutz.html#app')}" target="_blank" rel="noopener">Datenschutz</a></p><button class="a" id="lpan">${tx('lp_an')}</button></div>
   <p style="margin-top:12px"><a href="#community">💬 ${tx('cm_h')} ›</a></p></div>`;
@@ -6091,12 +6091,12 @@ function partnerSeite(nurNeu){const o=ON();
  $('#lpcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(me);toast(tx('lp_kopiert'))}catch(e){}});
  const add=()=>{const v=$('#lpin').value;partnerAdd(v).then(ok=>{if(ok) onSync(true).then(()=>partnerSeite()).catch(()=>partnerSeite())}).catch(()=>toast(tx('lp_fehler')))};
  $('#lpaddb').addEventListener('click',add);$('#lpin').addEventListener('keydown',e=>{if(e.key==='Enter') add()});
- app.querySelectorAll('[data-lpweg]').forEach(b=>b.addEventListener('click',()=>{S.onp=ONP().filter(c=>c!==b.dataset.lpweg);ONPA=(ONPA||[]).filter(p=>p.code!==b.dataset.lpweg);save();partnerSeite(true)}));
+ app.querySelectorAll('[data-lpweg]').forEach(b=>b.addEventListener('click',()=>{S.onp=ONP().filter(c=>c!==b.dataset.lpweg);S.onWeg=[...ONWEG().filter(c=>c!==b.dataset.lpweg),b.dataset.lpweg].slice(-100);ONPA=(ONPA||[]).filter(p=>p.code!==b.dataset.lpweg);save();partnerSeite(true)}));
  app.querySelectorAll('[data-lpduell]').forEach(b=>b.addEventListener('click',()=>{const seed=Math.floor(Math.random()*4294967295);qSpiel({modus:'online',seed,online:{neu:b.dataset.lpduell,seed,name:b.dataset.lpname}})}));
  app.querySelectorAll('[data-lpspiel]').forEach(b=>b.addEventListener('click',()=>{const d=D.find(x=>x.id===b.dataset.lpspiel);if(!d) return;qSpiel({modus:'online',seed:+d.seed>>>0,online:{id:d.id,von:d.von,name:String(d.gegner_name||'?').slice(0,30)},duell:{n:String(d.gegner_name||'?').slice(0,30),a:String(d.gegner_ava||'🙂').slice(0,8),r:d.von_r,t:d.von_t}})}));
  try{netzWire()}catch(e){}
- $('#lpaus').addEventListener('click',()=>{if(!confirm(tx('lp_aus_frage'))) return;sbRpc('b2_loeschen',onAuth()).catch(()=>{}).finally(()=>{S.on=null;S.onp=[];S.onHi=[];S.onSeen={};S.onSuch=false;S.onAnf=[];ONPA=null;ONDU=null;ONEIN=null;ONSU=null;save();partnerSeite()})});
- if(!nurNeu&&navigator.onLine) onSync(true).then(()=>{if(CURB==='partner'&&!document.querySelector('input:focus')) partnerSeite(true)}).catch(()=>{if(ONPA==null){ONPA=[];partnerSeite(true)}})}
+ $('#lpaus').addEventListener('click',()=>{if(!confirm(tx('lp_aus_frage'))) return;sbRpc('b2_loeschen',onAuth()).catch(()=>{}).finally(()=>{S.on=null;S.onp=[];S.onHi=[];S.onSeen={};S.onSuch=false;S.onAnf=[];S.onWeg=[];ONPA=null;ONDU=null;ONEIN=null;ONSU=null;save();partnerSeite()})});
+ if(!nurNeu&&navigator.onLine) onSync(true).then(()=>{if(CURB==='partner'&&!document.querySelector('input:focus')&&!app.querySelector('.qtop,.qres')) partnerSeite(true)}).catch(()=>{if(ONPA==null){ONPA=[];partnerSeite(true)}})}
 /* ---------- Online-Sicherung (freiwillig, Supabase, Schlüssel = ID + Geheimnis) ---------- */
 const CLZ='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const CL=()=>S.cloud&&typeof S.cloud==='object'&&/^[A-Z2-9]{6}$/.test(S.cloud.i||'')&&/^[A-Z2-9]{16}$/.test(S.cloud.g||'')?S.cloud:null;
@@ -7550,7 +7550,8 @@ try{hdrAva()}catch(e){}try{VW()}catch(e){}
   try{wcCheck()}catch(e){}try{track('$pageview',{seite:b||'start',teil:id||''});setTimeout(statFrage,1500)}catch(e){}
   window.scrollTo(0,zur&&!id?zur:0);
 }
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const t='#'+g.dataset.go;if(location.hash===t)route();else location.hash=t}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const t='#'+g.dataset.go;if(location.hash===t)route();else location.hash=t;return}
+ const a=e.target.closest('a[href^="#"]');if(a&&!e.defaultPrevented&&!a.target){const h=a.getAttribute('href');if(h.length>1&&h===location.hash){e.preventDefault();route()}}});
 addEventListener('hashchange',route);
 trLaden(S.lang).then(route);
 }
