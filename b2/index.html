@@ -4358,10 +4358,11 @@ try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 {const D={fehler:[],stars:{},badges:{},maxserie:0,scores:{},vok:{},due:{},drafts:{},pruefung:'',days:{},probe:[],richtung:'de',gen:{},freunde:{},tag:{}},typ=v=>v===null?'null':Array.isArray(v)?'arr':typeof v;
  for(const k in D) if(k in S&&typ(S[k])!==typ(D[k])) S[k]=JSON.parse(JSON.stringify(D[k]));
  for(const k of ['vok','due','stars','scores','days','drafts']) for(const j in S[k]) if(S[k][j]==null) delete S[k][j];
- if(!S.prun||typeof S.prun!=='object'||typeof S.prun.mk!=='string') delete S.prun;
+ if(!S.prun||typeof S.prun!=='object'||typeof S.prun.mk!=='string'||!Array.isArray(S.prun.erg)) delete S.prun;
+ if(S.freunde) for(const j in S.freunde){const f=S.freunde[j];if(!f||typeof f!=='object'||typeof f.i!=='string') delete S.freunde[j];else{f.d=String(f.d||'');f.n=String(f.n||'');f.a=String(f.a||'🙂')}}
  if(S.lang&&!['de','en','hi','ml','ta','te','kn','ur'].includes(S.lang)) S.lang='';
  for(const k of ['name','niveau','bereich','zielTyp','ava']) if(S[k]!=null&&typeof S[k]!=='string') delete S[k];
- S.fehler=S.fehler.filter(x=>x&&typeof x==='object');S.probe=S.probe.filter(x=>x&&typeof x==='object');}
+ S.fehler=S.fehler.filter(x=>x&&typeof x==='object');S.probe=S.probe.filter(x=>x&&typeof x==='object');S.probe.forEach(x=>{if(typeof x.m!=='string') x.m=''});S.fehler.forEach(x=>{if(typeof x.go!=='string') x.go='fehler'});}
 zweig();
 S.gen=Object.assign({lesen:[],hoeren:[],grammatik:[]},S.gen||{});S.tr={};S.stars=S.stars||{};S.fehler=S.fehler||[];S.badges=S.badges||{};if(!Object.keys(S.stars).length) Object.entries(S.scores).forEach(([k,v])=>{const n=/^[lhg]/.test(k)?(v>=95?3:v>=80?2:v>=60?1:0):1;if(n) S.stars[k]=n});if(S.ok==null) S.ok=!!(Object.keys(S.vok).length||Object.keys(S.scores).length);
 if(!S.lang){const n=(navigator.language||'de').slice(0,2);S.lang=['de','en','hi','ml','ta','te','kn','ur'].includes(n)?n:(n==='de'?'de':'en')}
@@ -4919,7 +4920,7 @@ function dialogUeben(x){const D=x.dialog,rollen=[...new Set(D.map(l=>l[0]))];let
   const vor=r=>{try{const alt=localStorage.getItem('b2.tempo');if(r) localStorage.setItem('b2.tempo','0.75');speak([D[i]]);if(r) setTimeout(()=>{alt==null?localStorage.removeItem('b2.tempo'):localStorage.setItem('b2.tempo',alt)},400)}catch(e){}};
   $('#dlvor').addEventListener('click',()=>vor(false));$('#dlvorl').addEventListener('click',()=>vor(true));
   const mic=$('#dlmic'),st=$('#dlst');let an=false,final='',inter='',rc=null;
-  const zeigen=()=>{const txt=(final+' '+inter).trim();const e=$('#dlerg');
+  const zeigen=()=>{const txt=(final+' '+inter).trim();const e=$('#dlerg');if(!e||!e.isConnected) return;
    const knoepfe=`<div class="dlbar">${audioURL?`<button class="mini pbtn" type="button" id="dlmeine">▶️ ${tx('dl_meine')}</button>`:''}<button class="mini pbtn" type="button" id="dlvor2">🔊 ${tx('dl_vor')}</button><button class="mini pbtn" type="button" id="dlnoch">🔁 ${tx('dl_nochmal')}</button><button class="a" type="button" id="dlweiter">${t('g_weiter')} ›</button></div>`;
    if(!dlKann()){e.innerHTML=`<div class="dlerg">${knoepfe}</div>`}
    else if(!txt){e.innerHTML=`<div class="dlerg wrong"><p>${tx('dl_nicht')}</p>${knoepfe}</div>`}
