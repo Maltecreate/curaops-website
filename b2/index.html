@@ -5121,7 +5121,6 @@ function z5Wire(){const tb=document.getElementById('z7ton');if(tb) tb.addEventLi
 /* Meine Vokabeln: alle gelernten deutschen Wörter + Wiederholung (oft falsche Wörter kommen öfter) */
 const VW=()=>{if(!S.vw||typeof S.vw!=='object'||Array.isArray(S.vw)) S.vw={};if(!S.vwInit){for(const k of Object.keys(S.vok||{})) if(!Array.isArray(S.vw[k])) S.vw[k]=[0,0,'',''];S.vwInit=1}return S.vw};
 function vMerk(i,ok){try{i=+i;if(!VOKABELN[i]) return;const w=VW();let e=w[i];if(!Array.isArray(e)||e.length<4) e=w[i]=[0,0,heute(),''];e[0]=+e[0]||0;e[1]=+e[1]||0;if(ok) e[1]++;else e[0]++;e[3]=heute()}catch(_){}}
-const mvGo=()=>app.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.go}));
 const mvT=(k,...a)=>tx(k).replace(/\{(\d)\}/g,(m,d)=>a[d]);
 const MVZIELE=[10,25,50,100,200,300,500,750,1000,1500,2000,3000];
 function MVLISTE(){const w=VW(),gs=new Set(),L=[];const ix=new Set([...Object.keys(S.vok||{}),...Object.keys(w)].map(Number));
@@ -5135,14 +5134,14 @@ function meineVokabeln(id){if(id==='wdh'||id==='schwer') return mvRunde(id==='sc
  const L=MVLISTE(),N=L.length,z={sicher:0,lernen:0,schwer:0};L.forEach(x=>z[x.st]++);
  const wo=new Date();wo.setDate(wo.getDate()-6);const w7=heute(wo),neu=L.filter(x=>x.d&&x.d>=w7).length,fae=L.filter(x=>faellig(x.i)).length;
  const ziel=MVZIELE.find(m=>m>N)||0,vor=[...MVZIELE].reverse().find(m=>m<=N)||0;
- if(!N){app.innerHTML=`<div class="wrap"><h2>📚 ${tx('mv_h')}</h2><p class="small">${tx('mv_sub')}</p><div class="card mvleer"><p>${tx('mv_leer')}</p><div class="row"><button class="p" data-go="#wortschatz">🃏 ${tx('mv_start')}</button></div></div></div>`;mvGo();return}
+ if(!N){app.innerHTML=`<div class="wrap"><h2>📚 ${tx('mv_h')}</h2><p class="small">${tx('mv_sub')}</p><div class="card mvleer"><p>${tx('mv_leer')}</p><div class="row"><button class="p" data-go="wortschatz">🃏 ${tx('mv_start')}</button></div></div></div>`;return}
  app.innerHTML=`<div class="wrap"><h2>📚 ${tx('mv_h')}</h2><p class="small">${tx('mv_sub')}</p>
   <div class="card mvstat"><div class="mvkopf"><b class="mvzahl">${N}</b><span>${tx('mv_ges')}${neu?`<br><b class="mvneu">${mvT('mv_woche',neu)}</b>`:''}</span></div>
    <div class="mvbar" aria-hidden="true"><i class="s" style="width:${z.sicher/N*100}%"></i><i class="l" style="width:${z.lernen/N*100}%"></i><i class="f" style="width:${z.schwer/N*100}%"></i></div>
    <div class="mvleg small"><span><i class="mvp s"></i>${tx('mv_sicher')} ${z.sicher}</span><span><i class="mvp l"></i>${tx('mv_lernen')} ${z.lernen}</span><span><i class="mvp f"></i>${tx('mv_schwer')} ${z.schwer}</span></div>
    ${ziel?`<div class="mvziel small"><div class="mvzbar"><i style="width:${Math.round((N-vor)/(ziel-vor)*100)}%"></i></div>🎯 ${mvT('mv_ziel',ziel-N,ziel)}</div>`:''}</div>
   <p class="small">💡 ${tx('mv_info')}</p>
-  <div class="row mvbtns"><button class="p" data-go="#vokabeln-wdh">🔁 ${tx('mv_wdh')}${fae?` · ${mvT('mv_faellig',fae)}`:''}</button>${z.schwer?`<button data-go="#vokabeln-schwer">🔴 ${tx('mv_schwer_ueben')} (${z.schwer})</button>`:''}</div>
+  <div class="row mvbtns"><button class="p" data-go="vokabeln-wdh">🔁 ${tx('mv_wdh')}${fae?` · ${mvT('mv_faellig',fae)}`:''}</button>${z.schwer?`<button data-go="vokabeln-schwer">🔴 ${tx('mv_schwer_ueben')} (${z.schwer})</button>`:''}</div>
   <div class="row kchips">${[['alle',N],['schwer',z.schwer],['lernen',z.lernen],['sicher',z.sicher]].map(([k,n])=>`<button class="${MVF===k?'p':''}" data-mvf="${k}" aria-pressed="${MVF===k}">${tx('mv_'+k)} (${n})</button>`).join('')}</div>
   <input id="mvsuch" class="z5inp" type="search" placeholder="${esc(tx('mv_such'))}" value="${esc(MVQ)}" style="width:100%" autocomplete="off">
   <div id="mvl"></div></div>`;
@@ -5151,7 +5150,7 @@ function meineVokabeln(id){if(id==='wdh'||id==='schwer') return mvRunde(id==='sc
   el.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{try{sayDE(b.dataset.say)}catch(e){}}));
   const m=$('#mvmehr');m&&m.addEventListener('click',()=>{MVN+=60;liste()})};
  app.querySelectorAll('[data-mvf]').forEach(b=>b.addEventListener('click',()=>{MVF=b.dataset.mvf;MVN=40;app.querySelectorAll('[data-mvf]').forEach(c=>{const on=c===b;c.classList.toggle('p',on);c.setAttribute('aria-pressed',on)});liste()}));
- mvGo();$('#mvsuch').addEventListener('input',e=>{MVQ=e.target.value;MVN=40;liste()});liste()}
+ $('#mvsuch').addEventListener('input',e=>{MVQ=e.target.value;MVN=40;liste()});liste()}
 function mvRunde(nurSchwer){const L=MVLISTE();let P=nurSchwer?L.filter(x=>x.st==='schwer'):L;if(!P.length){location.hash='#vokabeln';return}
  const RN=12,W=P.map(x=>[x,mvPrio(x)]).sort((a,b)=>b[1]-a[1]).slice(0,RN).map(a=>a[0].i);
  let Q=mischen(W).map(i=>({i,n:0})),schritt=0,r1=0;const fehl=new Set(),fertig=new Set(),MAX=W.length*3;
@@ -5161,8 +5160,8 @@ function mvRunde(nurSchwer){const L=MVLISTE();let P=nurSchwer?L.filter(x=>x.st==
   const sw=W.filter(i=>fehl.has(i));
   app.innerHTML=`<div class="wrap">${kopf()}<div class="card qres" style="text-align:center"><div style="font-size:42px">${p>=80?'🎉':p>=50?'💪':'🌱'}</div><p><b>${mvT('mv_ende',r1,W.length)}</b></p>${starHTML(sterne(p))}
    ${sw.length?`<div class="qfehl"><h3>${tx('mv_ende_schwer')}</h3>${sw.map(i=>`<div class="z5z"><span class="z5zt"><b lang="de">${esc(VOKABELN[i][1])}</b><span class="small">${esc(String(uebers(i)||''))}</span></span></div>`).join('')}</div>`:''}
-   <div class="row" style="justify-content:center"><button class="p" id="mvneu">🔁 ${tx('mv_runde')}</button><button data-go="#vokabeln">📚 ${tx('mv_zur')}</button></div></div></div>`;
-  mvGo();$('#mvneu').addEventListener('click',()=>mvRunde(nurSchwer&&MVLISTE().some(x=>x.st==='schwer')))};
+   <div class="row" style="justify-content:center"><button class="p" id="mvneu">🔁 ${tx('mv_runde')}</button><button data-go="vokabeln">📚 ${tx('mv_zur')}</button></div></div></div>`;
+  $('#mvneu').addEventListener('click',()=>mvRunde(nurSchwer&&MVLISTE().some(x=>x.st==='schwer')))};
  const zeig=()=>{if(!Q.length||schritt>=MAX) return ende();
   const it=Q[0],i=it.i,rueck=schritt%2===1&&uebers(i),de=VOKABELN[i][1],ui=String(uebers(i)||'');
   const gs=new Set([rueck?de:ui]),kand=mischen(VOKABELN.map((v,k)=>k).filter(k=>k!==i&&VSICHT(k)&&VOKABELN[k][0]===VOKABELN[i][0])),fl=[];
