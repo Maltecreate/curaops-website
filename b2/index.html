@@ -4704,11 +4704,11 @@ function quizArena(id){gInit();const z=QZST();
   <a class="card qmode${sw?'':' aus'}" href="#quiz-schwach" style="--qc:#7a5cff"${sw?'':' aria-disabled="true" tabindex="-1"'}><span class="qic">🎯</span><span class="qmid"><b>${tx('sj_h')}</b><span class="small">${sw?tx('sj_t'):tx('sj_leer')}</span></span><span class="qtag">${sw?tx('sj_n').replace('{0}',sw):''}</span></a></div></div>`;z5Wire()}
 function qSpiel(cfg){const blitz=cfg.modus==='blitz',rnd=QRNG(blitz?Math.floor(Math.random()*1e9):cfg.seed);
  const schw=cfg.modus==='schwach',alle=nivPool(VIDX(),wOk,20),pool=schw?SCHWACH():alle;if(alle.length<8||!pool.length) return quizArena();
- const N=blitz?999:10,t0=Date.now(),ENDE=60;let n=0,r=0,fertig=false;const QF=[];
+ const N=blitz?999:10,t0=Date.now(),ENDE=60;let n=0,r=0,fertig=false;const QF=[],QS=new Set();
  const zeit=()=>Math.round((Date.now()-t0)/1000);
  const top=()=>`<div class="qtop">${blitz?`<b>⏱ <span id="qt">${Math.max(0,ENDE-zeit())}</span> s</b><div class="qbar"><i id="qb" style="width:${Math.max(0,100-zeit()/ENDE*100)}%"></i></div>`:`<b>${n+1}/10</b><div class="qbar"><i style="width:${n*10}%"></i></div><b>⏱ <span id="qt">${zeit()}</span> s</b>`}<b>✅ ${r}</b></div>`;
  clearInterval(tick);tick=setInterval(()=>{const e=document.getElementById('qt');if(!e){clearInterval(tick);return}if(blitz){const rest=Math.max(0,ENDE-zeit());e.textContent=rest;const b=document.getElementById('qb');if(b) b.style.width=(rest/ENDE*100)+'%';if(rest<=0) ende()}else e.textContent=zeit()},250);
- const zeig=()=>{if(fertig) return;const q=qFrage(rnd,pool,alle,schw);
+ const zeig=()=>{if(fertig) return;const qd=q=>QS.has('f'+q.f)||QS.has('d'+q.de);let q=qFrage(rnd,pool,alle,schw);for(let v=0;v<40&&qd(q);v++) q=qFrage(rnd,pool,alle,schw);QS.add('f'+q.f);QS.add('d'+q.de);
   app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p>${top()}${/___/.test(q.f)?AUFG(q.f):q.o[0]==='✅ richtig'?`<p class="aufg"><b>${tx('au_rf')}</b></p>`:''}<p class="small">${q.k}</p><div class="flash qfrage" style="cursor:default"${q.lde?' lang="de"':''}>${q.f}</div><div class="opts col">${q.o.map((o,k)=>`<button data-qo="${k}"${q.ode?' lang="de"':''}>${o}</button>`).join('')}</div></div>`;
   app.querySelectorAll('[data-qo]').forEach(b=>b.addEventListener('click',()=>{if(app.querySelector('.right')||fertig) return;const ok=+b.dataset.qo===q.r;
    app.querySelector(`[data-qo="${q.r}"]`).classList.add('right');if(ok) r++;else{b.classList.add('wrong');QF.push([q.f,q.o[q.r],q.ode]);if(q.idx!=null&&!q.art) try{fehlerAdd('wortschatz',t('m_wortschatz'),VOKABELN[q.idx][1],uebers(q.idx))}catch(e){}}n++;
@@ -5029,7 +5029,7 @@ const HDLG=()=>(typeof HOEREN!=='undefined'?HOEREN:[]).filter(h=>Array.isArray(h
 function hdlgHTML(){if(MEINNIV()<2) return '';const L=HDLG();if(!L.length) return '';
  return `<details class="gmore"><summary>🎧 ${tx('hd_h')} (${L.length})</summary><p class="small">${tx('hd_t')}</p><div class="dllist">${L.map(h=>{const id='dl_'+h.id,sc=S.scores[id];return `<button data-go="dialog-${h.id}"><span>${esc(h.titel)}<br><span class="small">${esc(h.typ||'')}</span></span><span class="small">${sc!=null?(S.stars[id]?starHTML(S.stars[id])+' ':'')+sc+' %':tx('dl_neu')}</span></button>`}).join('')}</div></details>`}
 function satzbau(){const niv=NIV[MEINNIV()];let pool=[];for(let k=MEINNIV();k>=0&&pool.length<5;k--){pool=pool.concat(satzSet(NIV[k]).dialog.map(d=>d[1]).filter(t=>{const n=t.split(' ').length;return n>=3&&n<=9}))}
- const Q=pool.slice(0,5);if(Q.length<2) return quizArena();let n=0,r=0;
+ const Q=[...new Set(pool)].slice(0,5);if(Q.length<2) return quizArena();let n=0,r=0;
  const draw=()=>{if(n>=Q.length){const p=Math.round(r/Q.length*100);stern('sb',sterne(p));punkt(5);
    app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="card qres" style="text-align:center">${KALLE(p>=80?'jubel':'')}<h2>🧩 ${tx('sb_h')}</h2><p class="dlpct">${r} / ${Q.length}</p>${starHTML(sterne(p))}<div class="dlbar"><button class="mini pbtn" type="button" id="sbneu">🔁 ${t('nochmal')}</button><a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
    $('#sbneu').addEventListener('click',satzbau);return}
@@ -5066,8 +5066,8 @@ const Z5ZAHL=['zwölf','eins','zwei','drei','vier','fünf','sechs','sieben','ach
 const z5Uhr=(h,m)=>{const a=Z5ZAHL[h%12],b=Z5ZAHL[(h+1)%12];const s=m===0?(h%12===1?'ein':a)+' Uhr':m===5?'fünf nach '+a:m===10?'zehn nach '+a:m===15?'Viertel nach '+a:m===20?'zwanzig nach '+a:m===25?'fünf vor halb '+b:m===30?'halb '+b:m===35?'fünf nach halb '+b:m===40?'zwanzig vor '+b:m===45?'Viertel vor '+b:m===50?'zehn vor '+b:'fünf vor '+b;return s[0].toUpperCase()+s.slice(1)};
 const z5Svg=(h,m)=>{const wm=m*6,wh=(h%12)*30+m/2,str=(w,l,c,d)=>`<line x1="50" y1="50" x2="${(50+l*Math.sin(w*Math.PI/180)).toFixed(1)}" y2="${(50-l*Math.cos(w*Math.PI/180)).toFixed(1)}" stroke="${c}" stroke-width="${d}" stroke-linecap="round"/>`;
  return `<svg class="z5uhr" viewBox="0 0 100 100" role="img" aria-label="${h}:${String(m).padStart(2,'0')}"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#1b2470" stroke-width="4"/>${Array.from({length:12},(_,k)=>{const w=k*30*Math.PI/180;return `<text x="${(50+36*Math.sin(w)).toFixed(1)}" y="${(50-36*Math.cos(w)+4).toFixed(1)}" text-anchor="middle" font-size="10" fill="#1b2470" font-family="sans-serif">${k||12}</text>`}).join('')}${str(wh,22,'#1b2470',5)}${str(wm,34,'#e5484d',3)}<circle cx="50" cy="50" r="3.5" fill="#1b2470"/></svg>`};
-function uhrSpiel(){const N=8;let n=0,r=0;const MIN=[0,5,10,15,20,25,30,35,40,45,50,55];
- const zeig=()=>{if(n>=N) return spEnde('spu','🕒 '+tx('z5_uh_h'),r,N,uhrSpiel);const h=1+Math.floor(Math.random()*12),m=MIN[Math.floor(Math.random()*12)],ok=z5Uhr(h,m);
+function uhrSpiel(){const N=8;let n=0,r=0;const schon=new Set();const MIN=[0,5,10,15,20,25,30,35,40,45,50,55];
+ const zeig=()=>{if(n>=N) return spEnde('spu','🕒 '+tx('z5_uh_h'),r,N,uhrSpiel);let h,m;for(let v=0;v<60;v++){h=1+Math.floor(Math.random()*12);m=MIN[Math.floor(Math.random()*12)];if(!schon.has(h+':'+m)) break}schon.add(h+':'+m);const ok=z5Uhr(h,m);
   const kand=[z5Uhr(h%12+1,m),z5Uhr((h+10)%12+1,m),z5Uhr(h,(m+30)%60),z5Uhr(h,60-m===60?0:60-m),z5Uhr(h,(m+15)%60),z5Uhr(h%12+1,(m+30)%60)];
   const o=mischen([ok,...mischen([...new Set(kand)].filter(s=>s!==ok)).slice(0,3)]);let fertig=false;
   app.innerHTML=`<div class="wrap">${z5Kopf('🕒','z5_uh_h',n,N,'z5_uh_t')}<div style="text-align:center">${z5Svg(h,m)}</div><div class="opts col" lang="de">${o.map((s,k)=>`<button data-uh="${k}">${esc(s)}</button>`).join('')}</div><div id="z5fb"></div></div>`;
@@ -5233,7 +5233,7 @@ const Z6E=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','n
 const z6U100=n=>n<20?Z6E[n]:(n%10?(n%10===1?'ein':Z6E[n%10])+'und':'')+Z6Z[Math.floor(n/10)];
 const zahlWort=n=>{if(!n) return 'null';const th=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return (th?(th===1?'ein':z6U100(th))+'tausend':'')+(h?(h===1?'ein':Z6E[h])+'hundert':'')+(r?z6U100(r):'')};
 function zahlDiktat(){const N=8;let n=0,r=0;const niv=MEINNIV(),max=[100,1000,10000,10000][Math.max(0,Math.min(3,niv))]||1000;
- const Q=Array.from({length:N},(_,k)=>{const m=k<3?Math.min(100,max):max;return 1+Math.floor(Math.random()*(m-1))});
+ const Q=[];for(let k=0;k<N;k++){const m=k<3?Math.min(100,max):max;let z;for(let v=0;v<60;v++){z=1+Math.floor(Math.random()*(m-1));if(!Q.includes(z)) break}Q.push(z)}
  const zeig=()=>{if(n>=N) return spEnde('spzd','🔢 '+tx('z6_zd_h'),r,N,zahlDiktat);const z=Q[n],w=zahlWort(z);let fertig=false;
   app.innerHTML=`<div class="wrap">${z5Kopf('🔢','z6_zd_h',n,N,'z6_zd_t')}<div class="row" style="justify-content:center;margin:14px 0"><button class="p sbig" type="button" id="zdplay">🔊 ${tx('sh_nochmal')}</button></div>
    <form id="z5f" class="row" autocomplete="off"><input id="z5in" class="z5inp" inputmode="numeric" pattern="[0-9]*" style="flex:1;min-width:0;font-size:1.4rem;text-align:center" aria-label="${tx('z6_zd_h')}"><button class="p">✓</button></form><div id="z5fb"></div></div>`;
@@ -5243,14 +5243,14 @@ function zahlDiktat(){const N=8;let n=0,r=0;const niv=MEINNIV(),max=[100,1000,10
  zeig()}
 const Z6TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],Z6MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const ordWort=n=>n===1?'erste':n===3?'dritte':n===7?'siebte':n===8?'achte':n<20?Z6E[n]+'te':z6U100(n)+'ste';
-function kalSpiel(){const N=8;let n=0,r=0;
+function kalSpiel(){const N=8;let n=0,r=0;const schon=new Set();
  const neu=()=>{const typ=Math.floor(Math.random()*4),z=a=>a[Math.floor(Math.random()*a.length)];
   if(typ===0){const i=Math.floor(Math.random()*7);return {f:tx('z6_ka_nach').replace('{0}',Z6TAGE[i]),ok:Z6TAGE[(i+1)%7],pool:Z6TAGE,say:Z6TAGE[(i+1)%7]}}
   if(typ===1){const i=Math.floor(Math.random()*12);return {f:tx('z6_ka_vor').replace('{0}',Z6MON[i]),ok:Z6MON[(i+11)%12],pool:Z6MON,say:Z6MON[(i+11)%12]}}
   const d=1+Math.floor(Math.random()*28),m=Math.floor(Math.random()*12),ok=`der ${ordWort(d)} ${Z6MON[m]}`;
   const falsch=[`der ${ordWort(d===28?27:d+1)} ${Z6MON[m]}`,`der ${ordWort(d)} ${Z6MON[(m+1)%12]}`,`der ${ordWort(d===1?2:d-1)} ${Z6MON[(m+11)%12]}`,`der ${ordWort(d)} ${Z6MON[(m+11)%12]}`];
   return {f:`${d}.${m+1}.`,ok,pool:[ok,...falsch],say:ok,big:1}};
- const zeig=()=>{if(n>=N) return spEnde('spka','📅 '+tx('z6_ka_h'),r,N,kalSpiel);const q=neu(),o=mischen([q.ok,...mischen([...new Set(q.pool)].filter(x=>x!==q.ok)).slice(0,3)]);let fertig=false;
+ const zeig=()=>{if(n>=N) return spEnde('spka','📅 '+tx('z6_ka_h'),r,N,kalSpiel);let q=neu();for(let v=0;v<60&&schon.has(q.f);v++) q=neu();schon.add(q.f);const o=mischen([q.ok,...mischen([...new Set(q.pool)].filter(x=>x!==q.ok)).slice(0,3)]);let fertig=false;
   app.innerHTML=`<div class="wrap">${z5Kopf('📅','z6_ka_h',n,N,'z6_ka_t')}<div class="flash" style="cursor:default"${q.big?' lang="de"':''}>${esc(q.f)}</div><div class="opts col" lang="de">${o.map((s,k)=>`<button data-ka="${k}">${esc(s)}</button>`).join('')}</div></div>`;
   app.querySelectorAll('[data-ka]').forEach(b=>b.addEventListener('click',()=>{if(fertig) return;fertig=true;const k=o.indexOf(q.ok),g=+b.dataset.ka===k;app.querySelector(`[data-ka="${k}"]`).classList.add('right');if(g) r++;else b.classList.add('wrong');try{ton(g?'ok':'bad')}catch(e){}try{sayDE(q.say)}catch(e){}setTimeout(()=>{n++;zeig()},g?900:1700)}))};
  zeig()}
@@ -5276,7 +5276,7 @@ const z6Teilen=()=>{const L=[...Z5M().filter(i=>VOKABELN[i]).map(i=>VOKABELN[i][
 function spEnde(key,titel,r,n,neu){const p=Math.round(r/Math.max(1,n)*100);stern(key,sterne(p));punkt(5);try{z5Bonus(key)}catch(e){}
  app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="card qres" style="text-align:center">${KALLE(p>=80?'jubel':'')}<h2>${titel}</h2><p class="dlpct">${r} / ${n}</p>${starHTML(sterne(p))}<div class="dlbar"><button class="mini pbtn" type="button" id="spneu">🔁 ${t('nochmal')}</button><a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
  $('#spneu').addEventListener('click',neu)}
-const spPool=()=>nivPool(VIDX(),wOk,20);
+const spPool=()=>{const g=new Set();return nivPool(VIDX(),wOk,20).filter(i=>{const d=String(VOKABELN[i][1]).replace(/\(.*?\)/g,'').trim().toLowerCase();if(g.has(d)) return false;g.add(d);return true})};
 const spDe=i=>String(VOKABELN[i][1]).replace(/\(.*?\)/g,'').trim();
 function hoerSpiel(){const P=mischen(spPool()).filter(i=>spDe(i).length<=40),N=Math.min(8,P.length);if(N<4) return quizArena();let n=0,r=0;
  const zeig=()=>{if(n>=N) return spEnde('sph','🎧 '+tx('sh_h'),r,N,hoerSpiel);const i=P[n],satz=k=>/[.?!…]$/.test(spDe(k))||spDe(k).split(/\s+/).length>3,gleich=P.filter(k=>k!==i&&spDe(k)!==spDe(i)&&satz(k)===satz(i)),rest=P.filter(k=>k!==i&&spDe(k)!==spDe(i)&&satz(k)!==satz(i)),o=mischen([i,...mischen(gleich).concat(mischen(rest)).slice(0,3)]);
@@ -5340,7 +5340,7 @@ function artikelBlitz(){const P=mischen(NOMEN().filter(([v,i])=>wOk(i)).length>=
  clearInterval(tick);tick=setInterval(()=>{const e=document.getElementById('qt');if(!e){clearInterval(tick);return}const z=zeit();e.textContent=z;const b=document.getElementById('qb');if(b) b.style.width=(z/ENDE*100)+'%';if(z<=0) ende()},250);
  zeig()}
 function diktatSpiel(){const niv=NIV[MEINNIV()];let L=[];for(let k=MEINNIV();k>=0&&L.length<5;k--) L=L.concat(satzSet(NIV[k]).dialog.map(d=>d[1]).filter(t=>t.split(' ').length<=8));
- const Q=L.slice(0,5);if(Q.length<2) return quizArena();let n=0,sum=0;
+ const Q=[...new Set(L)].slice(0,5);if(Q.length<2) return quizArena();let n=0,sum=0;
  const zeig=()=>{if(n>=Q.length) return spEnde('spd','✍️ '+tx('dk_h'),Math.round(sum/100),Q.length,diktatSpiel);const soll=Q[n];
   app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><h2>✍️ ${tx('dk_h')} · ${n+1}/${Q.length}</h2><p class="small">${tx('dk_t')}</p>
    <div class="row" style="justify-content:center;margin:12px 0"><button class="p sbig" type="button" id="dkplay">🔊 ${tx('sh_nochmal')}</button><button class="mini pbtn" type="button" id="dklang">🐢 0,75×</button></div>
@@ -7022,7 +7022,7 @@ function wortschatz(){
   wortschatzKarten(tabs,wire);
 }
 const mischen=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const NOMEN=()=>VOKABELN.map((v,i)=>[v,i]).filter(([v,i])=>VSICHT(i)&&/^(der|die|das) [A-ZÄÖÜ][^ ]*$/.test(v[1])&&!v[1].includes('/')&&!v[1].includes(',')&&!v[1].includes('('));
+const NOMEN=()=>{const g=new Set();return VOKABELN.map((v,i)=>[v,i]).filter(([v,i])=>VSICHT(i)&&/^(der|die|das) [A-ZÄÖÜ][^ ]*$/.test(v[1])&&!v[1].includes('/')&&!v[1].includes(',')&&!v[1].includes('(')).filter(([v,i])=>!g.has(v[1])&&g.add(v[1]))};
 function artikelQuiz(tabs,wire){
   let n=0,r=0,q=mischen(NOMEN()).slice(0,10);
   const draw=()=>{
