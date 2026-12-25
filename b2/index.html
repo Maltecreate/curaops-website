@@ -397,7 +397,7 @@ button.qmode{width:100%;text-align:left;font:inherit;cursor:pointer}
  <a href="#ueben" data-t="ueben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><span data-l="nav_ueben">Üben</span></a>
  <a href="#partner" data-t="partner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.8.2 4.6 2 5 4.9"/></svg><span data-x="nav_partner">Partner</span></a>
 </nav>
-<main id="app"><div class="wrap"><p>Lädt …</p></div></main>
+<main id="app"><div class="wrap lade"><style>.lade{text-align:center;padding:48px 16px}.lade i{display:block;width:44px;height:44px;margin:0 auto 16px;border-radius:50%;border:4px solid rgba(127,127,127,.25);border-top-color:#f7931e;animation:ladedreh .9s linear infinite}.lade .lt{opacity:0;animation:ladezeig .4s 4s forwards}@keyframes ladedreh{to{transform:rotate(360deg)}}@keyframes ladezeig{to{opacity:1}}@media (prefers-reduced-motion:reduce){.lade i{animation-duration:3s}}</style><i aria-hidden="true"></i><p><b>Lädt … · Loading …</b></p><p class="small lt">Der erste Start kann bei langsamem Internet etwas dauern. Danach öffnet sich die App sofort, auch offline.<br>The first start can take a moment on slow internet. After that the app opens instantly, even offline.</p></div></main>
 <footer><div class="wrap small"><span data-l="footer">Eigene Übungen, kein offizielles Goethe-Material. Fortschritt nur auf diesem Gerät.</span> · <a href="/impressum.html" style="color:inherit">Impressum</a> · <a href="/datenschutz.html#app" style="color:inherit">Datenschutz</a></div></footer>
 
 <script>
@@ -4383,7 +4383,8 @@ try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 zweig();
 S.gen=Object.assign({lesen:[],hoeren:[],grammatik:[]},S.gen||{});S.tr={};S.stars=S.stars||{};S.fehler=S.fehler||[];S.badges=S.badges||{};if(!Object.keys(S.stars).length) Object.entries(S.scores).forEach(([k,v])=>{const n=/^[lhg]/.test(k)?(v>=95?3:v>=80?2:v>=60?1:0):1;if(n) S.stars[k]=n});if(S.ok==null) S.ok=!!(Object.keys(S.vok).length||Object.keys(S.scores).length);
 if(!S.lang){const n=(navigator.language||'de').slice(0,2);S.lang=['de','en','hi','ml','ta','te','kn','ur'].includes(n)?n:(n==='de'?'de':'en')}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{clPlan()}catch(e){}};
+let SPERRE=0;/* nach Wiederherstellen/Zurücksetzen bis zum Neuladen nichts mehr speichern */
+const save=()=>{if(SPERRE) return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{clPlan()}catch(e){}};
 /* ---------- Sprachen ---------- */
 const LANGS=[['de','Deutsch'],['en','English'],['hi','हिंदी'],['ml','മലയാളം'],['ta','தமிழ்'],['te','తెలుగు'],['kn','ಕನ್ನಡ'],['ur','اردو']];
 const TR_STATIC={};
@@ -5794,7 +5795,7 @@ function einstellungen(){
   app.querySelectorAll('[data-ber]').forEach(b=>b.addEventListener('click',()=>{S.bereich=b.dataset.ber;save();einstellungen()}));
   app.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{S.niveau=b.dataset.n;save();einstellungen()}));
   $('#sdate').addEventListener('change',e=>{S.pruefung=e.target.value;save()});
-  $('#reset').addEventListener('click',()=>{if(!confirm(t('set_sicher'))) return;const keep={lang:S.lang,ok:true,ziel:S.ziel,pruefung:S.pruefung,niveau:S.niveau,minuten:S.minuten,zielTyp:S.zielTyp,bereich:S.bereich};localStorage.setItem(KEY,JSON.stringify(keep));location.hash='start';location.reload()});
+  $('#reset').addEventListener('click',()=>{if(!confirm(t('set_sicher'))) return;const keep={lang:S.lang,ok:true,ziel:S.ziel,pruefung:S.pruefung,niveau:S.niveau,minuten:S.minuten,zielTyp:S.zielTyp,bereich:S.bereich};SPERRE=1;localStorage.setItem(KEY,JSON.stringify(keep));location.hash='start';location.reload()});
 }
 function ueben(){
   const m=[['lesen',t('m_lesen'),t('min',65),pct(LESEN),LESEN.length],['hoeren',t('m_hoeren'),t('min',40),pct(HOEREN),HOEREN.length],['schreiben',t('m_schreiben'),t('min',75),schreibPct(),SCHREIBEN.length],['sprechen',t('m_sprechen'),t('min',15),sprechPct(),SPRECHEN.length+ROLLEN.length]];
@@ -5952,7 +5953,7 @@ function teilText(){const s=profilStats();const zt={z1:'Ausbildung',z2:'Arbeit m
 function sicherung(){const c=Object.assign({},S);delete c.tr;return JSON.stringify({app:'b2-startklar',v:1,datum:heute(),S:c})}
 function sicherungLaden(txt){let o;try{o=JSON.parse(txt.trim())}catch(e){try{o=JSON.parse(decodeURIComponent(escape(atob(txt.trim()))))}catch(e2){o=null}}
  if(!o||o.app!=='b2-startklar'||!o.S||typeof o.S!=='object'){alert(t('pr_ladefehler'));return}
- if(!confirm(t('pr_sicher'))) return;localStorage.setItem(KEY,JSON.stringify(o.S));toast(t('pr_ladeok'));setTimeout(()=>{location.hash='profil';location.reload()},600)}
+ if(!confirm(t('pr_sicher'))) return;SPERRE=1;localStorage.setItem(KEY,JSON.stringify(o.S));toast(t('pr_ladeok'));setTimeout(()=>{location.hash='profil';location.reload()},600)}
 function profil(){const s=profilStats();const zt={z1:'o_z1',z2:'o_z2',z3:'o_z3',z4:'o_z4'}[S.zielTyp];
  const tage=[];const d=new Date();d.setDate(d.getDate()-27);for(let i=0;i<28;i++){const k=heute(d);tage.push([k,S.days[k]||0]);d.setDate(d.getDate()+1)}
  const box=(v,l)=>`<div class="pst"><b>${v}</b><span class="small">${l}</span></div>`;
@@ -6028,7 +6029,7 @@ const SBURL='https://oidejdohtgtsvihhgnpw.supabase.co',SBKEY='sb_publishable_kw_
 const ON=()=>S.on&&typeof S.on==='object'&&/^[A-Z2-9]{6}$/.test(S.on.c||'')&&typeof S.on.g==='string'&&S.on.g.length>=24?S.on:null;
 const ONP=()=>Array.isArray(S.onp)?S.onp.filter(c=>/^[A-Z2-9]{6}$/.test(c)):[];
 let ONT=0,ONDU=null,ONPA=null;
-async function sbRpc(fn,body){const r=await fetch(SBURL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SBKEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});if(!r.ok) throw new Error(fn+' '+r.status);const x=await r.text();return x?JSON.parse(x):null}
+async function sbRpc(fn,body,ka){const bd=JSON.stringify(body||{});const r=await fetch(SBURL+'/rest/v1/rpc/'+fn,{method:'POST',keepalive:!!ka&&bd.length<60000,headers:{apikey:SBKEY,'Content-Type':'application/json'},body:bd});if(!r.ok) throw new Error(fn+' '+r.status);const x=await r.text();return x?JSON.parse(x):null}
 const onAuth=()=>{const o=ON();return {p_code:o.c,p_geheim:o.g}};
 function onDaten(){const s=profilStats();gInit();return {n:(S.name||'').slice(0,30),a:S.ava||'🙂',v:S.niveau||'',b:S.bereich||'',s:s.serie|0,st:s.sterne|0,x:S.xp|0,wx:S.wx.x|0,wk:String(S.wx.w||''),w:s.woerter|0}}
 async function onAn(){const a=new Uint8Array(24);crypto.getRandomValues(a);const g=Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');
@@ -6094,8 +6095,8 @@ function clParse(k){const x=String(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'')
 function clDaten(){const c=Object.assign({},S);delete c.tr;return {app:'b2-startklar',v:1,datum:heute(),S:c}}
 let CLT=null,CLL=0;
 function clPlan(){if(!CL()||CLT) return;CLT=setTimeout(()=>{CLT=null;clHoch().catch(()=>{})},20000)}
-async function clHoch(){const c=CL();if(!c||!navigator.onLine) return false;CLL=Date.now();
- const ok=await sbRpc('b2_sicher_speichern',{p_id:c.i,p_geheim:c.g,p_daten:clDaten()});if(ok===false){S.cloud=null;localStorage.setItem(KEY,JSON.stringify(S));return false}
+async function clHoch(ka){const c=CL();if(SPERRE||!c||!navigator.onLine) return false;CLL=Date.now();
+ const ok=await sbRpc('b2_sicher_speichern',{p_id:c.i,p_geheim:c.g,p_daten:clDaten()},ka);if(SPERRE) return false;if(ok===false){S.cloud=null;localStorage.setItem(KEY,JSON.stringify(S));return false}
  S.cloud.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}return true}
 async function clAn(){const a=new Uint8Array(16);crypto.getRandomValues(a);const g=Array.from(a,b=>CLZ[b%32]).join('');
  const i=await sbRpc('b2_sicher_neu',{p_geheim:g});if(!/^[A-Z2-9]{6}$/.test(i||'')) throw new Error('id');S.cloud={i,g,t:0};save();await clHoch();try{track('sicherung_an')}catch(e){}}
@@ -6117,10 +6118,10 @@ function sicherSeite(){const c=CL();
   sbRpc('b2_sicher_laden',{p_id:k.i,p_geheim:k.g}).then(d=>{if(!d){toast(tx('cl_falsch'));return}
    if(d.app!=='b2-startklar'||!d.S||typeof d.S!=='object'){toast(tx('cl_falsch'));return}
    if(S.ok&&!confirm(t('pr_sicher'))) return;const n=Object.assign({},d.S,{cloud:{i:k.i,g:k.g,t:Date.now()}});
-   localStorage.setItem(KEY,JSON.stringify(n));toast(t('pr_ladeok'));setTimeout(()=>{location.hash='start';location.reload()},600)}).catch(()=>toast(tx('lp_fehler')))};
+   SPERRE=1;localStorage.setItem(KEY,JSON.stringify(n));toast(t('pr_ladeok'));setTimeout(()=>{location.hash='start';location.reload()},600)}).catch(()=>toast(tx('lp_fehler')))};
  $('#clhol').addEventListener('click',hol);$('#clin').addEventListener('keydown',e=>{if(e.key==='Enter') hol()});
  const au=$('#claus');au&&au.addEventListener('click',()=>{if(!confirm(tx('cl_aus_frage'))) return;const c=CL();sbRpc('b2_sicher_loeschen',{p_id:c.i,p_geheim:c.g}).catch(()=>{}).finally(()=>{S.cloud=null;save();sicherSeite()})})}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&CL()&&Date.now()-CLL>15000){try{clHoch().catch(()=>{})}catch(e){}}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&CL()&&Date.now()-CLL>15000){try{clHoch(1).catch(()=>{})}catch(e){}}});
 /* ---------- Rangliste + Bestenliste der Woche (Supabase, nur mit „sichtbar“) ---------- */
 let RLW=null,RLV=null,RLE=false;
 function rangliste(nurNeu){const o=ON(),w=WOCHE(),vw=WOCHE(new Date(Date.now()-7*864e5));gInit();
