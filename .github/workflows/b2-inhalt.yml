@@ -1,0 +1,24 @@
+name: B2-Inhaltscheck
+
+on:
+  pull_request:
+    paths:
+      - 'b2/index.html'
+      - '.github/scripts/b2-inhaltscheck*'
+  push:
+    branches: [main]
+    paths:
+      - 'b2/index.html'
+      - '.github/scripts/b2-inhaltscheck*'
+  workflow_dispatch:
+
+jobs:
+  inhalt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Übungsinhalte prüfen
+        run: node .github/scripts/b2-inhaltscheck.js
