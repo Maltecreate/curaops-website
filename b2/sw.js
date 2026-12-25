@@ -1,5 +1,5 @@
 /* B2 Startklar – Offline-Speicher. Bei jeder App-Änderung VERSION erhöhen. */
-const VERSION = 'b2-v105';
+const VERSION = 'b2-v106';
 // Dauerhafter Speicher für Dateien, die sich (fast) nie ändern: Schriften, Symbole,
 // Audio, Sprachdateien. Wird bei Versionswechsel NICHT gelöscht.
 const RT = 'b2-dauer-1';
