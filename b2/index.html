@@ -337,6 +337,14 @@ a.card.kzcard{display:flex;flex-direction:row;margin-bottom:12px;align-items:cen
 button.qmode{width:100%;text-align:left;font:inherit;cursor:pointer}
 .z5lbl{display:block;font-weight:700;color:#b26b00;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
 .z5neu{display:inline-block;font-size:.65rem;padding:1px 6px;border-radius:8px;background:#e5484d;color:#fff;vertical-align:middle;margin-left:4px}
+.mvstat{margin:12px 0}.mvkopf{display:flex;align-items:center;gap:14px}.mvzahl{font-size:46px;line-height:1;color:var(--c,#2e9e5b)}.mvneu{color:var(--c,#2e9e5b)}
+.mvbar{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:14px 0 8px;background:rgba(127,127,160,.18)}.mvbar i{display:block;height:100%}
+.mvbar .s,.mvp.s{background:#2e9e5b}.mvbar .l,.mvp.l{background:#e8b10e}.mvbar .f,.mvp.f{background:#e0533d}
+.mvleg{display:flex;flex-wrap:wrap;gap:6px 14px}.mvleg span{display:inline-flex;align-items:center;gap:6px}.mvp{display:inline-block;width:10px;height:10px;border-radius:50%}
+.mvziel{margin-top:12px}.mvzbar{height:6px;border-radius:99px;background:rgba(127,127,160,.18);margin-bottom:6px;overflow:hidden}.mvzbar i{display:block;height:100%;background:var(--c,#2e9e5b)}
+.mvbtns{flex-wrap:wrap;gap:8px;margin:12px 0}.mvdots{display:inline-flex;gap:3px;flex:none}.mvdots i{width:7px;height:16px;border-radius:3px;background:rgba(127,127,160,.25)}
+.mvdots.sicher i.an{background:#2e9e5b}.mvdots.lernen i.an{background:#e8b10e}.mvdots.schwer i.an{background:#e0533d}.mvdots.schwer i:first-child{outline:2px solid #e0533d55}
+.mvx{flex:none;font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(224,83,61,.14);color:#c8412c}:root:not([data-theme=light]) .mvx{color:#ff9b8a}
 .z5z{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(127,127,127,.2)}
 .z5zt{flex:1;min-width:0;display:flex;flex-direction:column}.z5zt b{overflow-wrap:anywhere}
 .z5stern{font-size:1.1rem}
@@ -4667,6 +4675,7 @@ function qSpiel(cfg){const blitz=cfg.modus==='blitz',rnd=QRNG(blitz?Math.floor(M
   app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p>${top()}${/___/.test(q.f)?AUFG(q.f):q.o[0]==='✅ richtig'?`<p class="aufg"><b>${tx('au_rf')}</b></p>`:''}<p class="small">${q.k}</p><div class="flash qfrage" style="cursor:default"${q.lde?' lang="de"':''}>${q.f}</div><div class="opts col">${q.o.map((o,k)=>`<button data-qo="${k}"${q.ode?' lang="de"':''}>${o}</button>`).join('')}</div></div>`;
   app.querySelectorAll('[data-qo]').forEach(b=>b.addEventListener('click',()=>{if(app.querySelector('.right')||fertig) return;const ok=+b.dataset.qo===q.r;
    app.querySelector(`[data-qo="${q.r}"]`).classList.add('right');if(ok) r++;else{b.classList.add('wrong');QF.push([q.f,q.o[q.r],q.ode]);if(q.idx!=null&&!q.art) try{fehlerAdd('wortschatz',t('m_wortschatz'),VOKABELN[q.idx][1],uebers(q.idx))}catch(e){}}n++;
+   if(q.idx!=null&&!q.art){vMerk(q.idx,ok);if(S.vok[q.idx]==null&&ok) S.vok[q.idx]=0;save()}
    if(schw&&q.idx!=null){S.vok[q.idx]=ok?Math.min(4,(+S.vok[q.idx]||0)+1):0;save()}
    if(!ok||q.art) try{sayDE(q.de)}catch(e){}
    setTimeout(()=>{if(n>=N) ende();else zeig()},ok?(blitz?350:650):1300)}))};
@@ -4876,7 +4885,7 @@ function monHTML(){const mo=monInit(),n=Math.min(monTage(),mo.ziel);let mn='';tr
  return `<div class="gmon"><h4>🌙 ${tx('mc_h').replace('{0}',esc(mn))}${mo.done?' ✅':''}</h4><div class="small">${tx('mc_t').replace('{0}',mo.ziel).replace('{1}',mo.tage||mo.ziel)}</div><div class="bar"><i style="width:${Math.round(n/mo.ziel*100)}%"></i></div><div class="small"><b>${n} / ${mo.ziel}</b></div></div>`}
 function wdtIdx(){const p=nivPool(VIDX(),wOk,20);if(!p.length) return null;return p[QSEED('wdt'+heute())%p.length]}
 function wdtHTML(){const i=wdtIdx();if(i==null) return '';const v=VOKABELN[i],ok=S.wdt&&S.wdt.d===heute();
- setTimeout(()=>{const h=document.getElementById('wdtsag');h&&h.addEventListener('click',()=>{try{sayDE(v[1])}catch(e){}});const b=document.getElementById('wdtok');b&&b.addEventListener('click',()=>{if(S.wdt&&S.wdt.d===heute()) return;S.wdt={d:heute(),n:((S.wdt&&S.wdt.n)||0)+1};S.vok[i]=Math.max(S.vok[i]||0,1);S.xp+=10;if(S.wx) S.wx.x+=10;save();try{xpFlug(10);ton('ok')}catch(e){}b.outerHTML=`<p class="small">✅ ${tx('wdt_done')}</p>`;try{badgeCheck()}catch(e){}})},0);
+ setTimeout(()=>{const h=document.getElementById('wdtsag');h&&h.addEventListener('click',()=>{try{sayDE(v[1])}catch(e){}});const b=document.getElementById('wdtok');b&&b.addEventListener('click',()=>{if(S.wdt&&S.wdt.d===heute()) return;S.wdt={d:heute(),n:((S.wdt&&S.wdt.n)||0)+1};vMerk(i,1);S.vok[i]=Math.max(S.vok[i]||0,1);S.xp+=10;if(S.wx) S.wx.x+=10;save();try{xpFlug(10);ton('ok')}catch(e){}b.outerHTML=`<p class="small">✅ ${tx('wdt_done')}</p>`;try{badgeCheck()}catch(e){}})},0);
  return `<div class="gwdt"><h4>📖 ${tx('wdt_h')}</h4><div class="wd"><b lang="de">${esc(v[1])}</b><button class="mini pbtn" type="button" id="wdtsag" aria-label="🔊">🔊</button></div><div class="small">${esc(uebers(i))} · ${esc(v[0])}</div>${ok?`<p class="small">✅ ${tx('wdt_done')}</p>`:`<button class="a" type="button" id="wdtok" style="margin-top:8px">${tx('wdt_ok')}</button>`}</div>`}
 const SCHWACH=()=>VIDX().filter(i=>S.vok[i]!=null&&(+S.vok[i]||0)<=1);
 
@@ -5072,6 +5081,69 @@ const z5Arena=()=>{const g=Z5SDT(),fertig=S.z5sdt===heute();
   <button type="button" class="card qmode z5zuf" id="z5zuf" style="--qc:#2f6fec"><span class="qic">🎲</span><span class="qmid"><b>${tx('z5_zuf')}</b><span class="small">${tx('z5_zuf_t')}</span></span><span class="qtag">›</span></button>`};
 const z5Karten=()=>[['raten','🔡','z5_ra_h','z5_ra_k','spr','#e5484d'],['uhr','🕒','z5_uh_h','z5_uh_k','spu','#0ea5a4'],['sprint','⌨️','z5_sp_h','z5_sp_k','spt','#f5a524'],['sortier','🗂️','z5_so_h','z5_so_k','spk','#2fbf71'],['konj','🔁','z5_ko_h','z5_ko_k','spv','#7c5cff']].map(([id,ic,h,k,st,c])=>`<a class="card qmode" href="#quiz-${id}" style="--qc:${c}"><span class="qic">${ic}</span><span class="qmid"><b>${tx(h)}</b><span class="small">${tx(k)}${id==='sprint'&&S.z5spB?' · 🏆 '+S.z5spB:''}</span></span><span class="qtag">${S.stars[st]?starHTML(S.stars[st]):'›'}</span></a>`).join('');
 function z5Wire(){const tb=document.getElementById('z7ton');if(tb) tb.addEventListener('click',()=>{const an=!TONAN();try{an?localStorage.removeItem('b2.ton'):localStorage.setItem('b2.ton','aus')}catch(e){}tb.textContent=an?'🔔 '+tx('pl_ton_an'):'🔕 '+tx('pl_ton_aus');toast(tb.textContent)});const b=document.getElementById('z5zuf');if(b) b.addEventListener('click',()=>{const g=Z5SPIELE[Math.floor(Math.random()*Z5SPIELE.length)];location.hash='#quiz-'+g[0]})}
+/* Meine Vokabeln: alle gelernten deutschen Wörter + Wiederholung (oft falsche Wörter kommen öfter) */
+const VW=()=>{if(!S.vw||typeof S.vw!=='object'||Array.isArray(S.vw)) S.vw={};if(!S.vwInit){for(const k of Object.keys(S.vok||{})) if(!Array.isArray(S.vw[k])) S.vw[k]=[0,0,'',''];S.vwInit=1}return S.vw};
+function vMerk(i,ok){try{i=+i;if(!VOKABELN[i]) return;const w=VW();let e=w[i];if(!Array.isArray(e)||e.length<4) e=w[i]=[0,0,heute(),''];e[0]=+e[0]||0;e[1]=+e[1]||0;if(ok) e[1]++;else e[0]++;e[3]=heute()}catch(_){}}
+const mvGo=()=>app.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.go}));
+const mvT=(k,...a)=>tx(k).replace(/\{(\d)\}/g,(m,d)=>a[d]);
+const MVZIELE=[10,25,50,100,200,300,500,750,1000,1500,2000,3000];
+function MVLISTE(){const w=VW(),gs=new Set(),L=[];const ix=new Set([...Object.keys(S.vok||{}),...Object.keys(w)].map(Number));
+ for(const i of ix){if(!VOKABELN[i]||(i in VSPLIT)) continue;if(S.vok[i]==null&&!w[i]) continue;const de=VOKABELN[i][1];if(gs.has(de)) continue;gs.add(de);
+  const e=Array.isArray(w[i])?w[i]:[0,0,'',''],box=Math.min(4,+S.vok[i]||0),f=+e[0]||0,r=+e[1]||0;
+  const st=f>0&&(box<=1||f>=r)?'schwer':box>=3?'sicher':'lernen';L.push({i,box,f,r,d:e[2]||'',st})}
+ return L.sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.i-a.i)}
+const mvPrio=x=>(faellig(x.i)?3:0)+Math.min(x.f,6)*1.2-Math.min(x.r,10)*.25+(4-x.box)*.6+(x.st==='schwer'?2:0)+Math.random();
+let MVF='alle',MVQ='',MVN=40;
+function meineVokabeln(id){if(id==='wdh'||id==='schwer') return mvRunde(id==='schwer');
+ const L=MVLISTE(),N=L.length,z={sicher:0,lernen:0,schwer:0};L.forEach(x=>z[x.st]++);
+ const wo=new Date();wo.setDate(wo.getDate()-6);const w7=heute(wo),neu=L.filter(x=>x.d&&x.d>=w7).length,fae=L.filter(x=>faellig(x.i)).length;
+ const ziel=MVZIELE.find(m=>m>N)||0,vor=[...MVZIELE].reverse().find(m=>m<=N)||0;
+ if(!N){app.innerHTML=`<div class="wrap"><h2>📚 ${tx('mv_h')}</h2><p class="small">${tx('mv_sub')}</p><div class="card mvleer"><p>${tx('mv_leer')}</p><div class="row"><button class="p" data-go="#wortschatz">🃏 ${tx('mv_start')}</button></div></div></div>`;mvGo();return}
+ app.innerHTML=`<div class="wrap"><h2>📚 ${tx('mv_h')}</h2><p class="small">${tx('mv_sub')}</p>
+  <div class="card mvstat"><div class="mvkopf"><b class="mvzahl">${N}</b><span>${tx('mv_ges')}${neu?`<br><b class="mvneu">${mvT('mv_woche',neu)}</b>`:''}</span></div>
+   <div class="mvbar" aria-hidden="true"><i class="s" style="width:${z.sicher/N*100}%"></i><i class="l" style="width:${z.lernen/N*100}%"></i><i class="f" style="width:${z.schwer/N*100}%"></i></div>
+   <div class="mvleg small"><span><i class="mvp s"></i>${tx('mv_sicher')} ${z.sicher}</span><span><i class="mvp l"></i>${tx('mv_lernen')} ${z.lernen}</span><span><i class="mvp f"></i>${tx('mv_schwer')} ${z.schwer}</span></div>
+   ${ziel?`<div class="mvziel small"><div class="mvzbar"><i style="width:${Math.round((N-vor)/(ziel-vor)*100)}%"></i></div>🎯 ${mvT('mv_ziel',ziel-N,ziel)}</div>`:''}</div>
+  <p class="small">💡 ${tx('mv_info')}</p>
+  <div class="row mvbtns"><button class="p" data-go="#vokabeln-wdh">🔁 ${tx('mv_wdh')}${fae?` · ${mvT('mv_faellig',fae)}`:''}</button>${z.schwer?`<button data-go="#vokabeln-schwer">🔴 ${tx('mv_schwer_ueben')} (${z.schwer})</button>`:''}</div>
+  <div class="row kchips">${[['alle',N],['schwer',z.schwer],['lernen',z.lernen],['sicher',z.sicher]].map(([k,n])=>`<button class="${MVF===k?'p':''}" data-mvf="${k}" aria-pressed="${MVF===k}">${tx('mv_'+k)} (${n})</button>`).join('')}</div>
+  <input id="mvsuch" class="z5inp" type="search" placeholder="${esc(tx('mv_such'))}" value="${esc(MVQ)}" style="width:100%" autocomplete="off">
+  <div id="mvl"></div></div>`;
+ const liste=()=>{const q=MVQ.trim().toLowerCase();const R=L.filter(x=>(MVF==='alle'||x.st===MVF)&&(!q||VOKABELN[x.i][1].toLowerCase().includes(q)||String(uebers(x.i)||'').toLowerCase().includes(q)));
+  const el=$('#mvl');el.innerHTML=R.slice(0,MVN).map(x=>`<div class="z5z mvz"><span class="mvdots ${x.st}" title="${tx('mv_'+x.st)}">${[1,2,3,4].map(k=>`<i class="${x.box>=k?'an':''}"></i>`).join('')}</span><span class="z5zt"><b lang="de">${esc(VOKABELN[x.i][1])}</b><span class="small">${esc(String(uebers(x.i)||''))}</span></span>${x.f?`<span class="mvx">${mvT('mv_xf',x.f)}</span>`:''}<button type="button" class="mini" data-say="${esc(VOKABELN[x.i][1])}" aria-label="🔊">🔊</button></div>`).join('')+(R.length>MVN?`<div class="row"><button class="mini pbtn" id="mvmehr">${tx('mv_mehr')} (${R.length-MVN})</button></div>`:'')+(!R.length?`<p class="small">${MVF==='schwer'&&!q?tx('mv_keine_schwer'):tx('z5_nix')}</p>`:'');
+  el.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{try{sayDE(b.dataset.say)}catch(e){}}));
+  const m=$('#mvmehr');m&&m.addEventListener('click',()=>{MVN+=60;liste()})};
+ app.querySelectorAll('[data-mvf]').forEach(b=>b.addEventListener('click',()=>{MVF=b.dataset.mvf;MVN=40;app.querySelectorAll('[data-mvf]').forEach(c=>{const on=c===b;c.classList.toggle('p',on);c.setAttribute('aria-pressed',on)});liste()}));
+ mvGo();$('#mvsuch').addEventListener('input',e=>{MVQ=e.target.value;MVN=40;liste()});liste()}
+function mvRunde(nurSchwer){const L=MVLISTE();let P=nurSchwer?L.filter(x=>x.st==='schwer'):L;if(!P.length){location.hash='#vokabeln';return}
+ const RN=12,W=P.map(x=>[x,mvPrio(x)]).sort((a,b)=>b[1]-a[1]).slice(0,RN).map(a=>a[0].i);
+ let Q=mischen(W).map(i=>({i,n:0})),schritt=0,r1=0;const fehl=new Set(),fertig=new Set(),MAX=W.length*3;
+ const stufeD=k=>{const d=new Date();d.setDate(d.getDate()+STUFEN[k]);return heute(d)};
+ const kopf=()=>`<p><a href="#vokabeln">${t('zurueck')}</a></p><h2>${nurSchwer?'🔴 '+tx('mv_schwer_ueben'):'🔁 '+tx('mv_wdh')}</h2><div class="steps" aria-hidden="true">${W.map(i=>`<i class="${fertig.has(i)?'done':''}"></i>`).join('')}</div>`;
+ const ende=()=>{punkt(5);save();const p=Math.round(r1/W.length*100);try{if(p>=80) ton('feier')}catch(e){}
+  const sw=W.filter(i=>fehl.has(i));
+  app.innerHTML=`<div class="wrap">${kopf()}<div class="card qres" style="text-align:center"><div style="font-size:42px">${p>=80?'🎉':p>=50?'💪':'🌱'}</div><p><b>${mvT('mv_ende',r1,W.length)}</b></p>${starHTML(sterne(p))}
+   ${sw.length?`<div class="qfehl"><h3>${tx('mv_ende_schwer')}</h3>${sw.map(i=>`<div class="z5z"><span class="z5zt"><b lang="de">${esc(VOKABELN[i][1])}</b><span class="small">${esc(String(uebers(i)||''))}</span></span></div>`).join('')}</div>`:''}
+   <div class="row" style="justify-content:center"><button class="p" id="mvneu">🔁 ${tx('mv_runde')}</button><button data-go="#vokabeln">📚 ${tx('mv_zur')}</button></div></div></div>`;
+  mvGo();$('#mvneu').addEventListener('click',()=>mvRunde(nurSchwer&&MVLISTE().some(x=>x.st==='schwer')))};
+ const zeig=()=>{if(!Q.length||schritt>=MAX) return ende();
+  const it=Q[0],i=it.i,rueck=schritt%2===1&&uebers(i),de=VOKABELN[i][1],ui=String(uebers(i)||'');
+  const gs=new Set([rueck?de:ui]),kand=mischen(VOKABELN.map((v,k)=>k).filter(k=>k!==i&&VSICHT(k)&&VOKABELN[k][0]===VOKABELN[i][0])),fl=[];
+  for(const k of kand.concat(mischen(VIDX()))){if(k===i||!VOKABELN[k]) continue;const u=rueck?VOKABELN[k][1]:String(uebers(k)||'');if(!u||gs.has(u)) continue;if(rueck&&String(uebers(k)||'')===ui) continue;gs.add(u);fl.push(k);if(fl.length>=3) break}
+  const opts=mischen([i,...fl]);
+  app.innerHTML=`<div class="wrap">${kopf()}<p class="aufg"><b>${tx(rueck?'mv_a2':'mv_a1')}</b></p>
+   <div class="flash" style="cursor:default"${rueck?'':' lang="de"'}>${esc(rueck?ui:de)}<small>${esc(t('k_'+VOKABELN[i][0]))}${it.n?' · 🔁':''}</small></div>
+   <div class="opts col">${opts.map(k=>`<button data-mo="${k}"${rueck?' lang="de"':''}>${esc(rueck?VOKABELN[k][1]:String(uebers(k)||''))}</button>`).join('')}</div><div id="fb" class="row"></div></div>`;
+  if(!rueck) try{sayDE(de)}catch(e){}
+  app.querySelectorAll('[data-mo]').forEach(b=>b.addEventListener('click',()=>{if(app.querySelector('.right')) return;
+   const ok=+b.dataset.mo===i;app.querySelector(`[data-mo="${i}"]`).classList.add('right');if(!ok) b.classList.add('wrong');
+   try{ton(ok?'ok':'bad')}catch(e){}
+   if(ok){if(!fehl.has(i)){r1++;vMerk(i,1);const s=Math.min(4,(+S.vok[i]||0)+1);S.vok[i]=s;S.due[i]=stufeD(s)}punkt();fertig.add(i);Q.shift()}
+   else{vMerk(i,0);fehl.add(i);S.vok[i]=0;S.due[i]=heute();try{fehlerAdd('wortschatz',t('m_wortschatz'),de,ui)}catch(e){}Q.shift();it.n++;Q.splice(Math.min(Q.length,2+Math.floor(Math.random()*2)),0,it)}
+   save();schritt++;if(rueck||!ok) try{sayDE(de)}catch(e){}
+   $('#fb').innerHTML=`<b>${ok?t('g_richtig'):t('g_falsch')}</b>${ok?'':` <span class="small">${esc(de)} = ${esc(ui)} · ${tx('mv_nochmal')}</span>`}<button class="p" id="nx">${t('g_weiter')}</button>`;
+   $('#nx').addEventListener('click',zeig);$('#nx').focus()}))};
+ zeig()}
 /* Wörterbuch + Merkliste + eigene Wörter */
 const Z5M=()=>{if(!Array.isArray(S.merk)) S.merk=[];return S.merk};
 const Z5E=()=>{if(!Array.isArray(S.eigen)) S.eigen=[];return S.eigen};
@@ -5177,7 +5249,7 @@ function hoerSpiel(){const P=mischen(spPool()).filter(i=>spDe(i).length<=40),N=M
    <div class="opts col" lang="de">${o.map(k=>`<button data-sh="${k}">${esc(spDe(k))}</button>`).join('')}</div></div>`;
   const spiel=()=>{try{sayDE(spDe(i))}catch(e){}};$('#shplay').addEventListener('click',spiel);setTimeout(spiel,250);let fertig=false;
   app.querySelectorAll('[data-sh]').forEach(b=>b.addEventListener('click',()=>{if(fertig) return;fertig=true;const ok=+b.dataset.sh===i;app.querySelector(`[data-sh="${i}"]`).classList.add('right');if(ok) r++;else b.classList.add('wrong');
-   try{ton(ok?'ok':'bad')}catch(e){}if(ok) S.vok[i]=Math.min(4,(S.vok[i]||0)+1);save();setTimeout(()=>{n++;zeig()},ok?800:1600)}))};
+   try{ton(ok?'ok':'bad')}catch(e){}vMerk(i,ok);if(ok) S.vok[i]=Math.min(4,(S.vok[i]||0)+1);save();setTimeout(()=>{n++;zeig()},ok?800:1600)}))};
  zeig()}
 function memorySpiel(){const P=mischen(spPool()).filter(i=>spDe(i).length<=24&&!/[\/,…]/.test(spDe(i))&&String(uebers(i)||'').length<=24&&!/[\/,]/.test(String(uebers(i)||'')));const W=[];const de=new Set(),tr=new Set();
  for(const i of P){const a=spDe(i),b=String(uebers(i));if(de.has(a)||tr.has(b)||a===b) continue;de.add(a);tr.add(b);W.push(i);if(W.length>=6) break}
@@ -5186,7 +5258,7 @@ function memorySpiel(){const P=mischen(spPool()).filter(i=>spDe(i).length<=24&&!
    <div class="memgrid">${K.map((k,x)=>`<button type="button" class="memk${weg.has(k.i)?' weg':''}${wahl===x?' sel':''}" data-mk="${x}"${weg.has(k.i)?' disabled':''}${k.s==='d'?' lang="de"':''}>${esc(k.s==='d'?spDe(k.i):String(uebers(k.i)))}</button>`).join('')}</div></div>`;
   app.querySelectorAll('[data-mk]').forEach(b=>b.addEventListener('click',()=>{const x=+b.dataset.mk;if(wahl===null){wahl=x;if(K[x].s==='d'){try{sayDE(spDe(K[x].i))}catch(e){}}return zeig()}
    if(wahl===x){wahl=null;return zeig()}const a=K[wahl],c=K[x];if(a.s===c.s){wahl=x;return zeig()}
-   if(a.i===c.i){weg.add(a.i);try{ton('ok')}catch(e){}S.vok[a.i]=Math.min(4,(S.vok[a.i]||0)+1);save()}else{fehler++;try{ton('bad')}catch(e){}}wahl=null;
+   if(a.i===c.i){weg.add(a.i);vMerk(a.i,1);try{ton('ok')}catch(e){}S.vok[a.i]=Math.min(4,(S.vok[a.i]||0)+1);save()}else{fehler++;try{ton('bad')}catch(e){}}wahl=null;
    if(weg.size>=W.length) return setTimeout(()=>spEnde('spm','🃏 '+tx('sm_h'),Math.max(0,W.length-Math.ceil(fehler/2)),W.length,memorySpiel),500);zeig()}))};
  zeig()}
 function salatSpiel(){const P=mischen(spPool()).map(i=>{const m=String(VOKABELN[i][1]).match(/^(der|die|das) ([A-ZÄÖÜ][a-zäöüß]{3,9})$/);return m?{i,art:m[1],w:m[2]}:null}).filter(Boolean),N=Math.min(5,P.length);if(N<2) return salatArena();let n=0,r=0;
@@ -5686,7 +5758,7 @@ function einstellungen(){
 }
 function ueben(){
   const m=[['lesen',t('m_lesen'),t('min',65),pct(LESEN),LESEN.length],['hoeren',t('m_hoeren'),t('min',40),pct(HOEREN),HOEREN.length],['schreiben',t('m_schreiben'),t('min',75),schreibPct(),SCHREIBEN.length],['sprechen',t('m_sprechen'),t('min',15),sprechPct(),SPRECHEN.length+ROLLEN.length]];
-  const ut=[['🎮','#quiz',tx('qa_h')],['🃏','#wortschatz',t('m_wortschatz'),vokPct()+' %'],['✍️','#grammatik',t('m_grammatik'),gramPct()+' %'],['🎯','#fehler-training',tx('ft_h')],['🗣️','#dialog',tx('dl_h')],['📖','#woerterbuch',tx('z5_wb_h')]];
+  const ut=[['🎮','#quiz',tx('qa_h')],['🃏','#wortschatz',t('m_wortschatz'),vokPct()+' %'],['📚','#vokabeln',tx('mv_h'),(()=>{try{return MVLISTE().length+''}catch(e){return ''}})()],['✍️','#grammatik',t('m_grammatik'),gramPct()+' %'],['🎯','#fehler-training',tx('ft_h')],['🗣️','#dialog',tx('dl_h')],['📖','#woerterbuch',tx('z5_wb_h')]];
   app.innerHTML=`<div class="wrap"><h2>${t('nav_ueben')}</h2>
    <div class="utiles">${ut.map(x=>`<a class="utile" href="${x[1]}"><span class="ui">${x[0]}</span><b>${esc(x[2])}</b>${x[3]?`<small>${x[3]}</small>`:''}</a>`).join('')}</div>
    <h3 style="margin-top:22px">📝 ${t('m_probe')}</h3><p class="small">${t('ueben_t')}</p>
@@ -6221,6 +6293,32 @@ z5_bonus:{de:"50 XP Bonus",en:"50 XP bonus",hi:"50 XP बोनस",ml:"50 XP �
 z5_zuf:{de:"Zufallsspiel",en:"Random game",hi:"कोई भी खेल",ml:"ഏതെങ്കിലും കളി",ta:"சீரற்ற விளையாட்டு",te:"యాదృచ్ఛిక ఆట",kn:"ಯಾದೃಚ್ಛಿಕ ಆಟ",ur:"کوئی بھی کھیل"},
 z5_zuf_t:{de:"Lass dich überraschen",en:"Let yourself be surprised",hi:"सरप्राइज़ के लिए तैयार रहो",ml:"ഒരു സർപ്രൈസ് കാത്തിരിക്കൂ",ta:"ஆச்சரியத்திற்குத் தயாராகுங்கள்",te:"ఆశ్చర్యానికి సిద్ధంగా ఉండండి",kn:"ಅಚ್ಚರಿಗೆ ಸಿದ್ಧರಾಗಿ",ur:"سرپرائز کے لیے تیار رہیں"},
 z5_neu:{de:"NEU",en:"NEW",hi:"नया",ml:"പുതിയത്",ta:"புதிது",te:"కొత్తది",kn:"ಹೊಸದು",ur:"نیا"},
+mv_h:{"de": "Meine Vokabeln", "en": "My vocabulary", "hi": "मेरी शब्दावली", "ml": "എന്റെ പദാവലി", "ta": "என் சொற்களஞ்சியம்", "te": "నా పదజాలం", "kn": "ನನ್ನ ಶಬ್ದಕೋಶ", "ur": "میرا ذخیرۂ الفاظ"},
+mv_sub:{"de": "Alle deutschen Wörter, die du schon gelernt hast.", "en": "All the German words you have already learned.", "hi": "वे सभी जर्मन शब्द जो आप सीख चुके हैं।", "ml": "നിങ്ങൾ ഇതിനകം പഠിച്ച എല്ലാ ജർമ്മൻ വാക്കുകളും.", "ta": "நீங்கள் ஏற்கனவே கற்ற அனைத்து ஜெர்மன் சொற்களும்.", "te": "మీరు ఇప్పటికే నేర్చుకున్న అన్ని జర్మన్ పదాలు.", "kn": "ನೀವು ಈಗಾಗಲೇ ಕಲಿತ ಎಲ್ಲಾ ಜರ್ಮನ್ ಪದಗಳು.", "ur": "وہ تمام جرمن الفاظ جو آپ سیکھ چکے ہیں۔"},
+mv_info:{"de": "Jedes Wort, das du übst, kommt hierher. Beim Wiederholen kommen Wörter, die du oft falsch hast, öfter dran.", "en": "Every word you practise lands here. When you review, words you often get wrong come up more often.", "hi": "आप जो भी शब्द अभ्यास करते हैं, वह यहाँ आता है। दोहराते समय जो शब्द अक्सर गलत होते हैं, वे ज़्यादा बार आते हैं।", "ml": "നിങ്ങൾ പരിശീലിക്കുന്ന ഓരോ വാക്കും ഇവിടെ വരും. ആവർത്തിക്കുമ്പോൾ പലപ്പോഴും തെറ്റുന്ന വാക്കുകൾ കൂടുതൽ തവണ വരും.", "ta": "நீங்கள் பயிற்சி செய்யும் ஒவ்வொரு சொல்லும் இங்கே வரும். மீண்டும் பயிற்சி செய்யும்போது அடிக்கடி தவறும் சொற்கள் அதிகமாக வரும்.", "te": "మీరు సాధన చేసే ప్రతి పదం ఇక్కడికి వస్తుంది. పునరావృతం చేసేటప్పుడు తరచూ తప్పు అయ్యే పదాలు ఎక్కువసార్లు వస్తాయి.", "kn": "ನೀವು ಅಭ್ಯಾಸ ಮಾಡುವ ಪ್ರತಿಯೊಂದು ಪದ ಇಲ್ಲಿಗೆ ಬರುತ್ತದೆ. ಪುನರಾವರ್ತಿಸುವಾಗ ಆಗಾಗ ತಪ್ಪಾಗುವ ಪದಗಳು ಹೆಚ್ಚು ಬಾರಿ ಬರುತ್ತವೆ.", "ur": "آپ جو بھی لفظ مشق کرتے ہیں وہ یہاں آ جاتا ہے۔ دہراتے وقت وہ الفاظ زیادہ آتے ہیں جو اکثر غلط ہوتے ہیں۔"},
+mv_ges:{"de": "deutsche Wörter gesammelt", "en": "German words collected", "hi": "जर्मन शब्द इकट्ठे किए", "ml": "ജർമ്മൻ വാക്കുകൾ ശേഖരിച്ചു", "ta": "ஜெர்மன் சொற்கள் சேகரிக்கப்பட்டன", "te": "జర్మన్ పదాలు సేకరించారు", "kn": "ಜರ್ಮನ್ ಪದಗಳು ಸಂಗ್ರಹಿಸಲಾಗಿದೆ", "ur": "جرمن الفاظ جمع ہوئے"},
+mv_woche:{"de": "+{0} diese Woche", "en": "+{0} this week", "hi": "इस हफ़्ते +{0}", "ml": "ഈ ആഴ്ച +{0}", "ta": "இந்த வாரம் +{0}", "te": "ఈ వారం +{0}", "kn": "ಈ ವಾರ +{0}", "ur": "اس ہفتے +{0}"},
+mv_ziel:{"de": "Noch {0} bis {1} Wörter", "en": "{0} more to reach {1} words", "hi": "{1} शब्दों तक {0} और", "ml": "{1} വാക്കുകളിലെത്താൻ ഇനി {0}", "ta": "{1} சொற்களை அடைய இன்னும் {0}", "te": "{1} పదాలకు ఇంకా {0}", "kn": "{1} ಪದಗಳಿಗೆ ಇನ್ನೂ {0}", "ur": "{1} الفاظ تک ابھی {0} باقی"},
+mv_sicher:{"de": "Sicher", "en": "Mastered", "hi": "पक्के", "ml": "ഉറപ്പായവ", "ta": "உறுதியானவை", "te": "నేర్చుకున్నవి", "kn": "ಖಚಿತ", "ur": "پکے"},
+mv_lernen:{"de": "Am Lernen", "en": "Learning", "hi": "सीख रहे हैं", "ml": "പഠിക്കുന്നവ", "ta": "கற்றுக்கொண்டிருப்பவை", "te": "నేర్చుకుంటున్నవి", "kn": "ಕಲಿಯುತ್ತಿರುವವು", "ur": "سیکھ رہے ہیں"},
+mv_schwer:{"de": "Schwierig", "en": "Tricky", "hi": "मुश्किल", "ml": "ബുദ്ധിമുട്ടുള്ളവ", "ta": "கடினமானவை", "te": "కష్టమైనవి", "kn": "ಕಷ್ಟದವು", "ur": "مشکل"},
+mv_alle:{"de": "Alle", "en": "All", "hi": "सभी", "ml": "എല്ലാം", "ta": "அனைத்தும்", "te": "అన్నీ", "kn": "ಎಲ್ಲಾ", "ur": "سب"},
+mv_wdh:{"de": "Jetzt wiederholen", "en": "Review now", "hi": "अभी दोहराएँ", "ml": "ഇപ്പോൾ ആവർത്തിക്കുക", "ta": "இப்போது மீண்டும் பயிற்சி", "te": "ఇప్పుడు పునరావృతం చేయండి", "kn": "ಈಗ ಪುನರಾವರ್ತಿಸಿ", "ur": "ابھی دہرائیں"},
+mv_faellig:{"de": "{0} fällig", "en": "{0} due", "hi": "{0} बाकी", "ml": "{0} ബാക്കി", "ta": "{0} நிலுவையில்", "te": "{0} పెండింగ్", "kn": "{0} ಬಾಕಿ", "ur": "{0} باقی"},
+mv_schwer_ueben:{"de": "Schwierige Wörter üben", "en": "Practise tricky words", "hi": "मुश्किल शब्दों का अभ्यास", "ml": "ബുദ്ധിമുട്ടുള്ള വാക്കുകൾ പരിശീലിക്കുക", "ta": "கடினமான சொற்களைப் பயிற்சி செய்", "te": "కష్టమైన పదాలు సాధన చేయండి", "kn": "ಕಷ್ಟದ ಪದಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ", "ur": "مشکل الفاظ کی مشق"},
+mv_leer:{"de": "Noch keine Wörter. Lern ein paar Wortkarten, dann landen sie automatisch hier.", "en": "No words yet. Learn a few flashcards and they will show up here automatically.", "hi": "अभी कोई शब्द नहीं। कुछ वर्ड कार्ड सीखें, वे अपने आप यहाँ आ जाएँगे।", "ml": "ഇതുവരെ വാക്കുകളില്ല. കുറച്ച് വേഡ് കാർഡുകൾ പഠിക്കൂ, അവ തനിയെ ഇവിടെ വരും.", "ta": "இன்னும் சொற்கள் இல்லை. சில சொல் அட்டைகளைக் கற்றுக்கொள்ளுங்கள், அவை தானாக இங்கே வரும்.", "te": "ఇంకా పదాలు లేవు. కొన్ని వర్డ్ కార్డులు నేర్చుకోండి, అవి ఆటోమేటిక్‌గా ఇక్కడికి వస్తాయి.", "kn": "ಇನ್ನೂ ಪದಗಳಿಲ್ಲ. ಕೆಲವು ಪದ ಕಾರ್ಡ್‌ಗಳನ್ನು ಕಲಿಯಿರಿ, ಅವು ತಾನಾಗಿ ಇಲ್ಲಿಗೆ ಬರುತ್ತವೆ.", "ur": "ابھی کوئی لفظ نہیں۔ کچھ ورڈ کارڈز سیکھیں، وہ خود بخود یہاں آ جائیں گے۔"},
+mv_start:{"de": "Wortkarten starten", "en": "Start flashcards", "hi": "वर्ड कार्ड शुरू करें", "ml": "വേഡ് കാർഡുകൾ തുടങ്ങുക", "ta": "சொல் அட்டைகளைத் தொடங்கு", "te": "వర్డ్ కార్డులు ప్రారంభించండి", "kn": "ಪದ ಕಾರ್ಡ್‌ಗಳನ್ನು ಪ್ರಾರಂಭಿಸಿ", "ur": "ورڈ کارڈز شروع کریں"},
+mv_such:{"de": "Suchen …", "en": "Search …", "hi": "खोजें …", "ml": "തിരയുക …", "ta": "தேடு …", "te": "వెతకండి …", "kn": "ಹುಡುಕಿ …", "ur": "تلاش کریں …"},
+mv_mehr:{"de": "Mehr zeigen", "en": "Show more", "hi": "और दिखाएँ", "ml": "കൂടുതൽ കാണിക്കുക", "ta": "மேலும் காட்டு", "te": "మరిన్ని చూపించు", "kn": "ಇನ್ನಷ್ಟು ತೋರಿಸಿ", "ur": "مزید دکھائیں"},
+mv_a1:{"de": "Was bedeutet das deutsche Wort?", "en": "What does the German word mean?", "hi": "इस जर्मन शब्द का क्या मतलब है?", "ml": "ഈ ജർമ്മൻ വാക്കിന്റെ അർത്ഥം എന്താണ്?", "ta": "இந்த ஜெர்மன் சொல்லின் பொருள் என்ன?", "te": "ఈ జర్మన్ పదానికి అర్థం ఏమిటి?", "kn": "ಈ ಜರ್ಮನ್ ಪದದ ಅರ್ಥವೇನು?", "ur": "اس جرمن لفظ کا کیا مطلب ہے؟"},
+mv_a2:{"de": "Welches deutsche Wort passt?", "en": "Which German word fits?", "hi": "कौन सा जर्मन शब्द सही है?", "ml": "ഏത് ജർമ്മൻ വാക്കാണ് ശരി?", "ta": "எந்த ஜெர்மன் சொல் பொருந்தும்?", "te": "ఏ జర్మన్ పదం సరిపోతుంది?", "kn": "ಯಾವ ಜರ್ಮನ್ ಪದ ಸರಿಹೊಂದುತ್ತದೆ?", "ur": "کون سا جرمن لفظ درست ہے؟"},
+mv_nochmal:{"de": "Kommt gleich nochmal dran.", "en": "This one comes up again shortly.", "hi": "यह जल्द फिर आएगा।", "ml": "ഇത് ഉടൻ വീണ്ടും വരും.", "ta": "இது விரைவில் மீண்டும் வரும்.", "te": "ఇది త్వరలో మళ్లీ వస్తుంది.", "kn": "ಇದು ಸ್ವಲ್ಪದರಲ್ಲೇ ಮತ್ತೆ ಬರುತ್ತದೆ.", "ur": "یہ جلد دوبارہ آئے گا۔"},
+mv_ende:{"de": "Beim ersten Versuch richtig: {0} von {1}", "en": "Right on the first try: {0} of {1}", "hi": "पहली बार में सही: {1} में से {0}", "ml": "ആദ്യ ശ്രമത്തിൽ ശരി: {1}-ൽ {0}", "ta": "முதல் முயற்சியில் சரி: {1}-இல் {0}", "te": "మొదటి ప్రయత్నంలో సరైనవి: {1}లో {0}", "kn": "ಮೊದಲ ಪ್ರಯತ್ನದಲ್ಲೇ ಸರಿ: {1}ರಲ್ಲಿ {0}", "ur": "پہلی کوشش میں درست: {1} میں سے {0}"},
+mv_ende_schwer:{"de": "Diese üben wir bald wieder:", "en": "We will practise these again soon:", "hi": "इन्हें हम जल्द फिर दोहराएँगे:", "ml": "ഇവ ഉടൻ വീണ്ടും പരിശീലിക്കും:", "ta": "இவற்றை விரைவில் மீண்டும் பயிற்சி செய்வோம்:", "te": "వీటిని త్వరలో మళ్లీ సాధన చేద్దాం:", "kn": "ಇವನ್ನು ಶೀಘ್ರದಲ್ಲೇ ಮತ್ತೆ ಅಭ್ಯಾಸ ಮಾಡೋಣ:", "ur": "انہیں ہم جلد دوبارہ دہرائیں گے:"},
+mv_runde:{"de": "Noch eine Runde", "en": "One more round", "hi": "एक और राउंड", "ml": "ഒരു റൗണ്ട് കൂടി", "ta": "இன்னொரு சுற்று", "te": "ఇంకో రౌండ్", "kn": "ಇನ್ನೊಂದು ಸುತ್ತು", "ur": "ایک اور راؤنڈ"},
+mv_zur:{"de": "Zur Übersicht", "en": "Back to overview", "hi": "सूची पर वापस", "ml": "പട്ടികയിലേക്ക് മടങ്ങുക", "ta": "பட்டியலுக்குத் திரும்பு", "te": "జాబితాకు తిరిగి", "kn": "ಪಟ್ಟಿಗೆ ಹಿಂತಿರುಗಿ", "ur": "فہرست پر واپس"},
+mv_xf:{"de": "{0}× falsch", "en": "{0}× wrong", "hi": "{0}× गलत", "ml": "{0}× തെറ്റ്", "ta": "{0}× தவறு", "te": "{0}× తప్పు", "kn": "{0}× ತಪ್ಪು", "ur": "{0}× غلط"},
+mv_keine_schwer:{"de": "Super, gerade keine schwierigen Wörter!", "en": "Great, no tricky words right now!", "hi": "बढ़िया, अभी कोई मुश्किल शब्द नहीं!", "ml": "കൊള്ളാം, ഇപ്പോൾ ബുദ്ധിമുട്ടുള്ള വാക്കുകളില്ല!", "ta": "அருமை, இப்போது கடினமான சொற்கள் இல்லை!", "te": "భలే, ఇప్పుడు కష్టమైన పదాలు లేవు!", "kn": "ಚೆನ್ನಾಗಿದೆ, ಈಗ ಕಷ್ಟದ ಪದಗಳಿಲ್ಲ!", "ur": "زبردست، ابھی کوئی مشکل لفظ نہیں!"},
 z5_wb_h:{de:"Wörterbuch & Merkliste",en:"Dictionary & saved words",hi:"शब्दकोश और सेव किए शब्द",ml:"നിഘണ്ടുവും സേവ് ചെയ്ത വാക്കുകളും",ta:"அகராதி & சேமித்த சொற்கள்",te:"నిఘంటువు & సేవ్ చేసిన పదాలు",kn:"ನಿಘಂಟು & ಉಳಿಸಿದ ಪದಗಳು",ur:"لغت اور محفوظ الفاظ"},
 z5_wb_t:{de:"Suche in allen Wörtern der App, merk dir schwere Wörter mit ☆ und füge eigene Wörter hinzu. Alles bleibt auf deinem Gerät.",en:"Search all words in the app, save hard words with ☆ and add your own words. Everything stays on your device.",hi:"ऐप के सभी शब्दों में खोजें, कठिन शब्द ☆ से सेव करें और अपने शब्द जोड़ें। सब कुछ आपके डिवाइस पर रहता है।",ml:"ആപ്പിലെ എല്ലാ വാക്കുകളിലും തിരയൂ, കഠിന വാക്കുകൾ ☆ കൊണ്ട് സേവ് ചെയ്യൂ, സ്വന്തം വാക്കുകൾ ചേർക്കൂ. എല്ലാം നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ.",ta:"செயலியின் எல்லாச் சொற்களிலும் தேடுங்கள், கடினமான சொற்களை ☆ மூலம் சேமியுங்கள், உங்கள் சொற்களைச் சேருங்கள். எல்லாம் உங்கள் சாதனத்திலேயே இருக்கும்.",te:"యాప్‌లోని అన్ని పదాలలో వెతకండి, కష్టమైన పదాలను ☆ తో సేవ్ చేయండి, మీ పదాలు జోడించండి. అన్నీ మీ పరికరంలోనే ఉంటాయి.",kn:"ಆ್ಯಪ್‌ನ ಎಲ್ಲಾ ಪದಗಳಲ್ಲಿ ಹುಡುಕಿ, ಕಷ್ಟದ ಪದಗಳನ್ನು ☆ ಮೂಲಕ ಉಳಿಸಿ, ನಿಮ್ಮ ಪದಗಳನ್ನು ಸೇರಿಸಿ. ಎಲ್ಲವೂ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.",ur:"ایپ کے تمام الفاظ میں تلاش کریں، مشکل الفاظ ☆ سے محفوظ کریں اور اپنے الفاظ شامل کریں۔ سب کچھ آپ کے آلے پر رہتا ہے۔"},
 z5_such:{de:"Wort suchen (Deutsch oder deine Sprache)",en:"Search a word (German or your language)",hi:"शब्द खोजें (जर्मन या आपकी भाषा)",ml:"വാക്ക് തിരയൂ (ജർമ്മൻ അല്ലെങ്കിൽ നിങ്ങളുടെ ഭാഷ)",ta:"சொல் தேடு (ஜெர்மன் அல்லது உங்கள் மொழி)",te:"పదం వెతకండి (జర్మన్ లేదా మీ భాష)",kn:"ಪದ ಹುಡುಕಿ (ಜರ್ಮನ್ ಅಥವಾ ನಿಮ್ಮ ಭಾಷೆ)",ur:"لفظ تلاش کریں (جرمن یا آپ کی زبان)"},
@@ -6854,7 +6952,7 @@ function sayDE(text){
 }
 function wortschatz(){
   const modus=sessionStorage.getItem('b2vm')||'karten';
-  const tabs=`<div class="seg vseg" role="tablist">${['karten','quiz','artikel'].map(k=>`<button role="tab" aria-selected="${modus===k}" class="${modus===k?'on':''}" data-vm="${k}"><span class="vi" aria-hidden="true">${{karten:'🃏',quiz:'❓',artikel:'🔤'}[k]}</span><span>${t('v_'+k)}</span></button>`).join('')}</div><p class="z5wbl small"><a href="#woerterbuch">📖 ${tx('z5_wb_h')}</a>${Z5M().length+Z5E().length?' · ⭐ '+(Z5M().length+Z5E().length):''}</p>`;
+  const tabs=`<div class="seg vseg" role="tablist">${['karten','quiz','artikel'].map(k=>`<button role="tab" aria-selected="${modus===k}" class="${modus===k?'on':''}" data-vm="${k}"><span class="vi" aria-hidden="true">${{karten:'🃏',quiz:'❓',artikel:'🔤'}[k]}</span><span>${t('v_'+k)}</span></button>`).join('')}</div><p class="z5wbl small"><a href="#vokabeln">📚 ${tx('mv_h')}</a> · <a href="#woerterbuch">📖 ${tx('z5_wb_h')}</a>${Z5M().length+Z5E().length?' · ⭐ '+(Z5M().length+Z5E().length):''}</p>`;
   const wire=()=>app.querySelectorAll('[data-vm]').forEach(b=>b.addEventListener('click',()=>{try{sessionStorage.setItem('b2vm',b.dataset.vm)}catch(e){}wortschatz()}));
   if(modus==='quiz') return vokQuiz(tabs,wire);
   if(modus==='artikel') return artikelQuiz(tabs,wire);
@@ -6892,7 +6990,7 @@ function vokQuiz(tabs,wire){
      <div class="opts col">${opts.map(k=>`<button data-o="${k}">${esc(uebers(k))}</button>`).join('')}</div><div id="fb" class="row"></div></div>`;
     wire();
     app.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{if(app.querySelector('.right')) return;
-      const ok=+b.dataset.o===i;app.querySelector(`[data-o="${i}"]`).classList.add('right');
+      const ok=+b.dataset.o===i;app.querySelector(`[data-o="${i}"]`).classList.add('right');vMerk(i,ok);
       if(ok){r++;S.vok[i]=Math.min(4,(S.vok[i]||0)+1)}else{b.classList.add('wrong');S.vok[i]=0;S.due[i]=heute();fehlerAdd('wortschatz',t('m_wortschatz'),VOKABELN[i][1],uebers(i))}save();
       $('#fb').innerHTML=`<b>${ok?t('g_richtig'):t('g_falsch')}</b><button class="p" id="nx">${t('g_weiter')}</button>`;sayDE(VOKABELN[i][1]);
       $('#nx').addEventListener('click',()=>{n++;draw()});$('#nx').focus()}));
@@ -6934,8 +7032,8 @@ function wortschatzKarten(tabs,wire){
     cd.addEventListener('click',()=>{if(zog){zog=false;return}flip()});
     cd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}else if(auf&&e.key==='ArrowRight') $('#yes').click();else if(auf&&e.key==='ArrowLeft') $('#no').click()});
     const plan=n=>{const d=new Date();d.setDate(d.getDate()+STUFEN[n]);return heute(d)};
-    $('#yes').addEventListener('click',()=>{if(!auf){flip();return}const n=Math.min(4,box+1);S.vok[i]=n;S.due[i]=plan(n);try{ton('ok')}catch(e){}punkt();if(!fehl.has(i)) ok1++;q.shift();if(!q.length) fertig=true;auf=false;draw()});
-    $('#no').addEventListener('click',()=>{if(!auf){flip();return}try{ton('bad')}catch(e){}S.vok[i]=0;S.due[i]=heute();punkt();fehl.add(i);q.push(q.shift());auf=false;draw()});
+    $('#yes').addEventListener('click',()=>{if(!auf){flip();return}if(!fehl.has(i)) vMerk(i,1);const n=Math.min(4,box+1);S.vok[i]=n;S.due[i]=plan(n);try{ton('ok')}catch(e){}punkt();if(!fehl.has(i)) ok1++;q.shift();if(!q.length) fertig=true;auf=false;draw()});
+    $('#no').addEventListener('click',()=>{if(!auf){flip();return}try{ton('bad')}catch(e){}vMerk(i,0);S.vok[i]=0;S.due[i]=heute();punkt();fehl.add(i);q.push(q.shift());auf=false;draw()});
     $('#say').addEventListener('click',()=>{if(!sayDE(v[1])) $('#sayst').textContent=t('keintts')});
     $('#z5mk').addEventListener('click',e=>{e.stopPropagation();const an=z5Merk(i);const b=$('#z5mk');b.textContent=(an?'★ ':'☆ ')+tx('z5_merk');b.setAttribute('aria-pressed',an);try{ton('ok')}catch(_){}});
     }
@@ -7219,7 +7317,7 @@ Antworte NUR mit JSON: {"items":[{"satz":"… ___ …","optionen":["…","…","
 }
 
 /* ---------- Sprache umschalten ---------- */
-const MENU=()=>[['🎮','#quiz',tx('qa_h')],['🃏','#wortschatz',t('m_wortschatz')],['✍️','#grammatik',t('m_grammatik')],['📖','#woerterbuch',tx('z5_wb_h')],['🎯','#fehler-training',tx('ft_h')],['🗣️','#dialog',tx('dl_h')],['🎭','#simulation',tx('si_h')],0,
+const MENU=()=>[['🎮','#quiz',tx('qa_h')],['🃏','#wortschatz',t('m_wortschatz')],['📚','#vokabeln',tx('mv_h')],['✍️','#grammatik',t('m_grammatik')],['📖','#woerterbuch',tx('z5_wb_h')],['🎯','#fehler-training',tx('ft_h')],['🗣️','#dialog',tx('dl_h')],['🎭','#simulation',tx('si_h')],0,
  ['📝','#probe',t('m_probe')],['🧪','#einstufung',tx('es_h')],['🎓','#zertifikat',tx('zt_h')],['🧭','#wege',t('wg_h')],0,
  ['🤝','#partner',tx('lp_h')],['🏆','#rangliste',tx('rl_h')],['🔥','#challenge',tx('wc_h')],['💬','#community',tx('cm_h')],0,
  ['👤','#profil',t('pr_h')],['🏠','#zuhause',tx('kz_h')],['☁️','#sicherung',tx('cl_h')],['⚙︎','#einstellungen',t('set_h')]];
@@ -7266,7 +7364,7 @@ function runde(){
      <div class="opts col" style="margin-top:14px">${opts.map((o,k)=>`<button data-ro="${k}" lang="${lang}">${esc(o[0])}</button>`).join('')}</div><div id="fb" class="row"></div></div>`;
     app.querySelectorAll('[data-ro]').forEach(b=>b.addEventListener('click',()=>{if(app.querySelector('.right')) return;
       const k=+b.dataset.ro,ok=opts[k][1],rk=opts.findIndex(o=>o[1]);app.querySelector(`[data-ro="${rk}"]`).classList.add('right');if(!ok) b.classList.add('wrong');
-      if(q.v!=null){const i=q.v;if(ok){const s=Math.min(4,(S.vok[i]||0)+1);S.vok[i]=s;S.due[i]=stufe(s);punkt()}else{S.vok[i]=0;S.due[i]=heute();fehlerAdd('wortschatz',t('m_wortschatz'),VOKABELN[i][1],uebers(i))}sayDE(VOKABELN[i][1])}
+      if(q.v!=null){const i=q.v;vMerk(i,ok);if(ok){const s=Math.min(4,(S.vok[i]||0)+1);S.vok[i]=s;S.due[i]=stufe(s);punkt()}else{S.vok[i]=0;S.due[i]=heute();fehlerAdd('wortschatz',t('m_wortschatz'),VOKABELN[i][1],uebers(i))}sayDE(VOKABELN[i][1])}
       else if(!ok) fehlerAdd('runde',tx('r_btn'),frage,opts[rk][0],opts.map(z=>z[0]));
       if(ok) r++;save();
       $('#fb').innerHTML=`<b>${ok?t('g_richtig'):t('g_falsch')}</b><button class="p" id="nx">${t('g_weiter')}</button>`;
@@ -7322,7 +7420,7 @@ document.addEventListener('focusin',e=>{if(e.target.matches('textarea,input[type
 document.addEventListener('focusout',()=>document.body.classList.remove('tippen'));
 document.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b||!navigator.vibrate) return;setTimeout(()=>{try{if(b.classList.contains('wrong')) navigator.vibrate([40,60,40]);else if(b.classList.contains('right')) navigator.vibrate(15)}catch(_){}},0)});
 function route(){try{menuZu()}catch(e){}if(UPD&&updSicher()){updLaden();return}try{schutzCheck();hchip();introCheck()}catch(e){}
-try{hdrAva()}catch(e){}
+try{hdrAva()}catch(e){}try{VW()}catch(e){}
   zweig();applyLang();STERNID=null;
   clearInterval(tick);clearInterval(probeTick);try{dlStopAlles()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{plZu()}catch(e){}try{audStop()}catch(e){}try{AI.tts&&AI.tts.stop()}catch(e){}try{AI.dict&&AI.dict.stop().catch(()=>{})}catch(e){}
   const h=(location.hash||'#start').slice(1);
@@ -7335,7 +7433,7 @@ try{hdrAva()}catch(e){}
   if(S.ok&&S.minuten&&S.bereich){let dd=null;try{dd=sessionStorage.getItem('b2duell');dd&&sessionStorage.removeItem('b2duell')}catch(e){}if(dd){location.hash=dd;return}}
   const [b,id]=h.split('-');CURB=b;
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+b));
-  const tab=['lesen','hoeren','schreiben','sprechen','ueben','fehler','wortschatz','grammatik','quiz','woerterbuch','dialog','simulation','probe','einstufung','abschluss','runde'].includes(b)?'ueben':['partner','rangliste','community','challenge','duell','freund'].includes(b)?'partner':b||'start';
+  const tab=['lesen','hoeren','schreiben','sprechen','ueben','fehler','wortschatz','grammatik','quiz','woerterbuch','vokabeln','dialog','simulation','probe','einstufung','abschluss','runde'].includes(b)?'ueben':['partner','rangliste','community','challenge','duell','freund'].includes(b)?'partner':b||'start';
   document.querySelectorAll('#tabs a').forEach(a=>{const on=a.dataset.t===tab;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   const an=document.querySelector('#nav a.on');if(an) an.scrollIntoView({block:'nearest',inline:'nearest'});
   const find=(l)=>l.find(x=>x.id===id);
@@ -7358,6 +7456,7 @@ try{hdrAva()}catch(e){}
   else if(b==='runde') runde();
   else if(b==='quiz') quizArena(id);
   else if(b==='woerterbuch') woerterbuch(id);
+  else if(b==='vokabeln') meineVokabeln(id);
   else if(b==='dialog'){let sx=id&&/^satz(A1|A2|B1|B2)$/.test(id)?satzSet(id.slice(4)):id==='zahlen'?zahlSet():null;if(sx&&sx.dialog.length<2) sx=null;const o=id&&kursAlle().find(o=>o.x.id===id),hx=id&&!o&&HDLG().find(h=>h.id===id);sx?dialogUeben(sx):hx?dialogUeben(hx):o&&(o.x.dialog||[]).length?dialogUeben(o.x):dialogListe()}
   else if(b==='profil') profil();
   else if(b==='zuhause') zuhause();
