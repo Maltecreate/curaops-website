@@ -4677,7 +4677,7 @@ function qFrage(rnd,pool,alle,ohneQ){alle=alle||pool;const ART=/^(der|die|das) (
   if(q&&Array.isArray(q.paare)&&q.paare.length>=2){const pi=Math.floor(rnd()*q.paare.length),ix=qMisch(rnd,q.paare.map((_,j)=>j));return {k:k+(q.frage?' · '+esc(q.frage):''),f:esc(q.paare[pi][0]),de:q.paare[pi][0],o:ix.map(j=>esc(q.paare[j][1])),r:ix.indexOf(pi),lde:1,ode:1}}}
  const i=qPick(rnd,pool),v=VOKABELN[i],gleich=alle.filter(k=>k!==i&&VOKABELN[k][0]===v[0]),andere=gleich.length>=3?gleich:alle.filter(k=>k!==i);
  const m=ART.exec(v[1]);
- if(m&&typ>.72){const o=['der','die','das'];return {k:tx('q_art'),f:esc(m[2]),de:v[1],o,r:o.indexOf(m[1]),lde:1,art:1,idx:i}}
+ if(m&&typ>.72){const o=['der','die','das'],a=qPick(rnd,o),c=pool.filter(k=>{const x=ART.exec(VOKABELN[k][1]);return x&&x[1]===a}),j=c.length?qPick(rnd,c):i,mj=ART.exec(VOKABELN[j][1])||m;return {k:tx('q_art'),f:esc(mj[2]),de:VOKABELN[j][1],o,r:o.indexOf(mj[1]),lde:1,art:1,idx:j}}
  const ix=qMisch(rnd,[i,...qMisch(rnd,andere).slice(0,3)]);
  if(typ<.45) return {k:t('v_welche'),f:esc(v[1]),de:v[1],o:ix.map(k=>esc(uebers(k))),r:ix.indexOf(i),lde:1,idx:i};
  return {k:tx('q_wort'),f:esc(uebers(i)),de:v[1],o:ix.map(k=>esc(VOKABELN[k][1])),r:ix.indexOf(i),ode:1,idx:i}}
@@ -5128,7 +5128,7 @@ function sprintSpiel(){const P=mischen(spPool()).filter(i=>{const d=spDe(i);retu
 const Z5KAT=['Essen','Tiere','Kleidung','Körper','Wetter','Verkehr','Familie','Farben','Hobbys','Haushalt','Berufe','Finanzen','Feste'];
 function sortSpiel(){const ok=c=>VOKABELN.map((v,i)=>i).filter(i=>VSICHT(i)&&VOKABELN[i][0]===c&&spDe(i).length<=30);
  const K=mischen(Z5KAT.filter(c=>ok(c).length>=5));if(K.length<2) return quizArena();const [a,b]=K;const seen=new Set();
- const Q=mischen([...mischen(ok(a)).slice(0,5),...mischen(ok(b)).slice(0,5)]).filter(i=>{const d=spDe(i);if(seen.has(d)) return false;seen.add(d);return true}),N=Q.length;let n=0,r=0;
+ const Q0=mischen([...mischen(ok(a)).slice(0,5),...mischen(ok(b)).slice(0,5)]).filter(i=>{const d=spDe(i);if(seen.has(d)) return false;seen.add(d);return true}),Q=ausgleich(Q0,i=>VOKABELN[i][0],Q0.length,2),N=Q.length;let n=0,r=0;
  const zeig=()=>{if(n>=N) return spEnde('spk','🗂️ '+tx('z5_so_h'),r,N,sortSpiel);const i=Q[n];let fertig=false;
   app.innerHTML=`<div class="wrap">${z5Kopf('🗂️','z5_so_h',n,N,'z5_so_t')}<div class="flash" style="cursor:default" lang="de">${esc(spDe(i))}<small>${esc(String(uebers(i)))}</small></div>
    <div class="z5sort">${[a,b].map(c=>`<button type="button" data-so="${esc(c)}">${esc(t('k_'+c))}</button>`).join('')}</div></div>`;
@@ -5260,7 +5260,7 @@ function pluralSpiel(){const N=10;let n=0,r=0;const Q=mischen(PLURAL).slice(0,N)
   app.querySelectorAll('[data-pl]').forEach(b=>b.addEventListener('click',()=>{if(fertig) return;fertig=true;const k=o.indexOf(ok),g=+b.dataset.pl===k;app.querySelector(`[data-pl="${k}"]`).classList.add('right');if(g) r++;else b.classList.add('wrong');try{ton(g?'ok':'bad')}catch(e){}try{sayDE(sg+', '+pl)}catch(e){}setTimeout(()=>{n++;zeig()},g?900:1700)}))};
  zeig()}
 const KOMPO=[["Haus","die Tür","die Haustür"],["Kranken","das Haus","das Krankenhaus"],["Arbeits","der Platz","der Arbeitsplatz"],["Kinder","der Garten","der Kindergarten"],["Hand","der Schuh","der Handschuh"],["Zahn","die Bürste","die Zahnbürste"],["Bahn","der Hof","der Bahnhof"],["Schlaf","das Zimmer","das Schlafzimmer"],["Geburts","der Tag","der Geburtstag"],["Wasser","die Flasche","die Wasserflasche"],["Blut","der Druck","der Blutdruck"],["Nacht","die Schicht","die Nachtschicht"],["Telefon","die Nummer","die Telefonnummer"],["Kühl","der Schrank","der Kühlschrank"],["Fahr","das Rad","das Fahrrad"],["Stadt","der Plan","der Stadtplan"],["Kaffee","die Maschine","die Kaffeemaschine"],["Arbeits","der Vertrag","der Arbeitsvertrag"],["Haus","der Arzt","der Hausarzt"],["Sprach","der Kurs","der Sprachkurs"],["Apfel","der Saft","der Apfelsaft"],["Bus","die Haltestelle","die Bushaltestelle"],["Wohn","das Zimmer","das Wohnzimmer"],["Pflege","das Heim","das Pflegeheim"],["Not","der Arzt","der Notarzt"],["Frei","die Zeit","die Freizeit"],["Lebens","der Lauf","der Lebenslauf"],["Kranken","die Kasse","die Krankenkasse"],["Hand","das Tuch","das Handtuch"],["Tages","die Zeitung","die Tageszeitung"]];
-function kompoSpiel(){const N=8;let n=0,r=0;const Q=mischen(KOMPO).slice(0,N);
+function kompoSpiel(){const N=8;let n=0,r=0;const Q=ausgleich(KOMPO,c=>c[2].split(' ')[0],N,2);
  const zeig=()=>{if(n>=N) return spEnde('spkb','🧱 '+tx('z6_kb_h'),r,N,kompoSpiel);const [a,b,c]=Q[n],wort=c.split(' ')[1],ok=c.split(' ')[0],o=['der','die','das'];let fertig=false;
   app.innerHTML=`<div class="wrap">${z5Kopf('🧱','z6_kb_h',n,N,'z6_kb_t')}<div class="flash" style="cursor:default" lang="de">${esc(a)} + ${esc(b)}<small>= ___ ${esc(wort)}</small></div><div class="z5sort z6drei" lang="de">${o.map(x=>`<button type="button" data-kb="${x}">${x} ${esc(wort)}</button>`).join('')}</div><div id="z5fb"></div></div>`;
   app.querySelectorAll('[data-kb]').forEach(x=>x.addEventListener('click',()=>{if(fertig) return;fertig=true;const g=x.dataset.kb===ok;if(g) r++;x.classList.add(g?'right':'wrong');if(!g) app.querySelector(`[data-kb="${ok}"]`).classList.add('right');try{ton(g?'ok':'bad')}catch(e){}try{sayDE(c)}catch(e){}
@@ -5363,7 +5363,7 @@ function konfetti(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matche
  document.body.appendChild(w);setTimeout(()=>w.remove(),5200)}
 
 /* ---------- Runde 8: Artikel-Blitz, Diktat, Zahlen sprechen ---------- */
-function artikelBlitz(){const P=mischen(NOMEN().filter(([v,i])=>wOk(i)).length>=20?NOMEN().filter(([v,i])=>wOk(i)):NOMEN());if(P.length<5) return quizArena();
+function artikelBlitz(){const P=ausgleich(NOMEN().filter(([v,i])=>wOk(i)).length>=20?NOMEN().filter(([v,i])=>wOk(i)):NOMEN(),([v])=>v[1].split(' ')[0],300,2,1);if(P.length<5) return quizArena();
  const ENDE=45,t0=Date.now();let k=0,r=0,f=0,aus=false;const AF=[];const zeit=()=>Math.max(0,ENDE-Math.round((Date.now()-t0)/1000));
  const ende=()=>{if(aus) return;aus=true;clearInterval(tick);const best=Math.max(S.abBest||0,r);const neu=r>(S.abBest||0);S.abBest=best;save();stern('spa',r>=15?3:r>=10?2:r>=5?1:0);punkt(5);
   app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="card qres" style="text-align:center">${KALLE(r>=10?'jubel':'')}<h2>⚡ ${tx('ab_h')}</h2><p class="dlpct">${r} ✅ · ${f} ❌</p><p class="small">🏆 ${tx('ab_rek')}: ${best}${neu&&r>0?' · '+tx('ab_neu'):''}</p>${AF.length?`<div class="qfehl"><h3>${t('g_review')}</h3>${AF.slice(0,12).map(w=>`<div class="qfz"><b lang="de">${esc(w)}</b></div>`).join('')}</div>`:''}<div class="dlbar"><button class="mini pbtn" type="button" id="spneu">🔁 ${t('nochmal')}</button><a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
@@ -5404,7 +5404,7 @@ function gegenSpiel(){const Q=mischen(GEGEN).slice(0,8).map(p=>Math.random()<.5?
   try{sayDE(a)}catch(e){}let fertig=false;
   app.querySelectorAll('[data-gg]').forEach(x=>x.addEventListener('click',()=>{if(fertig) return;fertig=true;const ok=x.dataset.gg===b;app.querySelector(`[data-gg="${CSS.escape(b)}"]`).classList.add('right');if(ok) r++;else x.classList.add('wrong');try{ton(ok?'ok':'bad')}catch(e){}setTimeout(()=>{try{sayDE(b)}catch(e){}},300);setTimeout(()=>{n++;zeig()},ok?1100:1900)}))};
  zeig()}
-function perfSpiel(){const Q=mischen(PERF).slice(0,8);let n=0,r=0;
+function perfSpiel(){const Q=ausgleich(PERF,p=>p[1].split(' ')[0],8,2);let n=0,r=0;
  const zeig=()=>{if(n>=Q.length) return spEnde('spp','⏪ '+tx('pf_h'),r,Q.length,perfSpiel);const [inf,pf]=Q[n],[aux,...rest]=pf.split(' '),part=rest.join(' ');
   const stamm=inf.replace(/(e?n)$/,''),sw=(aux==='hat'?'ist':'hat')+' '+part;let reg=aux+' ge'+stamm+'t';if(reg===pf) reg=aux+' ge'+stamm+'en';if(reg===pf) reg=aux+' '+part.replace(/^ge/,'');
   const o=mischen([...new Set([pf,sw,reg])]);
@@ -5413,11 +5413,11 @@ function perfSpiel(){const Q=mischen(PERF).slice(0,8);let n=0,r=0;
   let fertig=false;app.querySelectorAll('[data-pf]').forEach(x=>x.addEventListener('click',()=>{if(fertig) return;fertig=true;const ok=x.dataset.pf===pf;app.querySelector(`[data-pf="${CSS.escape(pf)}"]`).classList.add('right');if(ok) r++;else x.classList.add('wrong');try{ton(ok?'ok':'bad')}catch(e){}setTimeout(()=>{try{sayDE(inf+', '+pf)}catch(e){}},300);setTimeout(()=>{n++;zeig()},ok?1300:2200)}))};
  zeig()}
 function wfBlitz(){const P=mischen(spPool()).filter(i=>String(uebers(i)||'').length>0&&spDe(i).length<=30);if(P.length<8) return quizArena();
- const ENDE=30,t0=Date.now();let k=0,r=0,f=0,aus=false;const zeit=()=>Math.max(0,ENDE-Math.round((Date.now()-t0)/1000));
+ const ENDE=30,t0=Date.now();let k=0,r=0,f=0,aus=false;const WF=ausgleich([...Array(150).fill(1),...Array(150).fill(0)],x=>x,300,2);const zeit=()=>Math.max(0,ENDE-Math.round((Date.now()-t0)/1000));
  const ende=()=>{if(aus) return;aus=true;clearInterval(tick);const neu=r>(S.wfBest||0);S.wfBest=Math.max(S.wfBest||0,r);save();stern('spw',r>=15?3:r>=10?2:r>=5?1:0);punkt(5);
   app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="card qres" style="text-align:center">${KALLE(r>=10?'jubel':'')}<h2>✅❌ ${tx('wf_h')}</h2><p class="dlpct">${r} ✅ · ${f} ❌</p><p class="small">🏆 ${tx('ab_rek')}: ${S.wfBest}${neu&&r>0?' · '+tx('ab_neu'):''}</p><div class="dlbar"><button class="mini pbtn" type="button" id="spneu">🔁 ${t('nochmal')}</button><a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
   if(neu&&r>0){try{konfetti()}catch(e){}}$('#spneu').addEventListener('click',wfBlitz)};
- const zeig=()=>{if(aus) return;const i=P[k%P.length],wahr=Math.random()<.5;let j=i;if(!wahr){j=P[(k*7+3)%P.length];if(j===i||String(uebers(j))===String(uebers(i))) j=P[(k+1)%P.length]}const echt=String(uebers(j))===String(uebers(i));
+ const zeig=()=>{if(aus) return;const i=P[k%P.length],wahr=WF[k%WF.length]===1;let j=i;if(!wahr){j=P[(k*7+3)%P.length];if(j===i||String(uebers(j))===String(uebers(i))) j=P[(k+1)%P.length]}const echt=String(uebers(j))===String(uebers(i));
   app.innerHTML=`<div class="wrap"><p><a href="#quiz">${t('zurueck')}</a></p><div class="qtop"><b>⏱ <span id="qt">${zeit()}</span> s</b><div class="qbar"><i id="qb" style="width:${zeit()/ENDE*100}%"></i></div><b>✅ ${r}</b></div>
    <p class="aufg"><b>${tx('au_wf')}</b></p><div class="flash" style="cursor:default"><span lang="de">${esc(spDe(i))}</span><small>= ${esc(String(uebers(j)))} ?</small></div>
    <div class="abrow wfrow"><button class="abb wf-ja" data-wf="1">✅</button><button class="abb wf-nein" data-wf="0">❌</button></div></div>`;
@@ -7288,9 +7288,16 @@ function wortschatz(){
   wortschatzKarten(tabs,wire);
 }
 const mischen=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* Ausgewogen mischen: Gruppen (z. B. der/die/das) etwa gleich oft, nie mehr als maxRun gleiche hintereinander, kein Eintrag doppelt (außer wiederholen=1) */
+const ausgleich=(liste,key,n,maxRun,wiederholen)=>{maxRun=maxRun||2;const G=new Map();mischen(liste).forEach(x=>{const k=key(x);if(!G.has(k)) G.set(k,[]);G.get(k).push(x)});
+ const K=[...G.keys()];if(K.length<2) return mischen(liste).slice(0,n);const z=new Map(K.map(k=>[k,0])),out=[],ks=[];
+ for(let s=0;s<n;s++){const frei=K.filter(k=>wiederholen||z.get(k)<G.get(k).length);if(!frei.length) break;const l=ks.length,lauf=l>=maxRun&&ks.slice(-maxRun).every(k=>k===ks[l-1])?ks[l-1]:null;
+  let kand=frei.filter(k=>k!==lauf);if(!kand.length) kand=frei;const min=Math.min(...kand.map(k=>z.get(k)));kand=kand.filter(k=>z.get(k)<=min+1);
+  const k=kand[Math.floor(Math.random()*kand.length)],g=G.get(k),c=z.get(k);out.push(g[c%g.length]);if(wiederholen&&c%g.length===g.length-1) G.set(k,mischen(g));z.set(k,c+1);ks.push(k)}
+ return out};
 const NOMEN=()=>{const g=new Set();return VOKABELN.map((v,i)=>[v,i]).filter(([v,i])=>VSICHT(i)&&/^(der|die|das) [A-ZÄÖÜ][^ ]*$/.test(v[1])&&!v[1].includes('/')&&!v[1].includes(',')&&!v[1].includes('(')).filter(([v,i])=>!g.has(v[1])&&g.add(v[1]))};
 function artikelQuiz(tabs,wire){
-  let n=0,r=0,q=mischen(NOMEN()).slice(0,10);
+  let n=0,r=0,q=ausgleich(NOMEN(),([v])=>v[1].split(' ')[0],10,2);
   const draw=()=>{
     if(n>=q.length){const p=Math.round(r/q.length*100);stern('art',sterne(p));punkt(5);
       app.innerHTML=`<div class="wrap"><h2>${t('m_wortschatz')}</h2>${tabs}<div class="result">${t('richtig_n',r,q.length)} (${p} %) ${starHTML(sterne(p))}</div><p class="small">${t('v_tipp')}</p><div class="row"><button class="p" id="neu">${t('nochmal')}</button></div></div>`;
