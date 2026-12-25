@@ -1,0 +1,2 @@
+# Geprüfte Hinweise des B2-Inhaltschecks (eine Zeile pro Aufgabe: "ID | Satz").
+# Nur eintragen, wenn ein Mensch die Aufgabe angesehen hat und sie trotzdem eindeutig ist.
