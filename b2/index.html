@@ -181,6 +181,7 @@ body:has(.welcome) #tabs{display:none!important}
 .wl:hover,.wl:focus-visible{background:rgba(255,255,255,.25)}#wskip{font-size:1rem;padding:0 18px}
 .anm ol,.fsp{padding-left:22px;line-height:1.6}.anm h4{margin:14px 0 6px}.extlink{font-weight:700;color:var(--c,#ff7a3d)}
 .stars{color:#f5a623;letter-spacing:1px;white-space:nowrap}.stars i{font-style:normal;color:#c9cde0}
+.qonst{margin:12px 0;padding:10px 12px;border-radius:14px;background:rgba(127,127,127,.10)}.qonst p{margin:4px 0}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:30;background:linear-gradient(135deg,#ffb347,#ff7a3d);color:#fff;padding:12px 18px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-weight:700;text-align:center;animation:tin .35s ease;transition:opacity .5s,transform .5s;max-width:88vw}
 .toast.out{opacity:0;transform:translate(-50%,12px)}@keyframes tin{from{opacity:0;transform:translate(-50%,16px) scale(.9)}}
 .starsum{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#fff6e5,#ffe9d6);border-radius:18px;padding:14px 16px;color:#3a2a10}.starsum .big{font-size:30px;font-weight:800;color:#f08a00;white-space:nowrap}
@@ -4767,14 +4768,20 @@ function qSpiel(cfg){const blitz=cfg.modus==='blitz',rnd=QRNG(blitz?Math.floor(M
   if(cfg.modus==='duell'&&!cfg.online){const g=S.qdg&&typeof S.qdg==='object'?S.qdg:{};g[cfg.seed>>>0]=[r,sek,Date.now()];const k=Object.keys(g).sort((a,b)=>g[b][2]-g[a][2]);k.slice(30).forEach(x=>delete g[x]);S.qdg=g}
   S.xp+=bonus;S.wx.x+=bonus;save();if(r>=3||!blitz) punkt(5);else{save()}
   if(bonus) setTimeout(()=>xpFlug(bonus),400);
-  const erg=tx('q_erg').replace('{0}',r).replace('{1}',sek);if(cfg.online) try{onDuellFertig(cfg.online,r,sek)}catch(e){}
+  const erg=tx('q_erg').replace('{0}',r).replace('{1}',sek);let onP=null;if(cfg.online) try{onP=onDuellFertig(cfg.online,r,sek)}catch(e){}
   let teilen='';if((cfg.modus==='duell'||cfg.duell)&&!cfg.online){const code=b64e(JSON.stringify({s:cfg.seed,n:(S.name||'').slice(0,30)||'?',a:S.ava||'🙂',r,t:sek,...(cfg.duell?{b:1}:{})}));const link=WEBURL+'#duell-'+code;
    const msg=tx(cfg.duell?'qd_msg2':'qd_msg').replace('{0}',S.name||'?').replace('{1}',erg)+' '+link;
    teilen=`<div class="row" style="justify-content:center">${navigator.share?`<button class="a" id="qshare">${cfg.duell?tx('qd_back'):tx('qd_send')}</button>`:''}<a class="mini pbtn" target="_blank" rel="noopener" href="${waLink(msg)}">WhatsApp</a></div>`;
    setTimeout(()=>{const b=document.getElementById('qshare');b&&b.addEventListener('click',()=>navigator.share({text:msg}).catch(()=>{}))},0)}
   let vs='';if(cfg.duell){const d=cfg.duell,ich=r*1000-sek,er=d.r*1000-d.t;vs=`<div class="qvs"><div><span>${esc(d.a)}</span> <span class="small">${esc(d.n)}</span><b>${d.r}/10</b><span class="small">${d.t} s</span></div><b>vs</b><div><span>${esc(S.ava||'🙂')}</span> <span class="small">${esc(S.name||tx('g_du'))}</span><b>${r}/10</b><span class="small">${sek} s</span></div></div><h3>${ich>er?tx('qd_sieg'):ich<er?tx('qd_nieder').replace('{0}',esc(d.n)):tx('qd_gleich')}</h3>`}
-  app.innerHTML=`<div class="wrap qres"><div class="card">${KALLE(r>=7?'jubel':'')}<h2>${tx('q_ende')}</h2><p class="qbig">${blitz?`✅ ${r}`:r+'/10'}</p>${blitz?'':`<p class="small">⏱ ${sek} s</p>`}${blitz?`<p class="small">🏆 ${tx('q_rek')}: ${z.best}</p>`:''}${extra}${vs}${teilen}${QF.length?`<div class="qfehl"><h3>${t('g_review')}</h3>${QF.slice(0,10).map(([fr,an,de])=>`<div class="qfz"><span class="small">${fr}</span><b${de?' lang="de"':''}>✓ ${an}</b></div>`).join('')}</div>`:''}
+  app.innerHTML=`<div class="wrap qres"><div class="card">${KALLE(r>=7?'jubel':'')}<h2>${tx('q_ende')}</h2><p class="qbig">${blitz?`✅ ${r}`:r+'/10'}</p>${blitz?'':`<p class="small">⏱ ${sek} s</p>`}${blitz?`<p class="small">🏆 ${tx('q_rek')}: ${z.best}</p>`:''}${extra}${vs}${teilen}${onP?`<div id="qonst" class="qonst"><p class="small">⏳ ${esc(tx(cfg.online.neu?'lp_sendet':'lp_sendet2').replace('{0}',cfg.online.name||'?'))}</p></div>`:''}${QF.length?`<div class="qfehl"><h3>${t('g_review')}</h3>${QF.slice(0,10).map(([fr,an,de])=>`<div class="qfz"><span class="small">${fr}</span><b${de?' lang="de"':''}>✓ ${an}</b></div>`).join('')}</div>`:''}
    <div class="row" style="justify-content:center;margin-top:12px">${cfg.modus!=='tag'?`<a class="mini pbtn" href="${cfg.online?'#partner':'#quiz-'+(blitz?'blitz':schw?'schwach':'duell')}" id="qnoch">${cfg.online?'🤝 '+tx('lp_h'):cfg.modus==='duell'?'⚔️ '+tx('qd_rev'):'🔁 '+tx('q_noch')}</a>`:''}${cfg.online&&cfg.online.id&&cfg.online.von?`<button class="a" type="button" id="qrev">⚔️ ${tx('lp_revanche')}</button>`:''}<a class="mini pbtn" href="#quiz">🎮 ${tx('qa_h')}</a></div></div></div>`;
+  if(onP){const st=ok=>{const el=document.getElementById('qonst');if(!el) return;const nm=esc(cfg.online.name||'?');
+    if(ok){if(!cfg.online.neu){el.innerHTML='';return}const wm=tx('lp_wa_msg').replace('{0}',S.name||'?').replace('{1}',r)+' '+WEBURL+'#partner';
+     el.innerHTML=`<p><b>✓ ${esc(tx('lp_gesendet').replace('{0}',cfg.online.name||'?'))}</b></p><p class="small">${esc(tx('lp_wa_tipp').replace('{0}',cfg.online.name||'?'))}</p><div class="row" style="justify-content:center"><a class="mini pbtn" target="_blank" rel="noopener" href="${waLink(wm)}">💬 ${esc(tx('lp_wa_btn').replace('{0}',cfg.online.name||'?'))}</a></div>`}
+    else{el.innerHTML=`<p><b>⚠️ ${esc(tx('lp_nicht').replace('{0}',cfg.online.name||'?'))}</b></p><p class="small">${esc(tx('lp_auto'))}</p><div class="row" style="justify-content:center"><button class="a" type="button" id="qonre">🔁 ${esc(tx('lp_nochmal'))}</button></div>`;
+     const b=document.getElementById('qonre');b&&b.addEventListener('click',()=>{b.disabled=true;b.textContent=tx('lp_laedt');Promise.all(ONQ().map(q=>onQSend(q).then(()=>onQRaus(q.k),()=>{}))).then(()=>st(!ONQ().some(x=>cfg.online.neu?x.neu===cfg.online.neu&&x.seed===cfg.online.seed:x.id===cfg.online.id)))})}};
+   onP.then(()=>st(true),()=>st(false))}
   const nb=document.getElementById('qnoch');nb&&nb.addEventListener('click',e=>{if(location.hash===nb.getAttribute('href')){e.preventDefault();route()}});
   const rv=document.getElementById('qrev');rv&&rv.addEventListener('click',()=>{const o=cfg.online,seed=Math.floor(Math.random()*4294967295);qSpiel({modus:'online',seed,online:{neu:o.von,seed,name:o.name}})});
   if(r>=7||cfg.duell&&r*1000-sek>cfg.duell.r*1000-cfg.duell.t) try{ton('feier')}catch(e){}};
@@ -6353,7 +6360,8 @@ const onAuth=()=>{const o=ON();return {p_code:o.c,p_geheim:o.g}};
 function onDaten(){const s=profilStats();gInit();return {n:(S.name||'').slice(0,30),a:S.ava||'🙂',v:S.niveau||'',b:S.bereich||'',s:s.serie|0,st:s.sterne|0,x:S.xp|0,wx:S.wx.x|0,wk:String(S.wx.w||''),w:s.woerter|0}}
 async function onAn(){const a=new Uint8Array(24);crypto.getRandomValues(a);const g=Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');
  const c=await sbRpc('b2_anmelden',{p_geheim:g});if(!/^[A-Z2-9]{6}$/.test(c||'')) throw new Error('code');S.on={c,g};if(!Array.isArray(S.onp)) S.onp=[];save();await onSync(true);try{track('lernpartner_an')}catch(e){}}
-async function onSync(force){if(!ON()) return;if(!force&&Date.now()-ONT<90000) return;ONT=Date.now();
+async function onSync(force){if(!ON()) return;if(!force&&Date.now()-ONT<25000) return;ONT=Date.now();
+ try{await onQLeeren()}catch(e){}
  const ok=await sbRpc('b2_sync',{...onAuth(),p_d:onDaten()});if(ok===false){S.on=null;save();return}
  await netzSync();
  const [pa,du]=await Promise.all([ONP().length?sbRpc('b2_partner',{p_codes:ONP()}):[],sbRpc('b2_duelle',onAuth())]);ONPA=pa||[];ONDU=du||[];
@@ -6366,11 +6374,21 @@ async function onSync(force){if(!ON()) return;if(!force&&Date.now()-ONT<90000) r
 function lpNoteHTML(){const o=ON();if(!o) return '';const d=(ONDU||[]).filter(x=>x.an===o.c&&x.an_r==null).length,a=(ONEIN||[]).filter(x=>x.typ==='anfrage').length;
  if(!d&&!a) return '';return `<a class="lpnote" href="#partner">${d?'⚔️ '+esc(tx('lp_note_d').replace('{0}',d)):''}${d&&a?' · ':''}${a?'🤝 '+esc(tx('lp_note_a').replace('{0}',a)):''} ›</a>`}
 function lpNoteNeu(){const n=document.getElementById('lpnote');if(n) n.innerHTML=lpNoteHTML()}
-setInterval(()=>{try{if(document.visibilityState==='visible') onTick()}catch(e){}},60000);
+setInterval(()=>{try{if(document.visibilityState==='visible') onTick()}catch(e){}},30000);
+/* App wieder im Vordergrund oder wieder online: sofort nach neuen Duellen schauen (nicht erst beim nächsten Takt) */
+const onWach=()=>{try{if(!ON()||document.visibilityState!=='visible') return;if(ONQ().length) onQLeeren().catch(()=>{});if(Date.now()-ONT>8000){ONT=0;onTick()}}catch(e){}};
+document.addEventListener('visibilitychange',onWach);window.addEventListener('online',onWach);window.addEventListener('pageshow',onWach);window.addEventListener('focus',onWach);
 function onTick(){if(!ON()||!navigator.onLine) return;onSync(false).then(()=>{if(CURB==='partner'&&!document.querySelector('input:focus')&&!app.querySelector('.qtop,.qres')) partnerSeite(true);try{lpNoteNeu()}catch(e){}}).catch(()=>{})}
-function onDuellFertig(o,r,t){if(!ON()) return;
- if(o.neu) sbRpc('b2_duell_neu',{...onAuth(),p_an:o.neu,p_seed:o.seed,p_r:r,p_t:Math.min(3600,t)}).then(()=>{toast(esc(tx('lp_gesendet').replace('{0}',o.name||'?')));ONT=0}).catch(()=>toast(tx('lp_fehler')));
- else if(o.id) sbRpc('b2_duell_antwort',{...onAuth(),p_id:o.id,p_r:r,p_t:Math.min(3600,t)}).then(()=>{ONT=0;onSync(true).catch(()=>{})}).catch(()=>toast(tx('lp_fehler')))}
+/* Duell-Ergebnisse gehen erst in eine Warteschlange (S.onQ) und werden so lange neu gesendet, bis der Server sie hat. */
+const ONQ=()=>Array.isArray(S.onQ)?S.onQ.filter(q=>q&&(q.neu||q.id)&&Date.now()-(q.z||0)<6*864e5):[];
+const ONQF=new Map();/* je Eintrag höchstens eine Anfrage gleichzeitig, sonst kommt das Duell doppelt an */
+function onQSend(q){if(ONQF.has(q.k)) return ONQF.get(q.k);const pr=(q.neu?sbRpc('b2_duell_neu',{...onAuth(),p_an:q.neu,p_seed:q.seed,p_r:q.r,p_t:q.t}):sbRpc('b2_duell_antwort',{...onAuth(),p_id:q.id,p_r:q.r,p_t:q.t})).finally(()=>ONQF.delete(q.k));ONQF.set(q.k,pr);return pr}
+function onQRaus(k){S.onQ=ONQ().filter(x=>x.k!==k);save()}
+let ONQL=0;async function onQLeeren(){if(!ON()||ONQL) return;ONQL=1;try{for(const q of ONQ()){try{await onQSend(q);onQRaus(q.k)}catch(e){if(/ (400|404)$/.test(e.message||'')) onQRaus(q.k);else break}}}finally{ONQL=0}}
+function onDuellFertig(o,r,t){if(!ON()) return Promise.reject(new Error('aus'));
+ const q={k:Date.now().toString(36)+Math.random().toString(36).slice(2,6),z:Date.now(),r,t:Math.min(3600,t),...(o.neu?{neu:o.neu,seed:o.seed}:{id:o.id})};
+ S.onQ=[...ONQ(),q].slice(-20);save();
+ return onQSend(q).then(()=>{onQRaus(q.k);ONT=0;if(o.id) onSync(true).catch(()=>{})},e=>{if(/ (400|404)$/.test(e.message||'')) onQRaus(q.k);throw e})}
 function partnerAdd(code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^[A-Z2-9]{6}$/.test(code)||!ON()) return Promise.resolve(false);if(code===ON().c) return Promise.resolve(false);
  return sbRpc('b2_partner',{p_codes:[code]}).then(l=>{if(!l||!l.length){toast(tx('lp_unbek'));return false}onWegRaus(code);if(!ONP().includes(code)) S.onp=[...ONP(),code];save();toast(esc(tx('lp_hinzu').replace('{0}',l[0].name||code)));ONT=0;return true})}
 function partnerSeite(nurNeu){const o=ON();
@@ -6837,7 +6855,15 @@ lp_duelle:{de:"Deine Duelle",en:"Your duels",hi:"आपके डुएल",ml:"
 lp_dran:{de:"{0} fordert dich heraus",en:"{0} challenges you",hi:"{0} आपको चुनौती देता है",ml:"{0} നിങ്ങളെ വെല്ലുവിളിക്കുന്നു",ta:"{0} உங்களுக்குச் சவால் விடுகிறார்",te:"{0} మీకు సవాలు విసురుతున్నారు",kn:"{0} ನಿಮಗೆ ಸವಾಲು ಹಾಕುತ್ತಿದ್ದಾರೆ",ur:"{0} آپ کو چیلنج کر رہے ہیں"},
 lp_spiel:{de:"Spielen",en:"Play",hi:"खेलें",ml:"കളിക്കൂ",ta:"விளையாடு",te:"ఆడండి",kn:"ಆಡಿ",ur:"کھیلیں"},
 lp_wart:{de:"Warte auf {0}",en:"Waiting for {0}",hi:"{0} का इंतज़ार",ml:"{0}-നായി കാത്തിരിക്കുന്നു",ta:"{0}-க்காகக் காத்திருக்கிறது",te:"{0} కోసం వేచి ఉంది",kn:"{0} ಗಾಗಿ ಕಾಯುತ್ತಿದೆ",ur:"{0} کا انتظار"},
-lp_gesendet:{de:"Duell gesendet! {0} sieht es beim nächsten Öffnen der App.",en:"Duel sent! {0} will see it next time they open the app.",hi:"डुएल भेज दिया! {0} अगली बार ऐप खोलने पर देखेंगे।",ml:"ഡ്യുവൽ അയച്ചു! {0} അടുത്ത തവണ ആപ്പ് തുറക്കുമ്പോൾ കാണും.",ta:"டூயல் அனுப்பப்பட்டது! {0} அடுத்த முறை ஆப்பைத் திறக்கும்போது பார்ப்பார்.",te:"డ్యూయల్ పంపబడింది! {0} తదుపరిసారి యాప్ తెరిచినప్పుడు చూస్తారు.",kn:"ಡ್ಯುಯೆಲ್ ಕಳುಹಿಸಲಾಗಿದೆ! {0} ಮುಂದಿನ ಬಾರಿ ಆ್ಯಪ್ ತೆರೆದಾಗ ನೋಡುತ್ತಾರೆ.",ur:"ڈوئل بھیج دیا! {0} اگلی بار ایپ کھولنے پر دیکھیں گے۔"},
+lp_sendet:{de:"Wird an {0} geschickt …",en:"Sending to {0} …"},
+lp_sendet2:{de:"Ergebnis wird gesendet …",en:"Sending result …"},
+lp_nicht:{de:"Noch nicht bei {0} angekommen.",en:"Not delivered to {0} yet."},
+lp_auto:{de:"Keine Sorge: Die App schickt es automatisch, sobald du wieder Internet hast.",en:"No worries: the app sends it automatically as soon as you are back online."},
+lp_nochmal:{de:"Jetzt nochmal senden",en:"Send again now"},
+lp_wa_tipp:{de:"Tipp: Sag {0} kurz per WhatsApp Bescheid, dann spielt er/sie schneller.",en:"Tip: give {0} a quick heads-up on WhatsApp so they play sooner."},
+lp_wa_btn:{de:"{0} Bescheid sagen",en:"Tell {0}"},
+lp_wa_msg:{de:"⚔️ {0} hat dich in der B2-App zum Duell herausgefordert ({1}/10). Kannst du das schlagen?",en:"⚔️ {0} challenged you to a duel in the B2 app ({1}/10). Can you beat it?"},
+lp_gesendet:{de:"Duell an {0} geschickt!",en:"Duel sent to {0}!",hi:"डुएल भेज दिया! {0} अगली बार ऐप खोलने पर देखेंगे।",ml:"ഡ്യുവൽ അയച്ചു! {0} അടുത്ത തവണ ആപ്പ് തുറക്കുമ്പോൾ കാണും.",ta:"டூயல் அனுப்பப்பட்டது! {0} அடுத்த முறை ஆப்பைத் திறக்கும்போது பார்ப்பார்.",te:"డ్యూయల్ పంపబడింది! {0} తదుపరిసారి యాప్ తెరిచినప్పుడు చూస్తారు.",kn:"ಡ್ಯುಯೆಲ್ ಕಳುಹಿಸಲಾಗಿದೆ! {0} ಮುಂದಿನ ಬಾರಿ ಆ್ಯಪ್ ತೆರೆದಾಗ ನೋಡುತ್ತಾರೆ.",ur:"ڈوئل بھیج دیا! {0} اگلی بار ایپ کھولنے پر دیکھیں گے۔"},
 lp_neu_t:{de:"⚔️ {0} hat dich zum Duell herausgefordert!",en:"⚔️ {0} challenged you to a duel!",hi:"⚔️ {0} ने आपको डुएल की चुनौती दी!",ml:"⚔️ {0} നിങ്ങളെ ഡ്യുവലിന് വെല്ലുവിളിച്ചു!",ta:"⚔️ {0} உங்களை டூயலுக்கு அழைத்தார்!",te:"⚔️ {0} మిమ్మల్ని డ్యూయల్‌కు సవాలు చేశారు!",kn:"⚔️ {0} ನಿಮಗೆ ಡ್ಯುಯೆಲ್ ಸವಾಲು ಹಾಕಿದ್ದಾರೆ!",ur:"⚔️ {0} نے آپ کو ڈوئل کا چیلنج دیا!"},
 lp_aus:{de:"Ausschalten und Daten löschen",en:"Turn off and delete data",hi:"बंद करें और डेटा मिटाएँ",ml:"ഓഫാക്കി ഡാറ്റ ഇല്ലാതാക്കൂ",ta:"அணைத்துத் தரவை நீக்கு",te:"ఆఫ్ చేసి డేటా తొలగించండి",kn:"ಆಫ್ ಮಾಡಿ ಡೇಟಾ ಅಳಿಸಿ",ur:"بند کریں اور ڈیٹا مٹائیں"},
 lp_aus_frage:{de:"Lernpartner ausschalten? Dein Code und deine Duelle werden auf dem Server gelöscht. Dein Lernstand auf dem Handy bleibt.",en:"Turn off study partners? Your code and duels will be deleted from the server. Your progress on the phone stays.",hi:"लर्निंग पार्टनर बंद करें? आपका कोड और डुएल सर्वर से मिट जाएँगे। फ़ोन पर आपकी प्रगति बनी रहेगी।",ml:"പഠന പങ്കാളികൾ ഓഫാക്കണോ? നിങ്ങളുടെ കോഡും ഡ്യുവലുകളും സെർവറിൽ നിന്ന് ഇല്ലാതാകും. ഫോണിലെ പുരോഗതി നിലനിൽക്കും.",ta:"கற்றல் கூட்டாளிகளை அணைக்கவா? உங்கள் குறியீடும் டூயல்களும் சர்வரிலிருந்து நீக்கப்படும். ஃபோனில் உங்கள் முன்னேற்றம் இருக்கும்.",te:"లెర్నింగ్ పార్టనర్లను ఆఫ్ చేయాలా? మీ కోడ్, డ్యూయల్స్ సర్వర్ నుండి తొలగించబడతాయి. ఫోన్‌లో మీ ప్రోగ్రెస్ ఉంటుంది.",kn:"ಕಲಿಕೆ ಸಂಗಾತಿಗಳನ್ನು ಆಫ್ ಮಾಡಬೇಕೆ? ನಿಮ್ಮ ಕೋಡ್ ಮತ್ತು ಡ್ಯುಯೆಲ್‌ಗಳು ಸರ್ವರ್‌ನಿಂದ ಅಳಿಸಲ್ಪಡುತ್ತವೆ. ಫೋನ್‌ನಲ್ಲಿನ ಪ್ರಗತಿ ಉಳಿಯುತ್ತದೆ.",ur:"لرننگ پارٹنر بند کریں؟ آپ کا کوڈ اور ڈوئل سرور سے مٹ جائیں گے۔ فون پر آپ کی پیش رفت باقی رہے گی۔"},
