@@ -1,5 +1,5 @@
 /* B2 Startklar – Offline-Speicher. Bei jeder App-Änderung VERSION erhöhen. */
-const VERSION = 'b2-v127';
+const VERSION = 'b2-v128';
 // Dauerhafter Speicher für Dateien, die sich (fast) nie ändern: Schriften, Symbole,
 // Audio, Sprachdateien. Wird bei Versionswechsel NICHT gelöscht.
 const RT = 'b2-dauer-1';
@@ -91,7 +91,7 @@ self.addEventListener('push', e => {
     } catch (_) {}
     await self.registration.showNotification(d.title || 'B2 Startklar', {
       body: d.body || '', icon: './icons/icon-192.png', badge: './icons/badge-96.png',
-      tag: d.tag || 'b2', renotify: true, lang: d.lang || 'de', dir: d.lang === 'ur' ? 'rtl' : 'auto',
+      tag: d.tag || 'b2', renotify: true, lang: d.lang || 'de', dir: ['ur', 'ar', 'fa'].includes(d.lang) ? 'rtl' : 'auto',
       silent: !!d.still, vibrate: d.still ? undefined : (wichtig ? [200, 100, 200, 100, 200] : [120]),
       data: { url: d.url || '#partner' }
     });
