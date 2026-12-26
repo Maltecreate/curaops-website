@@ -351,6 +351,8 @@ button.qmode{width:100%;text-align:left;font:inherit;cursor:pointer}
 .mvx{flex:none;font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(224,83,61,.14);color:#c8412c}:root:not([data-theme=light]) .mvx{color:#ff9b8a}
 .z5z{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(127,127,127,.2)}
 .z5zt{flex:1;min-width:0;display:flex;flex-direction:column}.z5zt b{overflow-wrap:anywhere}
+.z5gh{margin:16px 0 0;font-size:14px;font-weight:700;opacity:.85}.z5weiter{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hsuch{flex:none;margin-left:auto;font-size:19px}.brand .hsuch+.lang{margin-left:6px}@media (max-width:599px){.brand .hsuch~.hchip{margin-left:0}}
 .z5stern{font-size:1.1rem}
 .z5eigen{margin-top:18px}.z5eigen summary{cursor:pointer}
 .z5wbl{margin:6px 0 0}
@@ -389,7 +391,7 @@ button.qmode{width:100%;text-align:left;font:inherit;cursor:pointer}
 </head>
 <body>
 <header>
-  <div class="brand"><button type="button" class="gear burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu">☰</button><a href="#start" class="logo" aria-label="B2 Startklar · Start"><b>B2</b> Startklar</a><select class="lang" id="lang" aria-label="Sprache / Language"></select><a href="#rangliste" class="hchip" id="hchip" aria-label="XP · Rangliste"></a><a href="#profil" class="gear hava" id="hava" aria-label="Profil / Profile">🙂</a><a href="#einstellungen" class="gear hgear" aria-label="Einstellungen / Settings">⚙︎</a></div>
+  <div class="brand"><button type="button" class="gear burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu">☰</button><a href="#start" class="logo" aria-label="B2 Startklar · Start"><b>B2</b> Startklar</a><a href="#suche" class="gear hsuch" id="hsuch" aria-label="Wort suchen / Search a word">🔍</a><select class="lang" id="lang" aria-label="Sprache / Language"></select><a href="#rangliste" class="hchip" id="hchip" aria-label="XP · Rangliste"></a><a href="#profil" class="gear hava" id="hava" aria-label="Profil / Profile">🙂</a><a href="#einstellungen" class="gear hgear" aria-label="Einstellungen / Settings">⚙︎</a></div>
   <nav id="nav">
     <a href="#start" data-l="nav_start">Start</a><a href="#kurs" data-l="nav_kurs">Kurs</a><a href="#partner" data-x="lp_h">Lernpartner</a><a href="#wege" data-l="nav_wege">Dein Weg</a><a href="#lesen" data-l="m_lesen">Lesen</a><a href="#hoeren" data-l="m_hoeren">Hören</a><a href="#schreiben" data-l="m_schreiben">Schreiben</a><a href="#sprechen" data-l="m_sprechen">Sprechen</a><a href="#wortschatz" data-l="m_wortschatz">Wortschatz</a><a href="#grammatik" data-l="m_grammatik">Grammatik</a><a href="#probe" data-l="m_probe">Probeprüfung</a>
   </nav>
@@ -5231,11 +5233,53 @@ function woerterbuch(id){if(id==='ueben') return z5Ueben();
   <div id="z5ml">${m.map(i=>z5Zeile(VOKABELN[i][1],uebers(i),`data-mk="${i}"`)).join('')}${e.map((w,k)=>z5Zeile(w.d,w.t,`data-ed="${k}"`)).join('')}</div>
   <details class="card z5eigen"><summary><b>➕ ${tx('z5_eig_h')}</b></summary><p class="small">${tx('z5_eig_t')}</p>
    <form id="z5ef" autocomplete="off"><input id="z5ed" class="z5inp" lang="de" placeholder="${esc(tx('z5_eig_de'))}" maxlength="80" style="width:100%"><input id="z5et" class="z5inp" placeholder="${esc(tx('z5_eig_tr'))}" maxlength="80" style="width:100%;margin-top:8px"><div class="row"><button class="p">${tx('z5_eig_ok')}</button></div></form></details></div>`;
- const erg=()=>{const q=z5Norm(Z5Q),el=$('#z5erg');if(q.length<2){el.innerHTML='';return}const R=[];
-  for(let i=0;i<VOKABELN.length&&R.length<30;i++){if(!VSICHT(i)) continue;const a=z5Norm(VOKABELN[i][1]),b=String(uebers(i)||'').toLowerCase();if(a.includes(q)||b.includes(Z5Q.toLowerCase().trim())) R.push(i)}
-  el.innerHTML=R.length?R.map(i=>z5Zeile(VOKABELN[i][1],uebers(i),`data-st="${i}"`,z5Merkt(i))).join(''):`<p class="small">${tx('z5_nix')}</p>`;z5Knoepfe(el)};
+ const erg=()=>{const el=$('#z5erg'),q=Z5Q.trim();if(z5Norm(q).length<2){el.innerHTML='';return}const R=z5Finde(q);let h='',g=-1;
+  const GH={2:tx('z5_form').replace('{0}',esc(q)),3:tx('z5_aehn'),4:tx('z5_mehr')},grp=r=>r<2?0:r===2?2:r===3||r===6?3:4;
+  R.forEach(o=>{const gg=grp(o.r);if(gg!==g){if(gg&&(gg!==4||g>=0)) h+=`<p class="z5gh">${GH[gg]}</p>`;g=gg}h+=z5Zeile(VOKABELN[o.i][1],uebers(o.i),`data-st="${o.i}"`,z5Merkt(o.i))});
+  if(!R.length) h=`<p class="small">${tx('z5_nix')}</p>`;
+  const tl=S.lang&&S.lang!=='de'?S.lang:'en';
+  h+=`<div class="z5weiter"><a class="mini pbtn" target="_blank" rel="noopener" href="https://translate.google.com/?sl=de&tl=${tl}&text=${encodeURIComponent(q)}&op=translate">🌐 ${tx('z5_online')}</a><button type="button" class="mini pbtn" id="z5alsE">➕ ${tx('z5_alsE')}</button></div>`;
+  el.innerHTML=h;z5Knoepfe(el);$('#z5alsE').addEventListener('click',()=>{const d=app.querySelector('.z5eigen');d.open=true;$('#z5ed').value=q;$('#z5et').focus();d.scrollIntoView({block:'center'})})};
  $('#z5such').addEventListener('input',e=>{Z5Q=e.target.value;erg()});erg();z5Knoepfe($('#z5ml'));
  $('#z5ef').addEventListener('submit',ev=>{ev.preventDefault();const d=$('#z5ed').value.trim(),tr=$('#z5et').value.trim();if(!d) return;Z5E().unshift({d,t:tr});save();try{ton('ok')}catch(e){}toast('⭐ '+esc(d));woerterbuch()})}
+/* Suche: auch gebeugte Formen finden (gewohnt → wohnen, Ärzte → Arzt) */
+const Z5STARK="backen:backte:gebacken;beginnen:begann:begonnen;beißen:biss:gebissen;bieten:bot:geboten;binden:band:gebunden;bitten:bat:gebeten;bleiben:blieb:geblieben;braten:briet:gebraten:brät;brechen:brach:gebrochen:bricht;brennen:brannte:gebrannt;bringen:brachte:gebracht;denken:dachte:gedacht;dürfen:durfte:gedurft:darf;empfehlen:empfahl:empfohlen:empfiehlt;essen:aß:gegessen:isst;fahren:fuhr:gefahren:fährt;fallen:fiel:gefallen:fällt;fangen:fing:gefangen:fängt;finden:fand:gefunden;fliegen:flog:geflogen;fliehen:floh:geflohen;fließen:floss:geflossen;frieren:fror:gefroren;geben:gab:gegeben:gibt;gehen:ging:gegangen;gelingen:gelang:gelungen;gelten:galt:gegolten:gilt;genießen:genoss:genossen;geschehen:geschah:geschehen:geschieht;gewinnen:gewann:gewonnen;gießen:goss:gegossen;greifen:griff:gegriffen;haben:hatte:gehabt:hat;halten:hielt:gehalten:hält;hängen:hing:gehangen;heben:hob:gehoben;heißen:hieß:geheißen;helfen:half:geholfen:hilft;kennen:kannte:gekannt;klingen:klang:geklungen;kommen:kam:gekommen;können:konnte:gekonnt:kann;laden:lud:geladen:lädt;lassen:ließ:gelassen:lässt;laufen:lief:gelaufen:läuft;leiden:litt:gelitten;leihen:lieh:geliehen;lesen:las:gelesen:liest;liegen:lag:gelegen;lügen:log:gelogen;messen:maß:gemessen:misst;mögen:mochte:gemocht:mag;müssen:musste:gemusst:muss;nehmen:nahm:genommen:nimmt;nennen:nannte:genannt;raten:riet:geraten:rät;reiten:ritt:geritten;rennen:rannte:gerannt;riechen:roch:gerochen;rufen:rief:gerufen;scheinen:schien:geschienen;schieben:schob:geschoben;schießen:schoss:geschossen;schlafen:schlief:geschlafen:schläft;schlagen:schlug:geschlagen:schlägt;schließen:schloss:geschlossen;schneiden:schnitt:geschnitten;schreiben:schrieb:geschrieben;schreien:schrie:geschrien;schweigen:schwieg:geschwiegen;schwimmen:schwamm:geschwommen;sehen:sah:gesehen:sieht;sein:war:gewesen:ist;senden:sandte:gesandt;singen:sang:gesungen;sinken:sank:gesunken;sitzen:saß:gesessen;sollen:sollte:gesollt:soll;sprechen:sprach:gesprochen:spricht;springen:sprang:gesprungen;stechen:stach:gestochen:sticht;stehen:stand:gestanden;stehlen:stahl:gestohlen:stiehlt;steigen:stieg:gestiegen;sterben:starb:gestorben:stirbt;stoßen:stieß:gestoßen:stößt;streiten:stritt:gestritten;tragen:trug:getragen:trägt;treffen:traf:getroffen:trifft;treiben:trieb:getrieben;treten:trat:getreten:tritt;trinken:trank:getrunken;tun:tat:getan;vergessen:vergaß:vergessen:vergisst;verlieren:verlor:verloren;wachsen:wuchs:gewachsen:wächst;waschen:wusch:gewaschen:wäscht;weisen:wies:gewiesen;wenden:wandte:gewandt;werben:warb:geworben:wirbt;werden:wurde:geworden:wird;werfen:warf:geworfen:wirft;wiegen:wog:gewogen;wissen:wusste:gewusst:weiß;wollen:wollte:gewollt:will;ziehen:zog:gezogen;zwingen:zwang:gezwungen";
+const Z5SEP=['zurueck','zusammen','weiter','wieder','vorbei','heraus','herein','hinaus','hinein','kennen','statt','teil','nach','fest','frei','fern','dazu','durch','ueber','unter','hoch','los','her','hin','weg','mit','vor','ein','aus','auf','bei','ab','an','um','zu'];
+const Z5UNT=['hinter','wider','miss','zer','ent','emp','ver','be','er','ge'];
+const Z5STOP=new Set(['der','die','das','den','dem','des','ein','eine','einen','einem','einer','sich','pl','akk','dat','jdn','jdm','etw','an','auf','mit','fuer','von','zu','in','im','um','ueber','nach','bei','aus','ich','du','er','sie','es','wir','ihr','habe','hast','hat','haben','bin','bist','ist','sind','seid']);
+const z5Lose=x=>x.replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u');
+let Z5FM=null,Z5LX=null;
+function z5FM(){if(Z5FM) return Z5FM;const M=new Map(),add=(f,inf)=>{f=z5Norm(f);inf=z5Norm(inf);if(!f||f===inf||f.includes(' ')) return;if(!M.has(f)) M.set(f,new Set());M.get(f).add(inf)};
+ Z5STARK.split(';').forEach(z=>{const [inf,pt,p2,s3]=z.split(':'),e=pt.endsWith('e');[pt,pt+(e?'n':'en'),pt+'st',pt+'t',p2,s3,s3&&!/st$/.test(s3)?s3.replace(/t$/,'st'):''].forEach(f=>f&&add(f,inf))});
+ try{KONJ.forEach(r=>r.slice(1).forEach(f=>add(f,r[0])))}catch(e){}
+ try{PERF.forEach(([inf,p])=>add(String(p).split(' ').pop(),inf))}catch(e){}
+ return Z5FM=M}
+function z5LX(){if(Z5LX) return Z5LX;const A=new Map(),L=new Map(),add=(M,k,i)=>{if(!M.has(k)) M.set(k,[]);const a=M.get(k);if(!a.includes(i)) a.push(i)};
+ VOKABELN.forEach((v,i)=>{const s=String(v[1]).replace(/\+.*$/,'').replace(/\(.*?\)/g,'').trim();if(/[.?!…]$/.test(s)) return;const T=z5Norm(s).split(' ').filter(x=>x.length>1&&!Z5STOP.has(x));if(!T.length||T.length>4) return;T.forEach(x=>{add(A,x,i);add(L,z5Lose(x),i)})});
+ return Z5LX={A,L}}
+function z5Kand(w){const K=new Map(),M=z5FM(),put=(c,irr)=>{if(c&&c.length>2&&c!==w&&!K.has(c)) K.set(c,!!irr)};
+ const fm=(x,pre)=>{(M.get(x)||[]).forEach(inf=>put(pre+inf,1))};
+ const regel=(x,pre)=>{fm(x,pre);let m;
+  if((m=/^ge(.+?)(e?t)$/.exec(x))){put(pre+m[1]+'en');put(pre+m[1]+'n')}
+  if((m=/^ge(.+)en$/.exec(x))) put(pre+m[1]+'en');
+  for(const e of ['eten','etet','etest','ete','test','ten','tet','te','est','et','st','t','e','en','n']) if(x.length>e.length+2&&x.endsWith(e)){const s=x.slice(0,-e.length);put(pre+s+'en');put(pre+s+'n')}};
+ regel(w,'');
+ for(const p of Z5SEP) if(w.startsWith(p)&&w.length>p.length+3){const r=w.slice(p.length);regel(r,p);if(r.startsWith('zu')) regel(r.slice(2),p)}
+ for(const p of Z5UNT) if(w.startsWith(p)&&w.length>p.length+3){const r=w.slice(p.length);fm('ge'+r,p);fm(r,p)}
+ for(const e of ['innen','sten','ster','stes','stem','ste','nen','ern','en','er','es','em','e','n','s']) if(w.length>e.length+2&&w.endsWith(e)) put(w.slice(0,-e.length));
+ return K}
+function z5Abst(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+function z5Finde(q){const qn=z5Norm(q),R=new Map(),put=(i,r)=>{if(!VSICHT(i)) return;const o=R.get(i);if(!o||o.r>r) R.set(i,{i,r})};
+ if(qn.length<2) return [];const {A,L}=z5LX();
+ VOKABELN.forEach((v,i)=>{const a=z5Norm(v[1]);if(a===qn||a.replace(/^(der|die|das|sich) /,'')===qn) put(i,0)});
+ qn.split(' ').filter(x=>x.length>1&&!Z5STOP.has(x)).forEach(w=>{(A.get(w)||[]).forEach(i=>put(i,1));
+  const K=z5Kand(w),ex=A.has(w);
+  K.forEach((irr,c)=>{if(ex&&!irr) return;(A.get(c)||[]).forEach(i=>put(i,2))});
+  if(!ex){K.forEach((irr,c)=>{(L.get(z5Lose(c))||[]).forEach(i=>put(i,3))});(L.get(z5Lose(w))||[]).forEach(i=>put(i,3))}});
+ const ql=String(q).toLowerCase().trim();
+ for(let i=0;i<VOKABELN.length;i++){if(R.has(i)) continue;const a=z5Norm(VOKABELN[i][1]);if(a.includes(qn)) put(i,a.startsWith(qn)?4:5);else if(ql.length>1&&String(uebers(i)||'').toLowerCase().includes(ql)) put(i,5)}
+ if(R.size<3&&qn.length>=4&&!qn.includes(' ')) A.forEach((is,k)=>{if(Math.abs(k.length-qn.length)<=2&&z5Abst(k,qn)<=(qn.length>=8?2:1)) is.forEach(i=>put(i,6))});
+ return [...R.values()].sort((a,b)=>a.r-b.r||String(VOKABELN[a.i][1]).length-String(VOKABELN[b.i][1]).length).slice(0,30)}
 const z5Zeile=(de,tr,attr,an)=>`<div class="z5z"><span class="z5zt"><b lang="de">${esc(de)}</b><span class="small">${esc(String(tr||''))}</span></span><button type="button" class="mini" data-say="${esc(de)}" aria-label="🔊">🔊</button><button type="button" class="mini z5stern" ${attr} aria-pressed="${an!==false}">${attr.startsWith('data-ed')?'🗑':an===false?'☆':'★'}</button></div>`;
 function z5Knoepfe(el){el.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{try{sayDE(b.dataset.say)}catch(e){}}));
  el.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{z5Merk(+b.dataset.st);woerterbuch()}));
@@ -6658,6 +6702,11 @@ z5_eig_t:{de:"Ein Wort von der Arbeit oder aus dem Alltag, das noch fehlt? Trag 
 z5_eig_de:{de:"Deutsch, z. B. die Spritze",en:"German, e.g. die Spritze",hi:"जर्मन, जैसे die Spritze",ml:"ജർമ്മൻ, ഉദാ. die Spritze",ta:"ஜெர்மன், எ.கா. die Spritze",te:"జర్మన్, ఉదా. die Spritze",kn:"ಜರ್ಮನ್, ಉದಾ. die Spritze",ur:"جرمن، مثلاً die Spritze"},
 z5_eig_tr:{de:"Übersetzung (optional)",en:"Translation (optional)",hi:"अनुवाद (वैकल्पिक)",ml:"വിവർത്തനം (ഐച്ഛികം)",ta:"மொழிபெயர்ப்பு (விருப்பம்)",te:"అనువాదం (ఐచ్ఛికం)",kn:"ಅನುವಾದ (ಐಚ್ಛಿಕ)",ur:"ترجمہ (اختیاری)"},
 z5_eig_ok:{de:"Speichern",en:"Save",hi:"सेव करें",ml:"സേവ് ചെയ്യൂ",ta:"சேமி",te:"సేవ్ చేయండి",kn:"ಉಳಿಸಿ",ur:"محفوظ کریں"},
+z5_form:{de:"„{0}“ ist eine Form von:",en:"“{0}” is a form of:",hi:"“{0}” इसका एक रूप है:",ml:"“{0}” ഇതിന്റെ ഒരു രൂപമാണ്:",ta:"“{0}” இதன் ஒரு வடிவம்:",te:"“{0}” దీని ఒక రూపం:",kn:"“{0}” ಇದರ ಒಂದು ರೂಪ:",ur:"“{0}” اس کی ایک شکل ہے:"},
+z5_aehn:{de:"Ähnliche Wörter:",en:"Similar words:",hi:"मिलते-जुलते शब्द:",ml:"സമാനമായ വാക്കുകൾ:",ta:"ஒத்த சொற்கள்:",te:"సమానమైన పదాలు:",kn:"ಹೋಲುವ ಪದಗಳು:",ur:"ملتے جلتے الفاظ:"},
+z5_mehr:{de:"Weitere Treffer:",en:"More results:",hi:"और परिणाम:",ml:"കൂടുതൽ ഫലങ്ങൾ:",ta:"மேலும் முடிவுகள்:",te:"మరిన్ని ఫలితాలు:",kn:"ಇನ್ನಷ್ಟು ಫಲಿತಾಂಶಗಳು:",ur:"مزید نتائج:"},
+z5_online:{de:"Online übersetzen",en:"Translate online",hi:"ऑनलाइन अनुवाद करें",ml:"ഓൺലൈനിൽ വിവർത്തനം ചെയ്യൂ",ta:"ஆன்லைனில் மொழிபெயர்",te:"ఆన్‌లైన్‌లో అనువదించండి",kn:"ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಅನುವಾದಿಸಿ",ur:"آن لائن ترجمہ کریں"},
+z5_alsE:{de:"Als eigenes Wort speichern",en:"Save as your own word",hi:"अपने शब्द के रूप में सेव करें",ml:"സ്വന്തം വാക്കായി സേവ് ചെയ്യൂ",ta:"உங்கள் சொல்லாகச் சேமி",te:"మీ పదంగా సేవ్ చేయండి",kn:"ನಿಮ್ಮ ಪದವಾಗಿ ಉಳಿಸಿ",ur:"اپنے لفظ کے طور پر محفوظ کریں"},
 z5_nix:{de:"Nichts gefunden.",en:"Nothing found.",hi:"कुछ नहीं मिला।",ml:"ഒന്നും കണ്ടെത്തിയില്ല.",ta:"எதுவும் கிடைக்கவில்லை.",te:"ఏమీ దొరకలేదు.",kn:"ಏನೂ ಸಿಗಲಿಲ್ಲ.",ur:"کچھ نہیں ملا۔"},
 z5_merk:{de:"Merken",en:"Save",hi:"सेव करें",ml:"സേവ് ചെയ്യൂ",ta:"சேமி",te:"సేవ్ చేయండి",kn:"ಉಳಿಸಿ",ur:"محفوظ کریں"},
 lp_finden:{de:"Lernpartner finden",en:"Find study partners",hi:"लर्निंग पार्टनर खोजें",ml:"പഠന പങ്കാളികളെ കണ്ടെത്തൂ",ta:"கற்றல் கூட்டாளிகளைக் கண்டறியுங்கள்",te:"లెర్నింగ్ పార్టనర్లను కనుగొనండి",kn:"ಕಲಿಕೆ ಸಂಗಾತಿಗಳನ್ನು ಹುಡುಕಿ",ur:"لرننگ پارٹنر تلاش کریں"},
@@ -7772,7 +7821,7 @@ try{hdrAva()}catch(e){}try{VW()}catch(e){}
   if(S.ok&&S.minuten&&S.bereich){let dd=null;try{dd=sessionStorage.getItem('b2duell');dd&&sessionStorage.removeItem('b2duell')}catch(e){}if(dd){location.hash=dd;return}}
   const [b,id]=h.split('-');CURB=b;
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+b));
-  const tab=['lesen','hoeren','schreiben','sprechen','ueben','fehler','wortschatz','grammatik','quiz','woerterbuch','vokabeln','dialog','simulation','probe','einstufung','abschluss','runde'].includes(b)?'ueben':['partner','rangliste','community','challenge','duell','freund'].includes(b)?'partner':b||'start';
+  const tab=['lesen','hoeren','schreiben','sprechen','ueben','fehler','wortschatz','grammatik','quiz','woerterbuch','suche','vokabeln','dialog','simulation','probe','einstufung','abschluss','runde'].includes(b)?'ueben':['partner','rangliste','community','challenge','duell','freund'].includes(b)?'partner':b||'start';
   document.querySelectorAll('#tabs a').forEach(a=>{const on=a.dataset.t===tab;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   const an=document.querySelector('#nav a.on');if(an) an.scrollIntoView({block:'nearest',inline:'nearest'});
   const find=(l)=>l.find(x=>x.id===id);
@@ -7795,6 +7844,7 @@ try{hdrAva()}catch(e){}try{VW()}catch(e){}
   else if(b==='runde') runde();
   else if(b==='quiz') quizArena(id);
   else if(b==='woerterbuch') woerterbuch(id);
+  else if(b==='suche'){woerterbuch();const e=$('#z5such');if(e){e.focus();e.select()}}
   else if(b==='vokabeln') meineVokabeln(id);
   else if(b==='dialog'){let sx=id&&/^satz(A1|A2|B1|B2)$/.test(id)?satzSet(id.slice(4)):id==='zahlen'?zahlSet():null;if(sx&&sx.dialog.length<2) sx=null;const o=id&&kursAlle().find(o=>o.x.id===id),hx=id&&!o&&HDLG().find(h=>h.id===id);sx?dialogUeben(sx):hx?dialogUeben(hx):o&&(o.x.dialog||[]).length?dialogUeben(o.x):dialogListe()}
   else if(b==='profil') profil();
