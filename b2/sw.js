@@ -1,5 +1,5 @@
 /* B2 Startklar – Offline-Speicher. Bei jeder App-Änderung VERSION erhöhen. */
-const VERSION = 'b2-v127';
+const VERSION = 'b2-v128';
 // Dauerhafter Speicher für Dateien, die sich (fast) nie ändern: Schriften, Symbole,
 // Audio, Sprachdateien. Wird bei Versionswechsel NICHT gelöscht.
 const RT = 'b2-dauer-1';
@@ -74,4 +74,42 @@ self.addEventListener('fetch', e => {
     if (r.status === 200) { const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); }
     return r;
   })));
+});
+
+// Push-Benachrichtigungen (Duelle, Anfragen, Anfeuern). Inhalt kommt verschlüsselt von der Edge Function b2-push.
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : '' }; }
+  const wichtig = !['g', 'h', 't'].includes(d.typ);
+  e.waitUntil((async () => {
+    const fenster = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    fenster.forEach(c => { try { c.postMessage({ b2: 'push', typ: d.typ || '' }); } catch (_) {} });
+    try {
+      if (typeof d.zahl === 'number' && d.zahl >= 0 && self.navigator.setAppBadge) {
+        if (d.zahl > 0) await self.navigator.setAppBadge(d.zahl); else await self.navigator.clearAppBadge();
+      }
+    } catch (_) {}
+    await self.registration.showNotification(d.title || 'B2 Startklar', {
+      body: d.body || '', icon: './icons/icon-192.png', badge: './icons/badge-96.png',
+      tag: d.tag || 'b2', renotify: true, lang: d.lang || 'de', dir: ['ur', 'ar', 'fa'].includes(d.lang) ? 'rtl' : 'auto',
+      silent: !!d.still, vibrate: d.still ? undefined : (wichtig ? [200, 100, 200, 100, 200] : [120]),
+      data: { url: d.url || '#partner' }
+    });
+  })());
+});
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const ziel = new URL((e.notification.data && e.notification.data.url) || '#partner', self.registration.scope).href;
+  e.waitUntil((async () => {
+    const fenster = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of fenster) {
+      if (c.url.startsWith(self.registration.scope)) {
+        try { await c.focus(); } catch (_) {}
+        try { c.postMessage({ b2: 'oeffnen', url: ziel }); } catch (_) {}
+        return;
+      }
+    }
+    await self.clients.openWindow(ziel);
+  })());
 });
